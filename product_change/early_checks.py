@@ -147,6 +147,30 @@ def coverage_report_counts_archived_links_absent_from_the_inventory():
     assert year2011['status'] == 'unchecked' and year2011['absent_count'] is None and year2011['inventory'] == 1, year2011
 
 
+@check
+def an_inventory_url_without_a_trailing_slash_still_matches_its_archived_link():
+    from early_coverage import save_file, report
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        item = api_item('no-slash', '2010-02-01', 'No slash', '', '<p>N.</p>')
+        item['item']['additionalFields']['headlineUrl'] = '/about-aws/whats-new/2010/02/no-slash'
+        write_snapshot(root, [(2010, 0, [item], 1)])
+        header = ['timestamp', 'original', 'statuscode', 'length', 'digest']
+        cdx = [header, ['20110105000000', 'https://aws.amazon.com/about-aws/whats-new/2010/', '200', '1', 'Y']]
+        save_file(root, 'archive/cdx/2010.json', json.dumps(cdx).encode(), 'https://example.invalid/cdx', '2026-11-27')
+        save_file(root, 'archive/pages/2010_20110105000000.html', b'<a href="/about-aws/whats-new/2010/02/no-slash/">n</a>',
+                  'https://example.invalid/page', '2026-11-27')
+        year2010, = report(root, [2010])['years']
+    assert year2010['status'] == 'checked' and year2010['absent'] == [], year2010
+
+
+@check
+def coverage_report_reproduces_the_saved_coverage_json():
+    from early_coverage import report
+    saved = Path(__file__).resolve().parent / 'early_snapshot' / 'coverage.json'
+    assert json.dumps(report(), indent=2) + '\n' == saved.read_text(), 'early_snapshot/coverage.json differs from report()'
+
+
 def corpus(populations):
     return [{'announcement_date': f'{year}-06-01', 'source_url': f'https://aws.amazon.com/about-aws/whats-new/{year}/06/r{i}/',
              'title': f'T{i}', 'announcement_text': f'Text {i}.', 'service': 'unknown'} for year, n in populations.items() for i in range(n)]
@@ -307,6 +331,64 @@ def a_chunk_with_no_valid_reply_stops_and_keeps_its_attempts():
         assert len(failed['attempts']) == 3 and not (Path(tmp) / 'final.json').exists()
 
 
+class ScriptedClient:
+    """Each call takes the next step: a reply text, or an exception to raise (as a timeout or overload would)."""
+
+    def __init__(self, steps):
+        self.steps, self.calls = list(steps), 0
+
+    def complete(self, model, system, user):
+        self.calls += 1
+        step = self.steps.pop(0)
+        if isinstance(step, Exception):
+            raise step
+        return {'text': step(json.loads(user)), 'model': model, 'stop_reason': 'end_turn'}
+
+
+@check
+def a_client_error_is_a_failed_attempt_that_is_saved_and_retried():
+    import subprocess
+    from early_label import ask, prompts, READER_MODEL
+    records = [{'index': 0, 'date': '2010-01-01', 'url': 'u0', 'title': 'T', 'text': 'Some text.'}]
+    timeout = subprocess.TimeoutExpired(['claude', '-p'], 900)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'reader_a' / 'chunk000.json'
+        client = ScriptedClient([lambda r: 'not json', timeout, reply])
+        try:
+            ask(client, READER_MODEL, prompts()['reader'], records, path)
+        except subprocess.TimeoutExpired:
+            raise AssertionError('a client error escaped ask() instead of counting as a failed attempt')
+        attempts = json.loads(path.read_text())['attempts']
+        assert client.calls == 3 and [a['rejected'] is not None for a in attempts] == [True, True, False], attempts
+        assert 'TimeoutExpired' in attempts[1]['rejected'], attempts[1]
+
+        path = Path(tmp) / 'reader_b' / 'chunk000.json'
+        client = ScriptedClient([lambda r: 'not json', timeout, RuntimeError('overloaded')])
+        try:
+            ask(client, READER_MODEL, prompts()['reader'], records, path)
+            raise AssertionError('three failed attempts must stop the run')
+        except RuntimeError as error:
+            assert 'no valid reply' in str(error), error
+        failed = json.loads(path.with_suffix('.failed.json').read_text())
+        assert [a['reply'] for a in failed['attempts']][0] == 'not json' and len(failed['attempts']) == 3, failed['attempts']
+        assert 'overloaded' in failed['attempts'][2]['rejected'], failed['attempts'][2]
+
+
+@check
+def an_index_that_is_a_boolean_or_float_is_rejected():
+    from early_label import validate
+    records = [{'index': 0, 'title': 'T', 'text': 'Some text.'}, {'index': 1, 'title': 'T', 'text': 'Some text.'}]
+    for bad in (False, 0.0):
+        text = json.dumps({'ratings': [{'index': bad, 'level': '2', 'reason': 'An option.', 'confidence': 'high'},
+                                       {'index': 1, 'level': '2', 'reason': 'An option.', 'confidence': 'high'}]})
+        try:
+            result = validate(text, records)
+        except ValueError as error:
+            assert 'index' in str(error), error
+            continue
+        raise AssertionError(f'index {bad!r} was accepted: {result}')
+
+
 @check
 def the_prompt_is_the_data_guide_rubric_plus_the_hindsight_instruction():
     from early_label import prompts, HINDSIGHT
@@ -347,21 +429,46 @@ def the_claude_code_client_runs_a_fresh_toolless_session_on_the_subscription():
     assert response['request_id'] == 'abc'
 
 
-def by_index_policy(role, records, call):
-    """Deterministic whatever the call order: readers disagree on even indices, the adjudicator says 3."""
-    if role == 'adjudicator':
-        return reply(records, level='3', reason='A distinct new operation appears in the service.')
-    return json.dumps({'ratings': [{'index': r['index'], 'level': '2', 'reason': 'Adds an option to an existing operation.', 'confidence': 'high'}
-                                   for r in records]})
+class ByIndexClient:
+    """Deterministic whatever the call order: reader B says 1 on even indices where reader A says 2, so those records
+    are disputed; the adjudicator says 3. The client learns which reader it serves from the chunk path ask() is writing,
+    held per thread, because both readers send the same request."""
+
+    def __init__(self, current):
+        self.current, self.calls = current, []
+
+    def complete(self, model, system, user):
+        records, role = json.loads(user), self.current.path.parent.name
+        self.calls.append(role)
+        if role == 'adjudication':
+            return {'text': reply(records, level='3', reason='A distinct new operation appears in the service.'), 'model': model}
+        return {'text': json.dumps({'ratings': [{'index': r['index'], 'level': '1' if role == 'reader_b' and r['index'] % 2 == 0 else '2',
+                                                 'reason': 'Adds an option to an existing operation.', 'confidence': 'high'}
+                                                for r in records]}), 'model': model}
 
 
 @check
 def concurrent_requests_give_the_same_labels_as_one_at_a_time():
-    from early_label import label
-    with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as many:
-        serial = label(label_records(60), Path(one), CannedClient(by_index_policy))
-        parallel = label(label_records(60), Path(many), CannedClient(by_index_policy), workers=4)
+    import threading
+    import early_label
+    current, original = threading.local(), early_label.ask
+
+    def ask(client, model, system, records, path):
+        current.path = path
+        return original(client, model, system, records, path)
+
+    early_label.ask = ask
+    try:
+        with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as many:
+            serial = early_label.label(label_records(60), Path(one), ByIndexClient(current))
+            client = ByIndexClient(current)
+            parallel = early_label.label(label_records(60), Path(many), client, workers=4)
+    finally:
+        early_label.ask = original
     assert serial == parallel and len(parallel) == 60
+    adjudicated = [r for r in parallel.values() if r['adjudication'] is not None]
+    assert len(adjudicated) == 30 and all(r['index'] % 2 == 0 and r['level'] == '3' for r in adjudicated), len(adjudicated)
+    assert client.calls.count('adjudication') == 2, client.calls  # 30 disputed records, two chunks through the worker pool
 
 
 @check
