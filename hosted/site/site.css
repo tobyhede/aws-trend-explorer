@@ -77,6 +77,8 @@ footer{margin-top:28px;padding-top:14px;border-top:2px solid var(--rule);font-si
 #annualLegend input{margin:0;accent-color:var(--accent)}
 #annualTrends{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 20px;margin:8px 0 14px}
 .panel{max-width:300px}
+#annualTrends .panel-notice{grid-column:1/-1;margin:0}
+.series-picker[hidden]{display:none}
 .panel h3{margin:0;font-size:.86rem;font-weight:600;color:var(--strong)}
 .panel svg{display:block;width:100%;height:auto;overflow:visible}
 .panel polyline{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
