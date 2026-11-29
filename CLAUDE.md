@@ -29,6 +29,7 @@ Rebuild pipeline, in this order. Stop `serve.py` first: the build opens `announc
 .venv/bin/python product_change/public_dataset.py           # write the public dataset (Parquet, nine fields, no announcement text)
 .venv/bin/python product_change/charts.py                   # SVG charts and aggregate CSVs
 .venv/bin/python product_change/verify.py                   # integrated check
+.venv/bin/python substantive_trends/periods.py             # rewrite periods.json and periods.txt; fails if PERIODS_REPORT.md quotes a number not in them
 .venv/bin/python product_change/package.py                  # writes ../aws_trend_explorer.zip, replacing any existing one
 ```
 
@@ -47,7 +48,6 @@ Offline checks of the 2010–2020 evidence. None needs network access or a model
 .venv/bin/python product_change/early_samples.py check     # hidden and bridge samples match their recorded hashes
 .venv/bin/python product_change/early_label.py check TARGET  # TARGET: a year 2010–2020, bridge or reference; replays saved readings
 .venv/bin/python product_change/early_human.py report      # counts the maintainer's 40 readings; refuses until all are marked
-.venv/bin/python substantive_trends/periods.py             # period tables; fails if PERIODS_REPORT.md quotes a number not in them
 ```
 
 Substantive trend analysis needs matplotlib as well:

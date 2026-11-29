@@ -17,6 +17,7 @@ Work in a copy of the extracted archive. Stop the explorer before changing its d
 .venv/bin/python product_change/public_dataset.py
 .venv/bin/python product_change/charts.py
 .venv/bin/python product_change/verify.py
+.venv/bin/python substantive_trends/periods.py
 ```
 
 Each command does one step:
@@ -27,6 +28,7 @@ Each command does one step:
 4. `public_dataset.py` writes `product_change/public/aws-announcements-2026-11-27.parquet`: every record with nine fields and no saved announcement text. It selects fields from the database and classifies nothing.
 5. `charts.py` writes four SVG charts and their aggregate CSV files.
 6. `verify.py` runs the integrated check.
+7. `substantive_trends/periods.py` rewrites `periods.json` and `periods.txt` in `substantive_trends/` from the rebuilt database. These are the period tables that `PERIODS_REPORT.md` is checked against. The command fails if that report quotes a number that is not in the tables. It needs only DuckDB.
 
 The integrated check covers source matches, unchanged 2021–2026 decisions, the replay of every 2010–2020 decision, exports, aggregates, and drill-down counts. It also checks that the public dataset contains all 22,588 records, agrees with the database, and contains no announcement text. Its expected final message is:
 
@@ -65,7 +67,9 @@ The 2025–2026 fresh-sample audit uses its own frozen predictions. Its saved ha
 
 ## Check the recorded reproduction
 
-`release/reproduction.json` records a successful clean-copy rebuild. It lists one SHA-256 hash for each reproduced output. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
+`release/reproduction.json` records a successful clean-copy rebuild of the 25 November 2026 release. It lists one SHA-256 hash for each reproduced output. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
+
+That record has not yet been refreshed for this release. Its hashes describe the 14,167-record outputs of 25 November, so the snippet below stops with `Changed output: announcements.csv` when you run it against a rebuild of this release. The record will be refreshed at the release step. The public dataset has no recorded hash yet.
 
 To compare the rebuilt files with the recorded hashes, run:
 

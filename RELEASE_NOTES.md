@@ -114,7 +114,7 @@ A separate fresh sample of 200 records from 2025–2026 was scored against a bli
 - `early_checks.py` runs 26 offline checks of collection, labelling, scoring, sampling and the period tables, with canned replies.
 - `hosted/check.mjs` confirms that the explorer page's counts equal the verified annual, monthly, and per-service counts.
 
-The [reproduction evidence](release/reproduction.json) records the hashes of the rebuilt outputs. The [verification report](product_change/verification_report.txt) records the integrated check result. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
+The [reproduction evidence](release/reproduction.json) records the hashes of the rebuilt outputs of the 25 November 2026 release, which held 14,167 records. It has not yet been refreshed for this release, so its hashes do not match a rebuild of this release, and the public dataset has no recorded hash yet. The [verification report](product_change/verification_report.txt) records the integrated check result. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
 
 ## Limits that remain
 

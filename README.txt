@@ -99,9 +99,10 @@ Stop the server before rebuilding. Run these commands from the extracted folder:
 .venv/bin/python product_change/public_dataset.py
 .venv/bin/python product_change/charts.py
 .venv/bin/python product_change/verify.py
+.venv/bin/python substantive_trends/periods.py
 .venv/bin/python product_change/package.py
 
-These steps replay the saved decisions. They do not run an AI classifier again. See REPRODUCING.md for the expected results, the offline checks of the 2010–2020 evidence, and how to share the release.
+These steps replay the saved decisions. They do not run an AI classifier again. The periods.py step rewrites the period tables (periods.json and periods.txt in substantive_trends/) and fails if PERIODS_REPORT.md quotes a number that is not in them. See REPRODUCING.md for the expected results, the offline checks of the 2010–2020 evidence, and how to share the release.
 
 Substantive trend analysis
 
