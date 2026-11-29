@@ -180,3 +180,30 @@ export function untagged(records, release) {
   }
   return result;
 }
+
+/**
+ * The same counts summed over each analysis period: [{period, n, missing, share}], where share is the
+ * percentage of announcements without a service tag, or null for an empty period.
+ */
+export function untaggedByPeriod(records, release) {
+  const perYear = untagged(records, release);
+  return PERIODS.map(period => {
+    let n = 0, missing = 0;
+    for (let year = period.first; year <= period.last; year++) if (perYear[year]) { n += perYear[year].n; missing += perYear[year].missing; }
+    return { period, n, missing, share: sharePercent(missing, n) };
+  });
+}
+
+/**
+ * The first year in which any record has a release type, and any has an enhancement facet: {type, facet}.
+ * Earlier records have neither, so a filter on them counts zero there because the label is missing.
+ */
+export function labelledFrom(records) {
+  const first = { type: Infinity, facet: Infinity };
+  for (const record of records) {
+    const year = +record.date.slice(0, 4);
+    if (record.type) first.type = Math.min(first.type, year);
+    if (record.facets.length) first.facet = Math.min(first.facet, year);
+  }
+  return { type: Number.isFinite(first.type) ? first.type : null, facet: Number.isFinite(first.facet) ? first.facet : null };
+}

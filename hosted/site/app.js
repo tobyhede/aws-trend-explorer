@@ -1,7 +1,7 @@
 // Page behaviour for the hosted explorer. All filtering and counting is in counting.js; this file only draws.
 import { parquetReadObjects } from './vendor/hyparquet/index.js';
 import { RELEASE, DATASET } from './release.js';
-import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untagged } from './counting.js';
+import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untaggedByPeriod, labelledFrom } from './counting.js';
 
 // serve.py marks the page when it runs from the release bundle, where saved announcement text can be read. The published site never has it.
 const LOCAL = document.documentElement.hasAttribute('data-local');
@@ -24,7 +24,8 @@ const finalMonthIsPartial = cutoffDay < new Date(Date.UTC(+lastMonth.slice(0, 4)
 const partialNote = month => finalMonthIsPartial && month === lastMonth ? ` (partial month, to ${dayMonth(RELEASE.cutoff)})` : '';
 
 let records = [];
-let missingTags = {}; // {year: {n, missing}}: announcements without a service tag, ignoring filters
+let missingTags = []; // [{period, share}]: announcements without a service tag in each period, ignoring filters
+let labelStart = {};  // {type, facet}: the first year with release types and enhancement facets
 let summary = null;
 let active = {};     // the filter set the current summary was counted with
 let drill = {};      // {month, level} or {year, level}; empty when nothing is selected
@@ -61,18 +62,21 @@ function showTip(title, rows, x, y) {
   tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8)) + 'px';
 }
 
-const percent = (part, whole) => whole ? Math.round(100 * part / whole) + '%' : '—';
-// Share of announcements without a service tag in a period's matched periods.
-function periodMissing(period) {
-  let n = 0, missing = 0;
-  for (let year = period.first; year <= period.last; year++) if (missingTags[year]) { n += missingTags[year].n; missing += missingTags[year].missing; }
-  return percent(missing, n);
-}
 const missingText = () => {
-  const parts = PERIODS.map(p => `${periodMissing(p)} of ${p.label} announcements (${p.first}–${p.last})`);
+  const parts = missingTags.map(({ period: p, share }) => `${share == null ? '—' : Math.round(share) + '%'} of ${p.label} announcements (${p.first}–${p.last})`);
   return `Service tags are missing on ${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 };
 const NOT_COMPARABLE = "One service's counts are therefore not comparable across periods";
+const LABEL_NAMES = { type: 'Release types', facet: 'Enhancement facets' };
+// Why the current filters make counts incomparable across years, or '' when they do not.
+function caveat() {
+  const notes = [];
+  if (active.service) notes.push(`${missingText()}. ${NOT_COMPARABLE}.`);
+  for (const key of ['type', 'facet']) {
+    if (active[key] && labelStart[key] > +RELEASE.first.slice(0, 4)) notes.push(`${LABEL_NAMES[key]} were recorded only from ${labelStart[key]}, so this filter counts nothing in earlier years.`);
+  }
+  return notes.join(' ');
+}
 
 const seriesName = series => series === 'total' ? 'All announcements' : levelLabel(series);
 
@@ -80,8 +84,8 @@ const seriesName = series => series === 'total' ? 'All announcements' : levelLab
 function drawAnnualTrend() {
   const years = summary.years;
   const shown = Array.from(el('annualLegend').querySelectorAll('input:checked'), input => input.value);
-  if (active.service) {
-    el('annualTrends').textContent = `${missingText()}. ${NOT_COMPARABLE}, so the yearly panels are not drawn for a single service.`;
+  if (caveat()) {
+    el('annualTrends').textContent = `${caveat()} The yearly panels are not drawn while this filter is on.`;
     return;
   }
   if (!shown.length) {
@@ -185,10 +189,10 @@ function drawAnnual() {
     return `<td><button type="button" data-year="${y.year}" data-level="${level}" aria-pressed="${pressed}" aria-label="${y.year}, ${esc(LEVEL_NAMES[level])}: ${fmt(n)} announcements. List them.">${fmt(n)}</button></td>`;
   }).join('') + '</tr>').join('');
   const change = y => y.change == null ? '—' : (y.change >= 0 ? '+' : '−') + Math.abs(y.change * 100).toFixed(1) + '%';
-  el('annual').innerHTML = `<table><caption class="note">1 January to ${dayMonth(RELEASE.cutoff)} in each year.${active.service ? ' ' + esc(missingText()) + '.' : ''}</caption>
+  el('annual').innerHTML = `<table><caption class="note">1 January to ${dayMonth(RELEASE.cutoff)} in each year.${caveat() ? ' ' + esc(caveat()) : ''}</caption>
     <thead><tr><td></td>${periodHead}</tr><tr><th scope="col">Magnitude level</th>${head}</tr></thead><tbody>${rows}
     <tr class="sum"><th scope="row">In-scale total (levels 1–5 and needs review)</th>${years.map(y => `<td>${fmt(y.inScale)}</td>`).join('')}</tr>
-    <tr><th scope="row">In-scale change on the previous year</th>${years.map(y => `<td>${change(y)}</td>`).join('')}</tr>
+    ${active.service ? '' : `<tr class="change"><th scope="row">In-scale change on the previous year</th>${years.map(y => `<td>${change(y)}</td>`).join('')}</tr>`}
     <tr><th scope="row">All announcements in the matched period</th>${years.map(y => `<td>${fmt(y.matched)}</td>`).join('')}</tr>
     </tbody></table>`;
 }
@@ -233,6 +237,8 @@ function drawMonthly() {
   });
   if (finalMonthIsPartial) svg += `<text x="${width - right}" y="291" text-anchor="end">Dashed outline: ${monthName(lastMonth)} is partial and ends on ${dayMonth(RELEASE.cutoff)}</text>`;
   el('monthly').innerHTML = svg + '</svg>';
+  el('monthlyCaveat').textContent = caveat();
+  el('monthlyCaveat').hidden = !caveat();
   const segments = [...el('monthly').querySelectorAll('rect.seg')];
   const holder = segments.find(s => s.dataset.month + '|' + s.dataset.level === chartFocus) || segments[0];
   if (holder) holder.tabIndex = 0;
@@ -322,7 +328,7 @@ function refresh() {
   drill = {};
   active = filters();
   summary = summarize(records, active, RELEASE);
-  el('total').innerHTML = `<strong>${fmt(summary.total)}</strong> of ${fmt(records.length)} announcements match the filters.` + (active.service ? ` ${esc(missingText())}. ${esc(NOT_COMPARABLE)}.` : '');
+  el('total').innerHTML = `<strong>${fmt(summary.total)}</strong> of ${fmt(records.length)} announcements match the filters.` + (caveat() ? ' ' + esc(caveat()) : '');
   drawAnnual();
   drawMonthly();
   drawBreakdown();
@@ -444,7 +450,8 @@ async function start() {
   const response = await fetch(DATASET);
   if (!response.ok) throw new Error(`The public dataset could not be loaded (${response.status}).`);
   records = prepare(await parquetReadObjects({ file: await response.arrayBuffer() }));
-  missingTags = untagged(records, RELEASE);
+  missingTags = untaggedByPeriod(records, RELEASE);
+  labelStart = labelledFrom(records);
   el('coverage').textContent = `${fmt(records.length)} announcements, ${longDate(RELEASE.first)} to ${longDate(RELEASE.cutoff)}. Release ${longDate(RELEASE.date)}.`;
   wire();
   refresh();

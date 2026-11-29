@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parquetMetadataAsync, parquetReadObjects } from './site/vendor/hyparquet/index.js';
 import { RELEASE, DATASET } from './site/release.js';
-import { prepare, summarize, select, choices, months, sharePercent, toCsv, untagged, periodOf, FIELDS, PERIODS } from './site/counting.js';
+import { prepare, summarize, select, choices, months, sharePercent, toCsv, untagged, untaggedByPeriod, labelledFrom, periodOf, FIELDS, PERIODS } from './site/counting.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = dirname(here);
@@ -115,6 +115,16 @@ assert.ok(records.every(r => r.services.length));
 const missing = untagged(records, RELEASE);
 assert.deepEqual(Object.entries(missing).map(([year, c]) => [+year, c.n, c.missing]), local[0].untagged.map(r => [r.year, r.n, r.missing]));
 assert.ok(missing[2010].missing / missing[2010].n > 0.9, 'most 2010 records have no service tag');
+// The service-filter notice gives the untagged share per period: the local explorer's per-year counts summed over each period.
+const expectedPeriods = PERIODS.map(p => {
+  const inPeriod = local[0].untagged.filter(r => r.year >= p.first && r.year <= p.last);
+  const n = inPeriod.reduce((sum, r) => sum + r.n, 0), gaps = inPeriod.reduce((sum, r) => sum + r.missing, 0);
+  return { period: p.name, n, missing: gaps, share: 100 * gaps / n };
+});
+assert.deepEqual(untaggedByPeriod(records, RELEASE).map(p => ({ ...p, period: p.period.name })), expectedPeriods, 'untagged share per period');
+assert.deepEqual(expectedPeriods.map(p => Math.round(p.share)), [24, 6, 4]);
+// Release types and enhancement facets exist only from 2021, so the page warns when filtering by them.
+assert.deepEqual(labelledFrom(records), { type: 2021, facet: 2021 }, 'first year with release types and facets');
 assert.deepEqual(options.facet, local[0].options.facet);
 assert.deepEqual(options.service, local[0].options.service);
 
