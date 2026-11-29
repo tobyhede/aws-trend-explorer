@@ -95,15 +95,19 @@ Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID ann
 
 The fresh sample contains 200 records from 2021–2024, selected before classification. Two independent readers assessed every sampled announcement without seeing the production labels or each other's decisions. A third reader assessed disagreements, low-confidence cases, and selected agreements.
 
-Initial classifications agreed with the final reference on 177 records, or 88.5%. The Wilson 95% interval is 83.3%–92.2%. Among reference records assigned levels 1–5, agreement was 123 of 145, or 84.8%.
+Initial classifications agreed with the final reference on 177 records, or 88.5%. The Wilson 95% interval is 83.3%–92.2%. This interval describes sample uncertainty; it does not account for shared AI bias.
 
-All 233 initial level-4 and level-5 decisions for 2021–2024 received a second reading. This targeted review checks existing high ratings; it cannot find every large change given a lower rating. The random sample contained two reference level-4 records, and the initial classifications missed both. It contained no reference level-5 records.
+The original frozen reference gave 88.0% agreement. During targeted review, earlier official context changed one reference decision about Wickr general availability. That correction preceded sample scoring. Both references remain available, so the effect of the revision is visible.
+
+Among reference records assigned levels 1–5, agreement was 123 of 145, or 84.8%.
+
+All 233 initial level-4 and level-5 decisions for 2021–2024 received a second reading. This targeted review checks existing high ratings; it cannot find every large change given a lower rating. The random sample contained two reference level-4 records, and the initial classifications missed both. It contained no reference level-5 records. Agreement after applying sample corrections is not a new accuracy measurement.
 
 The [historical audit report](product_change/historical_review/report.html) gives the category results, and the [audit metrics](product_change/historical_review/metrics.json) contain the exact calculations.
 
 ## 2025–2026 audit results
 
-A separate fresh sample of 200 records from 2025–2026 was scored against a blind, adjudicated AI reference. 173 classifications matched, or 86.5%, with a Wilson 95% interval of 81.1%–90.6%. Its findings were not applied as corrections.
+A separate fresh sample of 200 records from 2025–2026 was scored against a blind, adjudicated AI reference. 173 classifications matched, or 86.5%, with a Wilson 95% interval of 81.1%–90.6%. Its findings were not applied as corrections. This is not the 83.3% for 2025–2026 in `substantive_trends/PERIODS_REPORT.md`, which compares first readings with independent readings on the 120-record review sample.
 
 ## Checks completed
 

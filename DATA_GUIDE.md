@@ -66,7 +66,7 @@ Most announcements from 2010–2014 have no service tag: between 77% and 98% of 
 
 ## Periods and labelling passes
 
-The explorer and `substantive_trends/periods.py` group years into three periods: pre-COVID (2010–2019), COVID (2020–2021) and post-COVID (2022–2026). These are analysis groupings, not part of the rubric.
+The explorer page and `substantive_trends/periods.py` group years into three periods: pre-COVID (2010–2019), COVID (2020–2021) and post-COVID (2022–2026). These are analysis groupings, not part of the rubric.
 
 Three labelling passes produced the levels, and the passes do not line up with the periods:
 

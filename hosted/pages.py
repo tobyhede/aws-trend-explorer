@@ -22,6 +22,7 @@ SOURCED = [
     ('product_change/method.html', 'method.html', [
         (' <a href="/product-change-review">Read the audit and its limitations</a>.', ''),
         ('<a href="/historical-product-audit">', '<a href="historical-audit.html">'),
+        ('<a href="/early-audit.html">', '<a href="early-audit.html">'),
     ]),
     ('product_change/historical_review/report.html', 'historical-audit.html', [
         ('<p><a href="/historical-audit.csv">Download row-level audit CSV</a> · <a href="/historical-audit-metrics.json">Audit metrics JSON</a></p>', ''),
