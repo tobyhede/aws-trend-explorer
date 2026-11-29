@@ -17,7 +17,7 @@ _Avoid_: Export, public export, download file
 ### Analysis
 
 **Substantive output**:
-The number of announcements in a period that record a product change above the routine levels, read together with the share of all announcements at each level. It is a proxy for shipped product change, not a measure of how well the organisation performed.
+The number of announcements at levels 3–5 (strict) or 2–5 (broad), U and NA excluded, each year counted over the matched period, 1 January – 28 October, read together with the share of all announcements at each level. It is a proxy for shipped product change, not a measure of how well the organisation performed.
 _Avoid_: Org performance, productivity, velocity
 
 **Pre-COVID period**:
