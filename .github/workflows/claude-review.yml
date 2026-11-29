@@ -41,7 +41,7 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-    uses: tobyhede/workflows/.github/workflows/claude-review.yml@d3fc76a58a59431f56b76312afcb0171c1984d74 # personal-v2
+    uses: tobyhede/workflows/.github/workflows/claude-review.yml@892eebe0269b8a775281a7a757ddb713a85438cd # workflows PR 5
     with:
       routine-trigger-id: ${{ vars.CLAUDE_ROUTINE_TRIGGER_ID }}
     secrets:
