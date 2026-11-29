@@ -10,6 +10,21 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 import serve
 
+def verify_chart_labels():
+    """Every year has an axis label in each chart, and each annual bar shows its total."""
+    import re
+    for svg,source,key in [('annual.svg','matched.csv','year'),('annual_full.svg','annual.csv','year'),('monthly.svg','monthly.csv','month')]:
+        rows=list(csv.DictReader((HERE/source).open()))
+        years=sorted({r[key][:4] for r in rows})
+        text=(HERE/svg).read_text()
+        labels=re.findall(r'<text [^>]*y="525"[^>]*>(\d{4})</text>',text)
+        assert sorted(set(labels))==years and len(labels)==len(years), f'{svg}: year labels {labels} != {years}'
+        if key=='year':
+            totals={}
+            for r in rows:totals[r['year']]=totals.get(r['year'],0)+int(r['announcements'])
+            shown=re.findall(r'<text [^>]*font-size="14" text-anchor="middle">([\d,]+)</text>',text)
+            assert shown==[f'{totals[y]:,}' for y in years], f'{svg}: bar totals {shown}'
+
 def verify_public_dataset(db):
     """The public dataset holds every record, the nine public fields and no saved announcement text."""
     from public_dataset import FIELDS, PATH
@@ -82,6 +97,7 @@ def verify():
                 assert {(r['year'],r['service'],r['level']):int(r['announcements']) for r in aggregate}==actual
         for name in ['matched.svg','annual.svg','annual_full.svg','monthly.svg']:
             assert '<svg' in (HERE/name).read_text()
+        verify_chart_labels()
         for path,(level,_) in REVIEWED.items():assert expected[BASE+path]==level
         for ext in ['csv','json']:
             with (HERE/('announcements.'+ext)).open() as f:

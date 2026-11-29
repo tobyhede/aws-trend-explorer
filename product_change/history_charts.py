@@ -41,9 +41,12 @@ def chart(source, destination, key, title, subtitle):
             h = plot_height * n / maximum
             bottom -= h
             parts.append(f'<rect x="{left+index*step+2:.3f}" y="{bottom:.3f}" width="{max(1,step-4):.3f}" height="{h:.3f}" fill="{COLORS[level]}"><title>{period}: {NAMES[level]} — {n:,}</title></rect>')
-        if len(periods) <= 12 or period.endswith('-01'):
+        # Years are always labelled and totalled; months are labelled at January,
+        # and at the first month of the series so its opening year has a label.
+        annual = key == 'year'
+        if annual or period.endswith('-01') or index == 0:
             parts.append(f'<text x="{left+index*step+step/2:.3f}" y="525" font-size="13" text-anchor="middle">{period[:4]}</text>')
-        if len(periods) <= 12:
+        if annual:
             total = sum(counts.get((period, k), 0) for k in LEVELS)
             parts.append(f'<text x="{left+index*step+step/2:.3f}" y="{bottom-8:.3f}" font-size="14" text-anchor="middle">{total:,}</text>')
     parts.extend(['<text x="35" y="565" font-size="15">Source: collected official AWS What’s New announcements. AI source judgments; see historical_review/report.html.</text>',
