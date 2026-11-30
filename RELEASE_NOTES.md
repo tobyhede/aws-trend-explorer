@@ -57,21 +57,21 @@ Coverage means what the API listed on that date. To check it, each year was comp
 - 2017 is unchecked, because the archive holds no capture of its index page from the right months.
 - The 2010, 2011, and 2016 captures were taken before the end of the year. Posts from the last weeks of those years cannot appear in them.
 
-The [coverage report](product_change/early_snapshot/coverage.txt) lists every absent link.
+The [coverage summary](product_change/early_snapshot/coverage.txt) gives the counts for each year, and [coverage.json](product_change/early_snapshot/coverage.json) lists every absent link.
 
 ## 2010–2020 labelling and audit results
 
 Labelling ran as headless Claude Code sessions, each one fresh, with no tools and no project instructions. Two readers on `claude-fable-5-2` rated every record without seeing each other's ratings. A third reading on the same model settled each disagreement. Every request, reply, and model name is saved in `product_change/early_review/`.
 
-A hidden sample of 300 records was drawn before any reading. One blind reading by a different model, `claude-opus-5-5`, gives the audit reference. The final labels agree with that reference on 272 of the 300 records. Weighted to each year's share of the records, agreement is 90.2%, with a 95% interval of 86.1–94.3%. This interval describes sample uncertainty; it does not account for bias the AI readers share.
+A hidden sample of 300 records was drawn before any reading. One blind reading by a different model, `claude-opus-5-5`, gives the audit reference. The final labels agree with that reference on 272 of the 300 records. Weighted to each year's share of the records, agreement is 90.2%, with a 95% interval of 86.1–94.3%. This interval describes sample uncertainty; it does not account for bias the AI readers share. A year where every sampled record agrees adds no uncertainty to the interval, so it may be slightly narrow.
 
-Agreement at level 4 is weak. The labels and the reference agree on 3 records, out of 7 labelled level 4 and 5 given level 4 by the reference. The earlier audits found the same weakness. The [scores](product_change/early_review/scores.txt) give the results for each year and each level.
+Agreement at level 4 is weak. The labels and the reference agree on 3 records, out of 7 labelled level 4 and 5 given level 4 by the reference. The 2021–2024 and 2025–2026 audits found the same weakness. The [scores](product_change/early_review/scores.txt) give the results for each year and each level.
 
 ## Bridge sample results
 
-The bridge sample holds 200 records from each earlier pass. The readers saw the announcement only, not the recorded label. The new readings never change a recorded label.
+The bridge sample holds 200 records from each of the 2021–2024 and 2025–2026 passes. The readers saw the announcement only, not the recorded label. The new readings never change a recorded label.
 
-| Earlier pass | Agree with recorded label | Agreement |
+| Recorded pass | Agree with recorded label | Agreement |
 | --- | ---: | ---: |
 | 2025–2026 | 170 of 200 | 85.0% |
 | 2021–2024 | 153 of 200 | 76.5% |
@@ -85,7 +85,7 @@ So the 2010–2020 labels probably rate higher than the 2021–2026 labels would
 
 `substantive_trends/periods.py` computes the level shares for each period, and `substantive_trends/PERIODS_REPORT.md` is an AI reading of those tables. The maintainer has not endorsed it.
 
-Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID announcements. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. The report therefore does not treat it as a real change. Announcement volume and the counts at levels 2–5 and 3–5 are higher after 2020 than before.
+Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID announcements. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. The report therefore does not treat it as a real change. Announcement volume and the counts at levels 2–5 and 3–5 are higher in 2025 and 2026 than in any year before 2020. They did not rise every year: levels 3–5 counted 181 in 2022 and 163 in 2024, below the 215 of 2019.
 
 ## Maintainer's check of level 4 and level 5 records
 
@@ -103,9 +103,9 @@ Among reference records assigned levels 1–5, agreement was 123 of 145, or 84.8
 
 All 233 initial level-4 and level-5 decisions for 2021–2024 received a second reading. This targeted review checks existing high ratings; it cannot find every large change given a lower rating. The random sample contained two reference level-4 records, and the initial classifications missed both. It contained no reference level-5 records. Agreement after applying sample corrections is not a new accuracy measurement.
 
-The [historical audit report](product_change/historical_review/report.html) gives the category results, and the [audit metrics](product_change/historical_review/metrics.json) contain the exact calculations.
+The [2021–2024 audit report](product_change/historical_review/report.html) gives the category results, and the [audit metrics](product_change/historical_review/metrics.json) contain the exact calculations.
 
-## 2025–2026 audit results
+## 2025–2026 fresh-sample audit results
 
 A separate fresh sample of 200 records from 2025–2026 was scored against a blind, adjudicated AI reference. 173 classifications matched, or 86.5%, with a Wilson 95% interval of 81.1%–90.6%. Its findings were not applied as corrections. This is not the 83.3% for 2025–2026 in `substantive_trends/PERIODS_REPORT.md`, which compares first readings with independent readings on the 120-record review sample.
 

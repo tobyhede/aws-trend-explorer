@@ -18,7 +18,7 @@ Counts at levels 3–5 rose from 25 in 2010 to 215 in 2019. They reached 326 in 
 
 The median year-on-year change at levels 3–5 was +16.0% pre-COVID and +22.7% post-COVID. At levels 2–5 it was +33.3% and +19.6%.
 
-The jump from 163 in 2024 to 310 in 2025 crosses a change of labelling pass (historical to recent). So does the fall from 326 in 2020 to 230 in 2021 (two-reader protocol to historical pass).
+The jump from 163 in 2024 to 310 in 2025 crosses a change of labelling pass (2021–2024 pass to 2025–2026 pass). So does the fall from 326 in 2020 to 230 in 2021 (2010–2020 pass, with its two-reader protocol, to 2021–2024 pass).
 
 ## Level mix
 
@@ -26,13 +26,13 @@ Level 1 is steady, from 12.2% to 12.7%. Level 2 rises from 37.3% pre-COVID to 42
 
 ## Reading the differences
 
-Pre-COVID labels come from the two-reader protocol, which the bridge tested. Post-COVID labels come mostly from the recorded historical and recent passes. So a gap in shares mixes any real change with protocol difference.
+Pre-COVID labels come from the two-reader protocol, which the bridge tested. Post-COVID labels come mostly from the recorded 2021–2024 and 2025–2026 passes. So a gap in shares mixes any real change with protocol difference.
 
 The bridge shows that difference is large. On the same records, the level 3 share was 14.0% recorded against 20.8% under the two-reader protocol used for 2010–2020. Levels 3–5 were 15.0% against 24.2%. Moves from level 2 to 3 (35) far outnumber moves from 3 to 2 (7). Overall agreement was 80.8%.
 
 The fall in level 3 share, from 17.4% to 12.5%, is not larger than the bridge gap of 14.0% against 20.8%, and runs in the direction the drift predicts. The rise in level 2 share matches those moves, so it too may be drift. The bridge prints no separate level 5 figure, so the fall in level 5 cannot be checked against it. The U share is near zero only under the two-reader protocol, which suggests a protocol effect.
 
-Drift also differs within the post-COVID period. Agreement was 76.5% for 2021-2024 and 85.0% for 2025-2026. At levels 3–5, recorded against two-reader labels were 14.5% vs 25.5% and 15.5% vs 23.0%. That fits the 2024 to 2025 jump being partly a change of pass. Audit agreement was 90.2% for 2010-2020, 88.5% for 2021-2024 and 83.3% for 2025-2026 (first reading against an independent reading of 120 records, a different measure from the 2025–2026 fresh audit that README.txt and RELEASE_NOTES.md quote), so readers also disagree within a protocol.
+Drift also differs within the post-COVID period. Agreement was 76.5% for 2021-2024 and 85.0% for 2025-2026. At levels 3–5, recorded against two-reader labels were 14.5% vs 25.5% and 15.5% vs 23.0%. That fits the 2024 to 2025 jump being partly a change of pass. Audit agreement was 90.2% for 2010-2020, 88.5% for 2021-2024 and 83.3% for 2025-2026 (first reading against an independent reading of 120 records, a different measure from the 2025–2026 fresh-sample audit that README.txt and RELEASE_NOTES.md quote), so readers also disagree within a protocol.
 
 ## Limits
 

@@ -30,8 +30,8 @@ SOURCED = [
     ('product_change/fresh_accuracy/report.html', 'fresh-audit.html', []),
 ]
 WRITTEN = ['early-audit.html', 'data-guide.html', 'release-notes.html']
-NAV = [('index.html', 'Hosted explorer'), ('method.html', 'Method'), ('early-audit.html', '2010–2020 audit'), ('historical-audit.html', 'Historical audit'),
-       ('fresh-audit.html', 'Fresh-sample audit'), ('data-guide.html', 'Data guide'), ('release-notes.html', 'Release notes')]
+NAV = [('index.html', 'Hosted explorer'), ('method.html', 'Method'), ('early-audit.html', '2010–2020 audit'), ('historical-audit.html', '2021–2024 audit'),
+       ('fresh-audit.html', '2025–2026 audit'), ('data-guide.html', 'Data guide'), ('release-notes.html', 'Release notes')]
 
 TEMPLATE = """<!doctype html>
 <html lang="en">

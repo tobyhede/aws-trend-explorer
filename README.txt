@@ -43,7 +43,7 @@ product_change/review.html contains the earlier 120-record audit of the 2025–2
 
 How the records were labelled
 
-Three passes labelled the corpus, each with its own evidence.
+Three passes labelled the corpus, each named by its years and each with its own evidence.
 
 - 2010–2020: 8,421 records. Two AI readers rated every record, and a third reading settled each of the 303 disagreements.
 - 2021–2024: 9,247 records. One AI reader per record, with targeted review.
