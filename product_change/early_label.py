@@ -84,7 +84,7 @@ def validate(text, records):
     result = {}
     for rating in ratings:
         index = rating.get('index') if isinstance(rating, dict) else None
-        if index not in expected or index in result:
+        if not isinstance(index, int) or isinstance(index, bool) or index not in expected or index in result:
             raise ValueError(f'unexpected or repeated index {index!r}')
         level, reason, confidence = rating.get('level'), rating.get('reason'), rating.get('confidence')
         if level not in LEVELS:
@@ -114,9 +114,18 @@ def ask(client, model, system, records, path):
     attempts = []
     for _ in range(ATTEMPTS):
         # A re-ask is still a fresh request; it says only why this chunk's previous reply was rejected.
-        note = (f'\n\nA previous reply to this request was rejected: {attempts[-1]["rejected"]}. '
-                'Reply again with a rating for every record.') if attempts else ''
-        response = client.complete(model, system + note, user)
+        replies = [a for a in attempts if not a.get('client_error')]
+        note = (f'\n\nA previous reply to this request was rejected: {replies[-1]["rejected"]}. '
+                'Reply again with a rating for every record.') if replies else ''
+        try:
+            response = client.complete(model, system + note, user)
+        except AssertionError:
+            raise  # _NoNetwork: the chunk has no saved evidence, which is not a model attempt
+        except Exception as error:  # a timeout, an overload or a dropped connection is a failed attempt
+            failure = f'{type(error).__name__}: {error}'
+            attempts.append({'model': None, 'stop_reason': None, 'request_id': None, 'usage': None, 'retry_note': note or None,
+                             'reply': '', 'client_error': failure, 'rejected': f'client error: {failure}'})
+            continue
         attempt = {'model': response.get('model'), 'stop_reason': response.get('stop_reason'), 'request_id': response.get('request_id'),
                    'usage': response.get('usage'), 'retry_note': note or None, 'reply': response.get('text', ''), 'rejected': None}
         attempts.append(attempt)

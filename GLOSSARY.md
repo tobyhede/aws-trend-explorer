@@ -40,6 +40,34 @@ _Avoid_: Calibration set, relabel, overlap sample
 A random set of records drawn before any reading, which a different model reads blind as the audit reference. The readers who label those records are not told which records it holds.
 _Avoid_: Holdout, test set, gold set
 
+### Labelling passes and audits
+
+Each pass and audit is named by the years it covers. Folder, script and page names keep older words so that paths and links keep working: `historical_review/`, `historical_audit.py` and `historical-audit.html` belong to the 2021–2024 pass and audit, `early_review/` holds the 2010–2020 evidence, and `fresh_accuracy/` and `fresh-audit.html` hold the 2025–2026 fresh-sample audit.
+
+**2010–2020 pass**:
+The labelling of the 8,421 records from 2010–2020: two AI readers on every record and a third reading for each disagreement. Its evidence is in `product_change/early_review/`.
+_Avoid_: Early pass, new pass
+
+**2021–2024 pass**:
+The labelling of the 9,247 records from 2021–2024: one AI reader per record, with targeted review. Its evidence is in `product_change/historical_review/`.
+_Avoid_: Historical pass, earlier pass
+
+**2025–2026 pass**:
+The labelling of the 4,920 records from 2025–2026: one AI reader per record. Its evidence is in `product_change/source_review/`.
+_Avoid_: Recent pass, recent ratings, earlier pass
+
+**2010–2020 audit**:
+The 2010–2020 pass's labels scored against one blind reading of the hidden sample by a different model. Its evidence is in `product_change/early_review/`, beside the bridge sample and the maintainer's check.
+_Avoid_: Early audit
+
+**2021–2024 audit**:
+The 2021–2024 pass's initial labels scored against an adjudicated AI reference on a fresh sample of 200 records from 2021–2024, selected before classification. Its evidence is in `product_change/historical_review/`.
+_Avoid_: Historical audit
+
+**2025–2026 fresh-sample audit**:
+The 2025–2026 pass's labels scored against a blind, adjudicated AI reference on a separate sample of 200 records from 2025–2026. Its evidence is in `product_change/fresh_accuracy/`. "2025–2026 audit" is the short form. It is not the 120-record review sample of the same pass.
+_Avoid_: Fresh audit, fresh accuracy
+
 ### Viewers
 
 **Local explorer**:

@@ -107,7 +107,10 @@ assert.deepEqual(options.type, local[0].options.type);
 // Ticket 10: the page's three periods are the analysis periods, cover every year once, and records without a service tag count as unknown.
 const analysisPeriods = JSON.parse(execFileSync(python, ['-c', 'import json,sys; sys.path.insert(0, "substantive_trends"); import periods; print(json.dumps(periods.PERIODS))'], { cwd: root }));
 assert.deepEqual(PERIODS.map(p => [p.name, [p.first, p.last]]), Object.entries(analysisPeriods));
-assert.deepEqual(all.years.map(y => periodOf(y.year)?.name), all.years.map(y => PERIODS.find(p => y.year >= p.first && y.year <= p.last).name));
+for (const y of all.years) assert.equal(PERIODS.filter(p => y.year >= p.first && y.year <= p.last).length, 1, `${y.year} is in one period`);
+for (const [year, name] of [[2010, 'pre-COVID'], [2019, 'pre-COVID'], [2020, 'COVID'], [2021, 'COVID'], [2022, 'post-COVID'], [2026, 'post-COVID']])
+  assert.equal(periodOf(year)?.name, name, `period of ${year}`);
+assert.equal(periodOf(2009), undefined);
 assert.equal(PERIODS[0].first, +RELEASE.first.slice(0, 4));
 assert.equal(PERIODS.at(-1).last, +RELEASE.cutoff.slice(0, 4));
 PERIODS.slice(1).forEach((p, i) => assert.equal(p.first, PERIODS[i].last + 1));

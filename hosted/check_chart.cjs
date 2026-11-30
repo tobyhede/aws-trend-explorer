@@ -36,12 +36,17 @@ async function check() {
 
       // A service, release type or facet filter replaces the panels with a notice, and the monthly chart carries it too.
       // With a service filter the table also drops the change on the previous year, which would read tagging as growth.
+      const panelParts = ['#periodKey', '#annualPicker', '#panelHint'];
+      for (const id of panelParts) assert.ok(await page.locator(id).isVisible(), `${id} is hidden`);
       for (const [filter, value, notice, changeRows] of [['service', 'aws-lambda', /Service tags are missing on \d+% of Pre-COVID/, 0],
         ['type', 'enhancement', /Release types were recorded only from 2021/, 1], ['facet', 'performance', /Enhancement facets were recorded only from 2021/, 1]]) {
         await page.locator('#' + filter).selectOption(value);
         await page.locator('#annualTrends .panel').first().waitFor({ state: 'detached' });
         assert.match(await page.locator('#annualTrends').innerText(), notice, filter);
         assert.match(await page.locator('#annualTrends').innerText(), /panels are not drawn/, filter);
+        // The notice spans the whole row, and what describes the panels is hidden with them.
+        for (const id of panelParts) assert.equal(await page.locator(id).isVisible(), false, `${filter}: ${id} is visible`);
+        assert.ok(await page.locator('#annualTrends .panel-notice').evaluate(node => node.offsetWidth >= node.parentElement.clientWidth - 1), filter + ': notice is narrower than the panel area');
         assert.match(await page.locator('#monthlyCaveat').innerText(), notice, filter);
         assert.equal(await page.locator('#annual tbody tr.change').count(), changeRows, filter);
         assert.equal(await page.locator('#annual thead tr:last-child th').count() - 1, years, filter);
@@ -49,6 +54,7 @@ async function check() {
         await labelsAre(unfiltered);
         assert.equal(await page.locator('#monthlyCaveat').isVisible(), false);
         assert.equal(await page.locator('#annual tbody tr.change').count(), 1);
+        for (const id of panelParts) assert.ok(await page.locator(id).isVisible(), `after reset: ${id} is hidden`);
       }
 
       const first = page.locator('#annualLegend input[value="1"]');

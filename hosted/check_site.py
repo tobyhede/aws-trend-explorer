@@ -7,6 +7,7 @@ saved announcement text, a request to another host, a stale supporting page or a
 """
 import re
 import sys
+from datetime import date
 from html import unescape
 from pathlib import Path
 import duckdb
@@ -83,6 +84,13 @@ def check():
                 assert (path.parent / target.split('#')[0].split('?')[0]).exists(), f'{path.name}: broken link {target}'
     index = (SITE / 'index.html').read_text()
     assert f'href="data/{NAME}"' in index, 'index.html download link does not name the current dataset'
+    # The page writes the release and cutoff dates from release.js; the text it starts with shows if the script fails.
+    release = dict(re.findall(r"(\w+): '(\d{4}-\d{2}-\d{2})'", (SITE / 'release.js').read_text()))
+    for key, attribute in [('date', 'data-release'), ('cutoff', 'data-cutoff')]:
+        day = date.fromisoformat(release[key])
+        expected = f'{day.day} {day:%B %Y}'
+        for shown in re.findall(rf'<span {attribute}>([^<]*)</span>', index):
+            assert shown == expected, f'index.html {attribute} fallback says {shown}, release.js says {expected}'
     print(f'Checked {len(files)} files for upload: no announcement text, no third-party requests, pages current, links resolve.')
 
 

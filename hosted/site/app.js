@@ -84,14 +84,11 @@ const seriesName = series => series === 'total' ? 'All announcements' : levelLab
 function drawAnnualTrend() {
   const years = summary.years;
   const shown = Array.from(el('annualLegend').querySelectorAll('input:checked'), input => input.value);
-  if (caveat()) {
-    el('annualTrends').textContent = `${caveat()} The yearly panels are not drawn while this filter is on.`;
-    return;
-  }
-  if (!shown.length) {
-    el('annualTrends').textContent = 'Select a series to see its trend.';
-    return;
-  }
+  // While a caveat replaces the panels, the series picker, the period key and the panel hint describe nothing on screen.
+  for (const id of ['annualPicker', 'periodKey', 'panelHint']) el(id).hidden = !!caveat();
+  const notice = text => { el('annualTrends').innerHTML = `<p class="panel-notice">${esc(text)}</p>`; };
+  if (caveat()) return notice(`${caveat()} The yearly panels are not drawn while this filter is on.`);
+  if (!shown.length) return notice('Select a series to see its trend.');
   const width = 240, height = 136, left = 36, right = 14, top = 20, bottom = 22;
   const plotWidth = width - left - right, plotHeight = height - top - bottom, band = plotWidth / Math.max(1, years.length - 1);
   el('annualTrends').innerHTML = shown.map(series => {

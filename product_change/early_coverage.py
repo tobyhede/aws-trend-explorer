@@ -131,7 +131,7 @@ def report(root=SNAPSHOT, years=YEARS, write=False):
     result = {'method': __doc__.split('\n\n', 2)[2].strip(), 'years': []}
     for year in years:
         inventory = [r for r in records if r['announcement_date'][:4] == str(year)]
-        known = {urllib.parse.urlsplit(r['source_url']).path.lower() for r in inventory}
+        known = {urllib.parse.urlsplit(r['source_url']).path.lower().rstrip('/') + '/' for r in inventory}  # as announcement_paths keys
         row = {'year': year, 'status': 'unchecked', 'capture': None, 'capture_date': None, 'capture_url': None,
                'archived_links': None, 'inventory': len(inventory), 'inventory_through_capture': None,
                'absent_count': None, 'absent': []}
