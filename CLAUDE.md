@@ -88,9 +88,11 @@ PAGES_PROJECT=<name> hosted/publish.sh           # manual publish to Cloudflare 
 - The corpus size, date bounds and 28 October cutoff are hard-coded in several places. Changing the corpus means changing all of them:
   - 22,588 records: assertions in `build.py`, `verify.py`, `public_dataset.py`, `hosted/check.mjs`, `substantive_trends/periods.py` and `substantive_trends/recalculate.py`.
   - 8,421 records for 2010–2020 and the count for each year 2010–2026: `verify.py`.
-  - `[4920, 9247]`, the sizes of the two earlier passes: `early_samples.py`.
+  - `[4920, 9247]`, the sizes of the two earlier passes: `early_samples.py`; 9247 is also asserted in `verify.py`.
   - 202 months, `2010-01` to `2026-10`, and the years 2010–2026: `hosted/check.mjs`.
   - `FIRST = date(2010, 1, 1)`, `LAST` and `'10-28'` in SQL: `serve.py`.
+  - The `'10-28'` matched-period cutoff: also `build.py`, `charts.py`, `verify.py` and `substantive_trends/periods.py`.
+  - `COLLECTION_CUTOFF = '2026-10-28'`: `public_dataset.py` (written into the Parquet metadata).
   - The periods (pre-COVID 2010–2019, COVID 2020–2021, post-COVID 2022–2026): `PERIODS` in `hosted/site/counting.js` and `substantive_trends/periods.py`; `check.mjs` fails if they differ.
   - All four documentation files, `hosted/pages/*.html` and `product_change/method.html`, which quote counts and audit figures.
   - `product_trends.js` (the unserved earlier page) still loops from 2021.

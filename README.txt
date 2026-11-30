@@ -1,7 +1,7 @@
 AWS announcement explorer
 Release: 27 November 2026
 
-Explore 22,588 collected AWS announcements from 1 January 2010 through 28 October 2026. Every record has a product-change magnitude decision. The classifications and the audit references are AI judgments. Collection coverage has not been proven exhaustive.
+Explore 22,588 collected AWS announcements from 1 January 2010 through 28 October 2026. Every record has a product-change magnitude decision. The classifications and the audit references are AI judgments. Collection coverage has not been proven exhaustive. Archived yearly index pages link 79 announcements that the collection lacks, 58 of them from 2012, and 2017 coverage is unchecked.
 
 Start the explorer
 

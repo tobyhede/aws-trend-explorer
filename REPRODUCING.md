@@ -36,7 +36,7 @@ The integrated check covers source matches, unchanged 2021–2026 decisions, the
 Verified source coverage, unchanged recent ratings, chart cells, service tags and all 22,588 CSV/JSON records.
 ```
 
-In this message, source coverage means coverage of the saved corpus. The check does not prove that the corpus contains every AWS publication.
+In this message, source coverage means coverage of the saved corpus. The check does not prove that the corpus contains every AWS publication. The separate coverage check against archived yearly index pages found 79 announcements the collection lacks, 58 of them from 2012, and could not check 2017 (see RELEASE_NOTES.md).
 
 ## Check the 2010–2020 evidence
 
