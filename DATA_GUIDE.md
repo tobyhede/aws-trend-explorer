@@ -60,7 +60,9 @@ The files under `product_change/` use these comparisons:
 
 The monthly share view divides each category count by all filtered announcements. That denominator includes `NA` and `U`. In-scale annual totals exclude `NA` but include `U`. Year-on-year change compares adjacent matched periods, using the previous year's total as the denominator.
 
-Service tags overlap. Count a multi-service announcement once for each associated service, but once in the overall corpus. Unknown service tags and differences in collection coverage can affect comparisons. Collection coverage has not been proven exhaustive. The 2012 records are known to be incomplete: 58 of the 79 announcements that archived index pages link but the collection lacks are from 2012. 2017 coverage is unchecked.
+Service tags overlap. Count a multi-service announcement once for each associated service, but once in the overall corpus. Unknown service tags and differences in collection coverage can affect comparisons.
+
+Collection coverage has not been proven exhaustive. Archived yearly index pages link 79 announcements that the collection lacks. 58 of them are from 2012, so the 2012 records are known to be incomplete. 2017 coverage is unchecked.
 
 Most announcements from 2010–2014 have no service tag: between 77% and 98% of each year's records are `unknown`. From 2015 the share is at most 17% in every year. A per-service count that starts before 2015 therefore measures tagging as well as output.
 
