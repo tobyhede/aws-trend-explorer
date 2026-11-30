@@ -27,7 +27,7 @@ announcements.duckdb contains the announcements table.
 
 product_change/announcements.csv and announcements.json contain all records, including source URLs, saved announcement text, magnitude, reason, and basis.
 
-product_change/public/aws-announcements-2026-11-27.parquet is the public dataset: every record with nine fields and no saved announcement text. It is the only data file in this bundle prepared for publication. The other published part is hosted/site/, the explorer page, which the maintainer publishes only through hosted/publish.sh.
+product_change/public/aws-announcements-2026-11-27.parquet is the public dataset: every record with nine fields and no saved announcement text. It is the only data file in this bundle prepared for publication. The other published part is the explorer page in hosted/site/. The maintainer publishes it only through hosted/publish.sh.
 
 product_change/method.html explains the rubric and gives reviewed examples.
 
@@ -87,7 +87,7 @@ Each pass has an audit that compares its labels with an independent AI reference
 
 - 2010–2020: 90.2% agreement, weighted to each year's records (95% interval 86.1–94.3%).
 - 2021–2024: 88.5% agreement (Wilson 95% interval 83.3–92.2%).
-- 2025–2026: 86.5% agreement on a separate fresh sample of 200 records (Wilson 95% interval 81.1–90.6%). substantive_trends/PERIODS_REPORT.md quotes 83.3% for 2025–2026: that is a different measure, first readings against independent readings on the 120-record review sample.
+- 2025–2026: 86.5% agreement on a separate fresh sample of 200 records (Wilson 95% interval 81.1–90.6%). The 83.3% in substantive_trends/PERIODS_REPORT.md is a different measure. It compares first readings with independent readings on the 120-record review sample.
 
 RELEASE_NOTES.md gives the details and the limits of each audit.
 
@@ -102,7 +102,7 @@ Stop the server before rebuilding. Run these commands from the extracted folder:
 .venv/bin/python substantive_trends/periods.py
 .venv/bin/python product_change/package.py
 
-These steps replay the saved decisions. They do not run an AI classifier again. The periods.py step rewrites the period tables (periods.json and periods.txt in substantive_trends/) and fails if PERIODS_REPORT.md quotes a number that is not in them. See REPRODUCING.md for the expected results, the offline checks of the 2010–2020 evidence, and how to share the release.
+These steps replay the saved decisions. They do not run an AI classifier again. The periods.py step rewrites periods.json and periods.txt in substantive_trends/. It fails if PERIODS_REPORT.md quotes a number that is not in them. See REPRODUCING.md for the expected results, the offline checks of the 2010–2020 evidence, and how to share the release.
 
 Substantive trend analysis
 

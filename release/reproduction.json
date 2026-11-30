@@ -1,18 +1,22 @@
 {
-  "date": "2026-11-25",
+  "date": "2026-11-27",
   "reproduced_files_sha256": {
-    "announcements.csv": "a3184a64c4c66ff804a6fc8c49445969ebdd36cb2b97ab0c53965e9502dc2097",
-    "announcements.json": "67cc0b07b518bcc45048ba47a891f058ada87d6998a76fb0518e2f22aa1323ce",
-    "annual.csv": "7f0bde9f6083f92eae4fa6e3974b67092d99d59f3a8b48eb534383755ce22b5d",
-    "monthly.csv": "422f8a93c1194def6e637d4ac640e9b4f4115fcea1167b9790cce9492d94952c",
-    "matched.csv": "d380d30b873fad0dafa87785fc585293d807cccc1b55312bb7d408ef4e78ba66",
-    "service_matched.csv": "48e1bdc7ef9ea76e67952edba1d339fb100704357b9bc9a5f02493b217097ace",
-    "annual.svg": "54acfd0d789e528f0bf52167b7a39a525ae174402d81f8d8c6b9a9e2aeacc5b1",
-    "annual_full.svg": "f39ef248ade36745d26d8695c13909d253d6bcb2f30d813d42461c3109261c4d",
-    "monthly.svg": "585805bb3dbd01dffe33dd2e31890449316c2d4d3ec356974f0414ec61e8a8e4",
+    "announcements.csv": "132d315f2d2aad64a2ab54fe848c975f25f45e27e85e8c9bef3e231116a48307",
+    "announcements.json": "a8e3fee6551004d790888229f0ce4712b88769194c59c6d8e7395c13938f07af",
+    "annual.csv": "53ea5ab0f8c9bee3dd331cfaf74765f5055624a3d3a30092dd644a4ddbd3593f",
+    "monthly.csv": "44ad84ca182eff2875342a18d5d110b0f0e739daa81abf60d13ba00677cb561f",
+    "matched.csv": "7e172dfc4e1cafc5702105460a14131da86791ff06a086b6e3f32dfed09147e1",
+    "service_matched.csv": "b40c1c0c86553e982f9803542f600d61bc65ff9391aa1850c7b600fd9a08d899",
+    "annual.svg": "faede1a574907a44a8a2297128b1f10ac3779bab9be4d596d60d20217f6a7e38",
+    "annual_full.svg": "65f5f6b6aa4d13a351b4fa3a229df7dbfef06c09cc7b267da0f08f6432498fd8",
+    "monthly.svg": "fe7dd955604a66d6ac042f79bbb0de2a7f6e55a618631b477b360784d41503cb",
     "matched.svg": "78f48a7a0ffb47eb029e31792ba529ab875b5bf347cd18096f4e659bc6f29d72",
     "historical_review/metrics.json": "a732694b8228209cf6790708395d2dbe2f9e50811c846bbf2c56ef905362811d",
-    "historical_review/final_review.json": "5a29dab4e35f18a5a28eb1f243fcacaebe3fa9c137eb838336908fa52c96501c"
+    "historical_review/final_review.json": "5a29dab4e35f18a5a28eb1f243fcacaebe3fa9c137eb838336908fa52c96501c",
+    "early_review/audit_metrics.json": "d4837a3948c63c0cbabb11b359ff1a6ea730a73dd36fb7a3f57966ec5bd397f9",
+    "early_review/bridge_metrics.json": "8137cd5c557ae617784bdac134702ce3bcb2347d9def88f93256cbf5a9342224",
+    "early_review/scores.txt": "d3226ff16b63a00acf05a3f8bc9afdcd0c2328323be7b03f9e231f956ce362d5",
+    "public/aws-announcements-2026-11-27.parquet": "842443ddc31de0723c5a2edb58f3b066e4ff8c13d3a0d3a7e5525f3b814b74f7"
   },
-  "result": "All 12 outputs reproduced byte-for-byte; all verification checks passed."
+  "result": "All 16 outputs reproduced byte-for-byte from a clean copy of the release bundle; all verification checks passed."
 }
