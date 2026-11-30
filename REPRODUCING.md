@@ -67,9 +67,7 @@ The 2025–2026 fresh-sample audit uses its own frozen predictions. Its saved ha
 
 ## Check the recorded reproduction
 
-`release/reproduction.json` records a successful clean-copy rebuild of the 25 November 2026 release. It lists one SHA-256 hash for each reproduced output. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
-
-That record has not yet been refreshed for this release. Its hashes describe the 14,167-record outputs of 25 November, so the snippet below stops with `Changed output: announcements.csv` when you run it against a rebuild of this release. The record will be refreshed at the release step. The public dataset has no recorded hash yet.
+`release/reproduction.json` records a successful clean-copy rebuild of the 27 November 2026 release. It lists one SHA-256 hash for each of 16 reproduced outputs: the exports and charts, the 2021–2024 audit files, the 2010–2020 scores and the public dataset. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
 
 To compare the rebuilt files with the recorded hashes, run:
 
