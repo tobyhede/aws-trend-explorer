@@ -31,6 +31,13 @@ else
   fail 'publish.sh runs the gate instead of its own checks'
 fi
 
+# Every wrangler command names an exact version.
+if grep -n 'wrangler@' hosted/publish.sh | grep -qv 'wrangler@4\.169\.1 '; then
+  fail 'publish.sh pins wrangler@4.169.1'
+else
+  pass 'publish.sh pins wrangler@4.169.1'
+fi
+
 expect 0 'clean tree, production' "$root" production
 expect 0 'clean tree, preview' "$root" preview
 expect nonzero 'no mode is refused' "$root"
@@ -39,7 +46,42 @@ expect nonzero 'an unknown mode is refused' "$root" staging
 # A copy of the tracked and new files, without .venv, stands in for a fresh clone.
 copy=$(mktemp -d "${TMPDIR:-/tmp}/gate-check.XXXXXX")
 trap 'rm -rf "$copy"' EXIT INT TERM
-git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -xf - -C "$copy"
+copy_tree() { # copy_tree <dir>: the tracked and new files of this checkout
+  set -o pipefail 2>/dev/null || true
+  git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -xf - -C "$1"
+}
+if ! copy_tree "$copy" || [ ! -f "$copy/hosted/gate.sh" ]; then
+  echo "check_gate: could not copy the tracked tree to $copy" >&2
+  exit 1
+fi
+
+# venv creation fails (no ensurepip): the gate falls back to uv, or names the fix.
+shims=$(mktemp -d "${TMPDIR:-/tmp}/gate-shims.XXXXXX")
+trap 'rm -rf "$copy" "$shims"' EXIT INT TERM
+mkdir "$shims/nouv" "$shims/withuv"
+for d in nouv withuv; do
+  for tool in dirname rm; do ln -s "$(command -v "$tool")" "$shims/$d/$tool"; done
+  printf '#!/bin/sh\necho "ensurepip is not available" >&2\nexit 1\n' > "$shims/$d/python3"
+  chmod +x "$shims/$d/python3"
+done
+printf '#!/bin/sh\necho "$*" > "%s/uv-called"\nexit 1\n' "$shims" > "$shims/withuv/uv"
+chmod +x "$shims/withuv/uv"
+venv_case() { # venv_case <shim dir>: run the gate in the copy with only that PATH
+  out=$(cd "$copy" && env -u PYTHON PATH="$1" /bin/sh hosted/gate.sh production 2>&1); code=$?
+}
+venv_case "$shims/nouv"
+case "$code:$out" in
+  0:*) fail 'no venv and no uv is refused (exit 0)' ;;
+  *PYTHON*) pass 'no venv and no uv is refused and names PYTHON' ;;
+  *) fail 'no venv and no uv is refused and names PYTHON'; echo "$out" | sed 's/^/     /' ;;
+esac
+venv_case "$shims/withuv"
+if [ "$code" -ne 0 ] && grep -q '^venv' "$shims/uv-called" 2>/dev/null; then
+  pass 'a failed venv falls back to uv venv'
+else
+  fail 'a failed venv falls back to uv venv'; echo "$out" | sed 's/^/     /'
+fi
+rm -rf "$copy/.venv"
 
 # Fresh clone: no .venv and no PYTHON, so the gate installs requirements.txt itself.
 unset PYTHON
@@ -57,6 +99,15 @@ case "$last_output" in
   *) fail 'the refusal says why'; echo "$last_output" | sed 's/^/     /' ;;
 esac
 expect 0 'preview release, preview passes' "$copy" preview
+
+# A release.json without a preview key fails with a clear message, not a traceback.
+grep -v '"preview"' "$copy/$release.orig" > "$copy/$release"
+expect nonzero 'release.json without preview is refused' "$copy" preview
+case "$last_output" in
+  *Traceback*|*KeyError*) fail 'the missing preview key is reported clearly'; echo "$last_output" | sed 's/^/     /' ;;
+  *'preview'*) pass 'the missing preview key is reported clearly' ;;
+  *) fail 'the missing preview key is reported clearly'; echo "$last_output" | sed 's/^/     /' ;;
+esac
 mv "$copy/$release.orig" "$copy/$release"
 
 # Each check, made to fail on its own, fails the gate in both modes.

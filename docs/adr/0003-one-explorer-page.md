@@ -18,6 +18,8 @@ The page counts from the public dataset in both cases (ADR 0002). Saved announce
 
 The release bundle includes `hosted/site/` so that `serve.py` works from it.
 
+Note (2026-12-01): the page is now deployed by Cloudflare Workers Builds from `main` after `hosted/gate.sh` passes. `hosted/publish.sh` remains as the manual fallback. See #22.
+
 ## Consequences
 
 - A design change is made once and is the same locally and when published.

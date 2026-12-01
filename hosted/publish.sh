@@ -11,4 +11,4 @@ set -eu
 cd "$(dirname "$0")/.."
 : "${PAGES_PROJECT:?Set PAGES_PROJECT to the Cloudflare Pages project name}"
 sh hosted/gate.sh production
-npx --yes wrangler@4 pages deploy hosted/site --project-name "$PAGES_PROJECT" --branch main
+npx --yes wrangler@4.169.1 pages deploy hosted/site --project-name "$PAGES_PROJECT" --branch main

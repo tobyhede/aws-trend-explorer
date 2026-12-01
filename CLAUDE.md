@@ -67,15 +67,15 @@ Rebuild the archived October trend study with Matplotlib:
 Hosted explorer, development only (needs Node 22 or later; no package install):
 
 ```sh
-.venv/bin/python hosted/pages.py                 # regenerate the supporting pages in hosted/site/
-node hosted/check.mjs                            # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
-.venv/bin/python hosted/check_site.py            # upload set: no announcement text, no third-party requests, pages current
-sh hosted/gate.sh production                     # deploy gate: refuses a preview release, then verify.py, check.mjs, check_site.py; `preview` allows one
-sh hosted/check_gate.sh                          # checks the gate itself on a temporary copy of the tree
-python3 -m http.server -d hosted/site 8766       # view it; any static server works
-npx --yes wrangler@4.169.1 dev --port 8787         # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
-node hosted/smoke.mjs http://127.0.0.1:8787      # served site: release, every dated Parquet file, _headers headers, 404 outside hosted/site/
-PAGES_PROJECT=<name> hosted/publish.sh           # fallback: direct upload to the Cloudflare Pages project; run only when the maintainer asks
+.venv/bin/python hosted/pages.py                          # regenerate the supporting pages in hosted/site/
+node hosted/check.mjs                                     # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
+.venv/bin/python hosted/check_site.py                     # upload set: no announcement text, no third-party requests, pages current
+sh hosted/gate.sh production                              # deploy gate: refuses a preview release, then verify.py, check.mjs, check_site.py; `preview` allows one
+sh hosted/check_gate.sh                                   # checks the gate itself on a temporary copy of the tree
+python3 -m http.server -d hosted/site 8766                # view it; any static server works
+npx --yes wrangler@4.169.1 dev --ip 127.0.0.1 --port 8787 # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
+node hosted/smoke.mjs http://127.0.0.1:8787               # served site: release, every dated Parquet file, _headers headers, 404 outside hosted/site/
+PAGES_PROJECT=<name> hosted/publish.sh                    # fallback: direct upload to the Cloudflare Pages project; run only when the maintainer asks
 ```
 
 Publishing is automatic once the maintainer has set up Cloudflare Workers Builds (`hosted/README.md`, Publish): a merge to `main` runs `sh hosted/gate.sh production && npx --yes wrangler@4.169.1 deploy`, and other branches run the gate in preview mode and upload a Worker version without deploying it. A failed gate deploys nothing. After a production deploy, run `node hosted/smoke.mjs https://aws-whats-new.tobyhede.com`. Rollback is an earlier Worker version and, during the move from Pages, the Pages project `aws-whats-new`. Agents never deploy, roll back, run `publish.sh`, or change Cloudflare settings unless the maintainer asks; merging to `main` publishes, so merge only when the maintainer asks.
