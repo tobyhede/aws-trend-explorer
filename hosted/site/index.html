@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AWS announcement explorer</title>
-<link rel="stylesheet" href="site.css?v=2026-12-02">
-<script type="module" src="app.js?v=2026-12-02"></script>
+<link rel="stylesheet" href="site.css?v=2026-12-01">
+<script type="module" src="app.js?v=2026-12-01"></script>
 </head>
 <body>
 <main>
@@ -23,7 +23,7 @@
   <a href="data-guide.html">Data guide</a>
   <a href="release-notes.html">Release notes</a>
   <label class="theme">Theme <select id="theme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-  <a id="download" href="data/aws-announcements-2026-12-02.parquet" download>Download the dataset (Parquet)</a>
+  <a id="download" href="data/aws-announcements-2026-12-01.parquet" download>Download the dataset (Parquet)</a>
 </nav>
 
 <section class="limits" aria-labelledby="limitsTitle">
@@ -36,7 +36,7 @@
     <li>Most announcements before 2015 have no service tag, so one service's counts cannot be compared across periods.</li>
     <li>Release types and enhancement facets were recorded only from 2021, so filtering by them leaves 2010–2020 empty.</li>
     <li>Announcements after 28 October 2026 have magnitude ratings but no release-type or enhancement-facet labels. Those filters skip the new records.</li>
-    <li>The final year stops at the collection cutoff, <span data-cutoff>1 December 2026</span>, so 2026 and its last month are partial.</li>
+    <li>The final year stops at the collection cutoff, <span data-cutoff>30 November 2026</span>, so 2026 is partial.</li>
   </ul>
 </section>
 
@@ -66,14 +66,14 @@
       </select>
     </label>
   </div>
-  <p>Each announcement is rated on a five-level scale for the size of the product change it announces, from a parameter change (1) to a new product (5). Each bar counts the announcements at that level from 1 January to <span data-cutoff-day>1 December</span> of its year. Select a number to list its announcements.</p>
+  <p>Each announcement is rated on a five-level scale for the size of the product change it announces, from a parameter change (1) to a new product (5). Each bar counts the announcements at that level from 1 January to <span data-cutoff-day>30 November</span> of its year. Select a number to list its announcements.</p>
   <div class="scroll" id="compare"></div>
   <p class="note" id="compareNote"></p>
 </section>
 
 <section class="card" aria-labelledby="annualTitle">
   <h2 id="annualTitle">Every year by magnitude level, matched period</h2>
-  <p>1 January to <span data-cutoff-day>1 December</span> in each year.</p>
+  <p>1 January to <span data-cutoff-day>30 November</span> in each year.</p>
   <fieldset class="series-picker" id="annualPicker"><legend>Show panels</legend><div id="annualLegend"></div></fieldset>
   <p class="note" id="periodKey"></p>
   <div id="annualTrends"></div>
@@ -132,7 +132,7 @@
 </section>
 
 <footer>
-  <p>Dataset version <span data-release>2 December 2026</span>. Collection cutoff <span data-cutoff>1 December 2026</span>.</p>
+  <p>Dataset version <span data-release>1 December 2026</span>. Collection cutoff <span data-cutoff>30 November 2026</span>.</p>
   <p>The magnitude levels, reasons and bases are classifications by Toby Hede, offered under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. To reuse them, credit “Toby Hede, AWS announcement explorer” and link to this site. Announcement titles and the linked announcement pages remain the property of Amazon Web Services and are outside that licence.</p>
   <p>This site is not affiliated with, sponsored by or endorsed by Amazon Web Services. It sets no cookies and loads nothing from other sites.</p>
 </footer>

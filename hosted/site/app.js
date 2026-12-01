@@ -1,7 +1,7 @@
 // Page behaviour for the hosted explorer. All filtering and counting is in counting.js; this file only draws.
 import { parquetReadObjects } from './vendor/hyparquet/index.js';
-import { RELEASE, DATASET } from './release.js?v=2026-12-02';
-import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untaggedByPeriod, labelledFrom } from './counting.js?v=2026-12-02';
+import { RELEASE, DATASET } from './release.js?v=2026-12-01';
+import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untaggedByPeriod, labelledFrom } from './counting.js?v=2026-12-01';
 
 // serve.py marks the page when it runs from the release bundle, where saved announcement text can be read. The published site never has it.
 const LOCAL = document.documentElement.hasAttribute('data-local');

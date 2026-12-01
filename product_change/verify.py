@@ -61,17 +61,17 @@ def verify():
     with duckdb.connect(str(HERE.parent/'announcements.duckdb'),read_only=True) as db:
         data=serve.overview(db,{})
         for row in data['magnitude']:
-            q={'scope':row['scope'],'magnitude':row['rating'],'magnitude_matched':'1','from':f"{row['year']}-01-01",'to':f"{row['year']}-12-01"}
+            q={'scope':row['scope'],'magnitude':row['rating'],'magnitude_matched':'1','from':f"{row['year']}-01-01",'to':f"{row['year']}-11-30"}
             where,args=serve.filters(q);drill,extra=serve.drill(q)
             if row['scope'] is None:
                 where += ' AND primary_scope IS NULL'
             actual=db.execute('select count(*) from announcements where '+where+drill,args+extra).fetchone()[0]
             assert actual==row['n']
         for y in [2025, 2026]:
-            total = db.execute("select count(*) from announcements where year(announcement_date)=? and strftime(announcement_date,'%m-%d') <= '12-01'", [y]).fetchone()[0]
+            total = db.execute("select count(*) from announcements where year(announcement_date)=? and strftime(announcement_date,'%m-%d') <= '11-30'", [y]).fetchone()[0]
             assert sum(r['n'] for r in data['magnitude']+data['magnitude_excluded'] if r['year']==y)==total
         for row in data['product_annual']:
-            q={'magnitude':row['level'],'from':f"{row['year']}-01-01",'to':f"{row['year']}-12-01"}
+            q={'magnitude':row['level'],'from':f"{row['year']}-01-01",'to':f"{row['year']}-11-30"}
             where,args=serve.filters(q);drill,extra=serve.drill(q)
             assert db.execute('select count(*) from announcements where '+where+drill,args+extra).fetchone()[0]==row['n']
         for row in data['product_monthly']:
@@ -110,7 +110,7 @@ def verify():
             assert aggregate and all(int(r['announcements'])>0 for r in aggregate)
             if name in ['annual','monthly']:assert sum(int(r['announcements']) for r in aggregate)==EXPECTED_COUNT
             else:
-                actual={(str(y),service,level):n for y,service,level,n in db.sql("select year(announcement_date),tag,product_change_level,count(*) from announcements,unnest(string_split(service,'; ')) tags(tag) where strftime(announcement_date,'%m-%d')<='12-01' group by 1,2,3").fetchall()}
+                actual={(str(y),service,level):n for y,service,level,n in db.sql("select year(announcement_date),tag,product_change_level,count(*) from announcements,unnest(string_split(service,'; ')) tags(tag) where strftime(announcement_date,'%m-%d')<='11-30' group by 1,2,3").fetchall()}
                 assert {(r['year'],r['service'],r['level']):int(r['announcements']) for r in aggregate}==actual
         for name in ['matched.svg','annual.svg','annual_full.svg','monthly.svg']:
             assert '<svg' in (HERE/name).read_text()

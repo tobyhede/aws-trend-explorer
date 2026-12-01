@@ -53,8 +53,8 @@ assert.equal(all.years.at(-1).change, inScale[2026] / inScale[2025] - 1);
 // Ticket 03: monthly counts equal monthly.csv, and every month of the release is present.
 assert.deepEqual(flat(all.monthly), released('monthly.csv', ['month', 'level', 'announcements']));
 const allMonths = months(RELEASE);
-assert.equal(allMonths.length, 204);
-assert.deepEqual([allMonths[0], allMonths.at(-1)], ['2010-01', '2026-12']);
+assert.equal(allMonths.length, 203);
+assert.deepEqual([allMonths[0], allMonths.at(-1)], ['2010-01', '2026-11']);
 assert.deepEqual(all.years.map(y => y.year), Array.from({ length: 17 }, (_, i) => 2010 + i));
 assert.deepEqual(Object.keys(all.monthly), allMonths);
 // The share denominator is all filtered announcements in the month, including needs-review and outside-scale.

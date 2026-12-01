@@ -63,11 +63,11 @@ def span(source, key):
 
 def charts():
     first, last = span('matched.csv', 'year')
-    chart('matched.csv', 'annual.svg', 'year', 'AWS product-change magnitude · matched annual periods', f'January 1–December 1 each year · {first}–{last} · announcement counts')
-    chart('annual.csv', 'annual_full.svg', 'year', 'AWS product-change magnitude · calendar-year totals', f'{first}–{int(last) - 1} complete calendar periods; {last} ends December 1 and is not directly comparable')
+    chart('matched.csv', 'annual.svg', 'year', 'AWS product-change magnitude · matched annual periods', f'January 1–November 30 each year · {first}–{last} · announcement counts')
+    chart('annual.csv', 'annual_full.svg', 'year', 'AWS product-change magnitude · calendar-year totals', f'{first}–{int(last) - 1} complete calendar periods; {last} ends November 30 and is not directly comparable')
     first_month, _ = span('monthly.csv', 'month')
     opening = date.fromisoformat(first_month + '-01').strftime('%B %Y')
-    chart('monthly.csv', 'monthly.svg', 'month', 'AWS product-change magnitude · monthly publication volume', f'{opening}–December 1, {last} · last month is partial · announcement counts')
+    chart('monthly.csv', 'monthly.svg', 'month', 'AWS product-change magnitude · monthly publication volume', f'{opening}–November 30, {last} · announcement counts')
 
 
 if __name__ == '__main__':

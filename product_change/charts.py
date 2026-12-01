@@ -14,21 +14,21 @@ def charts():
         queries = {
             'annual': "select year(announcement_date) AS year, product_change_level AS level, count(*) AS announcements from announcements where product_change_level is not null group by 1,2 order by 1,2",
             'monthly': "select strftime(announcement_date,'%Y-%m') AS month, product_change_level AS level, count(*) AS announcements from announcements where product_change_level is not null group by 1,2 order by 1,2",
-            'service_matched': "select year(a.announcement_date) AS year, tag AS service, a.product_change_level AS level, count(*) AS announcements from announcements a, unnest(string_split(a.service,'; ')) as tags(tag) where a.product_change_level is not null and strftime(a.announcement_date,'%m-%d')<='12-01' group by 1,2,3 order by 1,2,3",
+            'service_matched': "select year(a.announcement_date) AS year, tag AS service, a.product_change_level AS level, count(*) AS announcements from announcements a, unnest(string_split(a.service,'; ')) as tags(tag) where a.product_change_level is not null and strftime(a.announcement_date,'%m-%d')<='11-30' group by 1,2,3 order by 1,2,3",
         }
         for name, sql in queries.items():
             cur = db.execute(sql)
             with (HERE / (name + '.csv')).open('w', newline='') as f:
                 writer = csv.writer(f); writer.writerow([x[0] for x in cur.description]); writer.writerows(cur.fetchall())
-        counts = {(str(y), level): n for y, level, n in db.sql("select year(announcement_date),product_change_level,count(*) from announcements where product_change_level is not null and strftime(announcement_date,'%m-%d')<='12-01' group by 1,2").fetchall()}
+        counts = {(str(y), level): n for y, level, n in db.sql("select year(announcement_date),product_change_level,count(*) from announcements where product_change_level is not null and strftime(announcement_date,'%m-%d')<='11-30' group by 1,2").fetchall()}
     levels = ['1', '2', '3', '4', '5', 'U']
     maximum = max(counts.get((year, level), 0) for year in ['2025', '2026'] for level in levels)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 680" role="img" aria-labelledby="title desc">',
              '<title id="title">AWS product-change announcements: matched 2025 and 2026 periods</title>',
-             '<desc id="desc">Counts by reviewed product-change level for January 1 through December 1 of each year. Excluded announcements shown in footer.</desc>',
+             '<desc id="desc">Counts by reviewed product-change level for January 1 through November 30 of each year. Excluded announcements shown in footer.</desc>',
              '<rect width="1050" height="680" fill="#f5f5ef"/><g font-family="Arial,sans-serif" fill="#203a3d">',
              '<text x="35" y="45" font-size="27">Scope of the AWS product change</text>',
-             '<text x="35" y="76" font-size="16">January 1–December 1 in each year · source-reviewed announcement counts</text>',
+             '<text x="35" y="76" font-size="16">January 1–November 30 in each year · source-reviewed announcement counts</text>',
              '<rect x="725" y="96" width="15" height="15" fill="#789797"/><text x="747" y="109" font-size="15">2025</text>',
              '<rect x="825" y="96" width="15" height="15" fill="#086c67"/><text x="847" y="109" font-size="15">2026</text>']
     for index, level in enumerate(levels):

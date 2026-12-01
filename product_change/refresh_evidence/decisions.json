@@ -4537,6 +4537,24 @@
     },
     "adjudication": null
   },
+  "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/": {
+    "index": 0,
+    "level": "2",
+    "reason": "Extends existing disaster-recovery replication to work with a new volume type, including continuity after failover.",
+    "confidence": "high",
+    "basis": "early_review: two claude-fable-5-2 readers agreed",
+    "reader_a": {
+      "level": "2",
+      "reason": "Extends existing disaster-recovery replication to work with a new volume type, including continuity after failover.",
+      "confidence": "high"
+    },
+    "reader_b": {
+      "level": "2",
+      "reason": "Disaster recovery replication is extended to work with a new volume type and to carry on after an AZ failover without re-onboarding.",
+      "confidence": "high"
+    },
+    "adjudication": null
+  },
   "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-elemental-mediatailor-dynamic-avail-sizing-live-hls": {
     "index": 272,
     "level": "2",
@@ -5810,6 +5828,24 @@
       "level": "3",
       "reason": "Adds reusable, centrally managed actions that run on source servers and on launched workloads as part of the migration plan.",
       "confidence": "high"
+    },
+    "adjudication": null
+  },
+  "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/": {
+    "index": 1,
+    "level": "2",
+    "reason": "Adds a new storage volume type as a migration target, with per-volume savings recommendations inside the existing migration flow.",
+    "confidence": "medium",
+    "basis": "early_review: two claude-fable-5-2 readers agreed",
+    "reader_a": {
+      "level": "2",
+      "reason": "Adds a new storage volume type as a migration target, with per-volume savings recommendations inside the existing migration flow.",
+      "confidence": "medium"
+    },
+    "reader_b": {
+      "level": "2",
+      "reason": "The migration service gains a new storage target type, with per-volume savings estimates and recommendations added to the existing migration flow.",
+      "confidence": "medium"
     },
     "adjudication": null
   },
@@ -7164,6 +7200,24 @@
       "reason": "Two new volume types billed on consumed data with performance bought separately; distinct and non-routine, but attached and managed through the existing block storage model.",
       "confidence": "medium"
     }
+  },
+  "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes": {
+    "index": 2,
+    "level": "3",
+    "reason": "Adds a distinct cross-zone synchronous replication mode for block volumes, with a new failover operation, inside the existing service.",
+    "confidence": "medium",
+    "basis": "early_review: two claude-fable-5-2 readers agreed",
+    "reader_a": {
+      "level": "3",
+      "reason": "Adds a distinct cross-zone synchronous replication mode for block volumes, with a new failover operation, inside the existing service.",
+      "confidence": "medium"
+    },
+    "reader_b": {
+      "level": "3",
+      "reason": "Block storage gains a distinct cross-AZ synchronous replication mode with its own failover operation, inside the existing service.",
+      "confidence": "medium"
+    },
+    "adjudication": null
   },
   "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-snapshots-associate-kms-keys/": {
     "index": 165,
@@ -8902,6 +8956,24 @@
       "level": "3",
       "reason": "Adds atomic multi-step transactions, concurrent write reconciliation, and historical point-in-time querying for open-format tables.",
       "confidence": "high"
+    },
+    "adjudication": null
+  },
+  "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/": {
+    "index": 3,
+    "level": "4",
+    "reason": "Relaunch of an existing service that bundles a managed database, sign-in, generated data API and plan-based billing into a substantially new operating model.",
+    "confidence": "medium",
+    "basis": "early_review: two claude-fable-5-2 readers agreed",
+    "reader_a": {
+      "level": "4",
+      "reason": "Relaunch of an existing service that bundles a managed database, sign-in, generated data API and plan-based billing into a substantially new operating model.",
+      "confidence": "medium"
+    },
+    "reader_b": {
+      "level": "4",
+      "reason": "An existing service is relaunched with a bundled managed database, sign-in, generated data API and plan-based billing, which amounts to a substantial new subsystem and operating model.",
+      "confidence": "medium"
     },
     "adjudication": null
   },
