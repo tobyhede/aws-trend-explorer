@@ -1,5 +1,8 @@
 #!/bin/sh
-# Publish the hosted explorer to Cloudflare Pages by direct upload. Manual by design: nothing deploys automatically.
+# Fallback path: publish the hosted explorer to the Cloudflare Pages project by direct upload.
+# The normal path is automatic: a merge to main deploys through Workers Builds (see hosted/README.md, Publish).
+# Use this only while the Pages project still serves the site's address, or when the maintainer decides to
+# bypass automatic deploys. Agents run it only when the maintainer asks.
 #
 #   PAGES_PROJECT=<cloudflare-pages-project> hosted/publish.sh
 #
