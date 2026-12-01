@@ -20,7 +20,7 @@ def site_file(name):
     return target if name and target.is_file() and SITE.resolve() in target.parents else None
 DEFAULT = HERE / 'announcements.duckdb'
 FIRST = date(2010, 1, 1)
-LAST = date(2026, 10, 28)
+LAST = date(2026, 12, 1)
 FIELDS = 'announcement_date,title,service,release_type,enhancement_facets,primary_scope,scope_basis,title_stage,product_change_level,product_change_reason,product_change_basis,source_url,announcement_text'
 
 def records(db, sql, args=()):
@@ -49,7 +49,7 @@ def drill(q):
         where+=' AND product_change_level = ?'
         args.append(q['magnitude'])
     if q.get('magnitude_matched')=='1':
-        where+=" AND year(announcement_date) IN (2025,2026) AND strftime(announcement_date,'%m-%d') <= '10-28' AND product_change_level IS NOT NULL AND product_change_level != 'NA'"
+        where+=" AND year(announcement_date) IN (2025,2026) AND strftime(announcement_date,'%m-%d') <= '12-01' AND product_change_level IS NOT NULL AND product_change_level != 'NA'"
     return where,args
 
 def options(db):
@@ -65,10 +65,10 @@ def overview(db,q):
     annual=[]; months=[]; rolling=[]
     first = date(2025,1,1) if q.get("scope") else FIRST
     for year in range(first.year,LAST.year+1):
-        matched=sum(n for d,n in days.items() if d.year==year and (d.month,d.day)<=(10,28))
+        matched=sum(n for d,n in days.items() if d.year==year and (d.month,d.day)<=(LAST.month,LAST.day))
         total=sum(n for d,n in days.items() if d.year==year)
         annual.append({'year':year,'matched':matched,'total':total})
-        for month in range(1,(10 if year==LAST.year else 12)+1):
+        for month in range(1,(LAST.month if year==LAST.year else 12)+1):
             months.append({'date':date(year,month,1),'count':sum(n for d,n in days.items() if d.year==year and d.month==month)})
     cur=first
     window=0
@@ -79,21 +79,21 @@ def overview(db,q):
     breakdown={}
     for key,expr in [('type','release_type'),('facet',"unnest(string_split(enhancement_facets,'|'))"),('service',"unnest(string_split(service,'; '))")]:
         breakdown[key]=records(db,f"""WITH tags AS (SELECT year(announcement_date) AS y,{expr} AS tag FROM selected
-           WHERE year(announcement_date) IN (2025,2026) AND strftime(announcement_date,'%m-%d')<='10-28')
+           WHERE year(announcement_date) IN (2025,2026) AND strftime(announcement_date,'%m-%d')<='12-01')
            SELECT tag,count(*) FILTER(WHERE y=2025) AS previous,count(*) FILTER(WHERE y=2026) AS current FROM tags
            WHERE tag IS NOT NULL GROUP BY tag ORDER BY current+previous DESC,tag""")
     scope_months=records(db,"""SELECT date_trunc('month',announcement_date)::date AS date, primary_scope AS scope,count(*) AS count
         FROM selected WHERE primary_scope IS NOT NULL GROUP BY 1,2 ORDER BY 1,2""")
     scope_delta=records(db,"""SELECT primary_scope AS scope,count(*) FILTER(WHERE year(announcement_date)=2025) AS previous,
         count(*) FILTER(WHERE year(announcement_date)=2026) AS current FROM selected
-        WHERE primary_scope IS NOT NULL AND strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1""")
+        WHERE primary_scope IS NOT NULL AND strftime(announcement_date,'%m-%d')<='12-01' GROUP BY 1 ORDER BY 1""")
     magnitude=records(db,"""SELECT primary_scope AS scope,product_change_level AS rating,year(announcement_date) AS year,count(*) AS n
-        FROM selected WHERE year(announcement_date) IN (2025,2026) AND product_change_level IS NOT NULL AND product_change_level != 'NA' AND strftime(announcement_date,'%m-%d')<='10-28'
+        FROM selected WHERE year(announcement_date) IN (2025,2026) AND product_change_level IS NOT NULL AND product_change_level != 'NA' AND strftime(announcement_date,'%m-%d')<='12-01'
         GROUP BY 1,2,3 ORDER BY 1,2,3""")
     product_monthly=records(db,"SELECT strftime(announcement_date,'%Y-%m') AS month,product_change_level AS level,count(*) AS n FROM selected WHERE product_change_level IS NOT NULL GROUP BY 1,2 ORDER BY 1,2")
-    product_annual=records(db,"SELECT year(announcement_date) AS year,product_change_level AS level,count(*) AS n FROM selected WHERE product_change_level IS NOT NULL AND strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1,2 ORDER BY 1,2")
-    return {'product_monthly':product_monthly,'product_annual':product_annual,'magnitude_excluded':records(db,"SELECT year(announcement_date) AS year,count(*) AS n FROM selected WHERE year(announcement_date) IN (2025,2026) AND product_change_level='NA' AND strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1"),'magnitude':magnitude,'scope_months':scope_months,'scope_delta':scope_delta,'annual':annual,'monthly':months,'rolling':rolling,'breakdown':breakdown,
-            'total':sum(days.values()),'untagged':records(db,"SELECT year(announcement_date) AS year,count(*) AS n,count(*) FILTER(WHERE service='unknown') AS missing FROM selected WHERE strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1")}
+    product_annual=records(db,"SELECT year(announcement_date) AS year,product_change_level AS level,count(*) AS n FROM selected WHERE product_change_level IS NOT NULL AND strftime(announcement_date,'%m-%d')<='12-01' GROUP BY 1,2 ORDER BY 1,2")
+    return {'product_monthly':product_monthly,'product_annual':product_annual,'magnitude_excluded':records(db,"SELECT year(announcement_date) AS year,count(*) AS n FROM selected WHERE year(announcement_date) IN (2025,2026) AND product_change_level='NA' AND strftime(announcement_date,'%m-%d')<='12-01' GROUP BY 1 ORDER BY 1"),'magnitude':magnitude,'scope_months':scope_months,'scope_delta':scope_delta,'annual':annual,'monthly':months,'rolling':rolling,'breakdown':breakdown,
+            'total':sum(days.values()),'untagged':records(db,"SELECT year(announcement_date) AS year,count(*) AS n,count(*) FILTER(WHERE service='unknown') AS missing FROM selected WHERE strftime(announcement_date,'%m-%d')<='12-01' GROUP BY 1 ORDER BY 1")}
 
 def serve(database, port):
     if not database.is_file(): raise SystemExit(f'Database missing: {database}')

@@ -39,7 +39,7 @@ async function check() {
       const panelParts = ['#periodKey', '#annualPicker', '#panelHint'];
       for (const id of panelParts) assert.ok(await page.locator(id).isVisible(), `${id} is hidden`);
       for (const [filter, value, notice, changeRows] of [['service', 'aws-lambda', /Service tags are missing on \d+% of Pre-COVID/, 0],
-        ['type', 'enhancement', /Release types were recorded only from 2021/, 1], ['facet', 'performance', /Enhancement facets were recorded only from 2021/, 1]]) {
+        ['type', 'enhancement', /Release types were recorded from 2021/, 1], ['facet', 'performance', /Enhancement facets were recorded from 2021/, 1]]) {
         await page.locator('#' + filter).selectOption(value);
         await page.locator('#annualTrends .panel').first().waitFor({ state: 'detached' });
         assert.match(await page.locator('#annualTrends').innerText(), notice, filter);

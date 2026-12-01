@@ -5,30 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Release notes: 27 November 2026 · AWS announcement explorer</title>
+<title>Release notes: 2 December 2026 · AWS announcement explorer</title>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main class="doc">
 <nav aria-label="Site"><a href="index.html">Hosted explorer</a><a href="method.html">Method</a><a href="early-audit.html">2010–2020 audit</a><a href="historical-audit.html">2021–2024 audit</a><a href="fresh-audit.html">2025–2026 audit</a><a href="data-guide.html">Data guide</a><a href="release-notes.html" aria-current="page">Release notes</a></nav>
-<h1>Release notes: 27 November 2026</h1>
-<p>This release extends the collection back to 2010. It classifies the magnitude of the product change in every collected AWS announcement from 1 January 2010 to 28 October 2026: 22,588 announcements in all. The release date is not the collection cutoff: the release holds nothing published after 28 October 2026.</p>
+<h1>Release notes: 2 December 2026</h1>
+<p>The dataset contains 23,153 AWS announcements from 1 January 2010 through 1 December 2026. The dataset version identifies this file. The collection cutoff is the last publication date included.</p>
 <p>The classification describes the size of the announced product change itself. It does not measure customer consequences, engineering effort, or business value. AI readers produced the classifications and the audit references.</p>
 <p>The 2010–2020 labels come from a different review protocol from the 2021–2026 labels, and that protocol rates higher. Read any comparison across 2020 against the <a href="early-audit.html">bridge sample results</a>.</p>
 
-<h2>What changed in this release</h2>
-<ul>
-<li>8,421 announcements from 2010–2020, collected from the AWS directory API on 27 November 2026, each with a magnitude decision.</li>
-<li>Two independent AI readers rated every 2010–2020 announcement. A third reading settled each of the 303 disagreements.</li>
-<li>A blind audit of 300 hidden-sample records from 2010–2020, and a bridge sample of 400 records from 2021–2026 read again under the 2010–2020 protocol. The <a href="early-audit.html">2010–2020 audit page</a> reports both.</li>
-<li>40 records at levels 4 and 5 drawn for a check by the maintainer. The maintainer's readings are not yet recorded.</li>
-<li>The explorer page now starts in 2010. The yearly charts mark three periods: pre-COVID (2010–2019), COVID (2020–2021) and post-COVID (2022–2026). With a service filter on, the page shows how many announcements in each period have no service tag.</li>
-<li>A new <a href="data/aws-announcements-2026-11-27.parquet" download>public dataset</a> with every record, the same nine fields, and no announcement text. The <a href="data-guide.html">data guide</a> defines the fields. The file from the previous release stays at its address.</li>
-</ul>
-<p>The 9,247 labels for 2021–2024 and the 4,920 labels for 2025–2026 are unchanged.</p>
+<h2>New announcements</h2>
+<p>The dataset adds 565 announcements from the AWS directory and its RSS feed. Earlier ratings did not change.</p>
+<p>Two AI readers rated each new announcement. A third reading settled disagreements. The earlier audits did not cover these new records.</p>
+<p>The new records have magnitude ratings but no release-type or enhancement-facet labels. Those filters skip the new records.</p>
+<p>The <a href="data/aws-announcements-2026-12-02.parquet" download>public dataset</a> still contains nine fields and no announcement text. Earlier files stay at their original addresses.</p>
 
 <h2>Collected records by year</h2>
-<p>Every record has a magnitude decision, including explicit needs-review and outside-scale decisions. Three labelling passes produced the levels.</p>
+<p>Every record has a magnitude decision, including explicit needs-review and outside-scale decisions. The table lists the labelling passes by year.</p>
 <table>
 <tr><th>Year</th><th>Announcements</th><th>Labelling pass</th></tr>
 <tr><td>2010</td><td>66</td><td>2010–2020</td></tr>
@@ -47,12 +42,12 @@
 <tr><td>2023</td><td>2,715</td><td>2021–2024</td></tr>
 <tr><td>2024</td><td>2,345</td><td>2021–2024</td></tr>
 <tr><td>2025</td><td>2,663</td><td>2025–2026</td></tr>
-<tr><td>2026, to 28 October</td><td>2,257</td><td>2025–2026</td></tr>
-<tr><td>Total</td><td>22,588</td><td></td></tr>
+<tr><td>2026, to 1 December</td><td>2,822</td><td>2025–2026 and December refresh</td></tr>
+<tr><td>Total</td><td>23,153</td><td></td></tr>
 </table>
 
 <h2>Audit results</h2>
-<p>Each labelling pass has its own audit against an independent AI reference. Agreement between AI readings is not accuracy.</p>
+<p>The earlier labelling passes have audits against independent AI references. Agreement between AI readings is not a measure of accuracy against human judgement.</p>
 <table>
 <tr><th>Pass</th><th>Sample</th><th>Agreement</th><th>95% interval</th><th>Report</th></tr>
 <tr><td>2010–2020</td><td>300</td><td>90.2%, weighted to each year's records</td><td>86.1%–94.3%</td><td><a href="early-audit.html">2010–2020 audit</a></td></tr>
@@ -64,10 +59,10 @@
 
 <h2>Bridge sample: how differently the protocols rate</h2>
 <p>On the 400 bridge records, the 2010–2020 protocol agreed with the recorded labels on 323, or 80.8%. Its disagreements mostly moved records up: 35 went from level 2 to level 3, and 7 went from level 3 to level 2. Level 3 is 14.0% of the recorded labels and 20.8% of the new ones.</p>
-<p>Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID ones. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. It is not a finding.</p>
+<p>In the earlier analysis, which counted 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID ones. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. It is not a finding.</p>
 
 <h2>Checks completed</h2>
-<p>The release checks confirm unique source addresses and a magnitude decision for every record. They confirm that every 2010–2020 decision replays from its saved readings, and that the 2021–2026 decisions are unchanged. They confirm that the public dataset holds every record with the same levels, reasons and bases as the full release, and that it holds no announcement text. A separate check confirms that this site's counts equal the release's verified annual, monthly, and per-service counts.</p>
+<p>The release checks confirm unique source addresses and a magnitude decision for every record. They confirm that every 2010–2020 decision replays from its saved readings, and that the previous 2021–2026 decisions are unchanged. They confirm that the public dataset holds every record with the same levels, reasons and bases as the full release, and that it holds no announcement text. A separate check confirms that this site's counts equal the release's verified annual, monthly, and per-service counts.</p>
 
 <h2>Limits that remain</h2>
 <ul>
@@ -76,14 +71,14 @@
 <li>The 2010–2020 protocol rates higher than the 2021–2026 passes. Comparisons across 2020 mix any real change with that difference.</li>
 <li>Level 4 and level 5 trends are provisional. The maintainer's check of 40 such records is not yet recorded.</li>
 <li>The early years are small: 66 announcements in 2010 and 82 in 2011.</li>
-<li>Service tags are unknown on 2,106 records. Between 77% and 98% of each year's records from 2010–2014 have no tag. Service tags can overlap, so service totals must not be added together.</li>
-<li>232 records are marked needs review: 6 from 2010–2020, 204 from 2021–2024 and 22 from 2025–2026.</li>
+<li>The previous release had 2,106 records without service tags. Between 77% and 98% of each year's records from 2010–2014 have no tag. Service tags can overlap, so service totals must not be added together.</li>
+<li>The previous release had 232 records marked needs review: 6 from 2010–2020, 204 from 2021–2024 and 22 from 2025–2026.</li>
 <li>Announcement counts are not counts of unique features or products.</li>
 <li>Search on this site covers titles and reasons only, because the dataset does not hold announcement text.</li>
 </ul>
 <p>Treat category trends, and above all level 4 and level 5 trends, as provisional until rare categories and collection coverage have had broader independent review.</p>
 <footer>
-  <p>Release 27 November 2026. Collection cutoff 28 October 2026.</p>
+  <p>Dataset version 2 December 2026. Collection cutoff 1 December 2026.</p>
   <p>The magnitude levels, reasons and bases are classifications by Toby Hede, offered under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. To reuse them, credit “Toby Hede, AWS announcement explorer” and link to this site. Announcement titles and the linked announcement pages remain the property of Amazon Web Services and are outside that licence.</p>
   <p>This site is not affiliated with, sponsored by or endorsed by Amazon Web Services. It sets no cookies and loads nothing from other sites.</p>
 </footer>

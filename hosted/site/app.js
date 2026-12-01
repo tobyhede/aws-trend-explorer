@@ -1,7 +1,7 @@
 // Page behaviour for the hosted explorer. All filtering and counting is in counting.js; this file only draws.
 import { parquetReadObjects } from './vendor/hyparquet/index.js';
-import { RELEASE, DATASET } from './release.js';
-import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untaggedByPeriod, labelledFrom } from './counting.js';
+import { RELEASE, DATASET } from './release.js?v=2026-12-02';
+import { LEVELS, LEVEL_NAMES, PERIODS, periodOf, prepare, choices, months, summarize, select, sharePercent, tagTotals, toCsv, untaggedByPeriod, labelledFrom } from './counting.js?v=2026-12-02';
 
 // serve.py marks the page when it runs from the release bundle, where saved announcement text can be read. The published site never has it.
 const LOCAL = document.documentElement.hasAttribute('data-local');
@@ -73,7 +73,7 @@ function caveat() {
   const notes = [];
   if (active.service) notes.push(`${missingText()}. ${NOT_COMPARABLE}.`);
   for (const key of ['type', 'facet']) {
-    if (active[key] && labelStart[key] > +RELEASE.first.slice(0, 4)) notes.push(`${LABEL_NAMES[key]} were recorded only from ${labelStart[key]}, so this filter counts nothing in earlier years.`);
+    if (active[key] && labelStart[key] > +RELEASE.first.slice(0, 4)) notes.push(`${LABEL_NAMES[key]} were recorded from ${labelStart[key]} through 28 October 2026. This filter skips announcements outside that window.`);
   }
   return notes.join(' ');
 }
@@ -449,7 +449,7 @@ async function start() {
   records = prepare(await parquetReadObjects({ file: await response.arrayBuffer() }));
   missingTags = untaggedByPeriod(records, RELEASE);
   labelStart = labelledFrom(records);
-  el('coverage').textContent = `${fmt(records.length)} announcements, ${longDate(RELEASE.first)} to ${longDate(RELEASE.cutoff)}. Release ${longDate(RELEASE.date)}.`;
+  el('coverage').textContent = `${fmt(records.length)} announcements, ${longDate(RELEASE.first)} to ${longDate(RELEASE.cutoff)}. Dataset version ${longDate(RELEASE.date)}.`;
   wire();
   refresh();
 }

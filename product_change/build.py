@@ -48,7 +48,11 @@ def build():
         assert len(recent_reviewed) + len(early_reviewed) == len(REVIEWED), 'a correction names a record outside the reviewed cohorts'
         early = apply_corrections(early, early_reviewed)
         decisions.extend((url, *rating) for url, rating in early.items())
-        assert len(decisions) == 22588 and len({r[0] for r in decisions}) == 22588
+        from refresh import BASELINE_COUNT, load, release
+        assert len(decisions) == BASELINE_COUNT and len({r[0] for r in decisions}) == BASELINE_COUNT
+        refresh_rows, refresh_decisions = load()
+        assert not ({r[0] for r in decisions} & refresh_decisions.keys()), 'refresh overlaps the baseline'
+        decisions.extend((url, *rating) for url, rating in refresh_decisions.items())
         db.begin()
         # The 2010–2020 records join the corpus from the frozen directory snapshot, replaced whole on each build.
         db.execute('delete from announcements where classification_cohort = ?', [COHORT])
@@ -56,6 +60,10 @@ def build():
         assert {r['source_url'] for r in early_rows} == set(early)
         db.executemany(f'insert into announcements ({",".join(COLUMNS)}) values ({",".join("?" * len(COLUMNS))})',
                        [[r[c] for c in COLUMNS] for r in early_rows])
+        db.execute('delete from announcements where classification_cohort = ?', ['December 2026 refresh'])
+        assert all(row['classification_cohort'] == 'December 2026 refresh' for row in refresh_rows)
+        db.executemany(f'insert into announcements ({",".join(COLUMNS)}) values ({",".join("?" * len(COLUMNS))})',
+                       [[r[c] for c in COLUMNS] for r in refresh_rows])
         db.execute('create or replace table product_change_decisions(source_url varchar primary key,product_change_level varchar,product_change_reason varchar,product_change_basis varchar)')
         db.executemany('insert into product_change_decisions values (?,?,?,?)',decisions)
         for col in ['product_change_level','product_change_reason','product_change_basis']:
@@ -69,8 +77,8 @@ def build():
                 from announcements where product_change_level is not null order by announcement_date,source_url)
                 TO ? (FORMAT {ext}, {opts})""",[str(HERE/('announcements.'+ext))])
         counts=db.sql("""select year(announcement_date),product_change_level,count(*) from announcements
-            where product_change_level is not null and strftime(announcement_date,'%m-%d')<='10-28'
-            group by 1,2 order by 1,2""").fetchall()
+            where product_change_level is not null and strftime(announcement_date,'%m-%d')<=?
+            group by 1,2 order by 1,2""", params=[release()['cutoff'][5:]]).fetchall()
     with (HERE/'matched.csv').open('w') as f:
         w=csv.writer(f);w.writerow(['year','level','announcements']);w.writerows(counts)
     print(counts)
