@@ -5027,10 +5027,9 @@ year,service,level,announcements
 2025,aws-transfer-family,NA,6
 2025,aws-transfer-for-sftp,2,1
 2025,aws-transfer-for-sftp,3,1
-2025,aws-transform,2,1
+2025,aws-transform,2,2
 2025,aws-transform,3,3
 2025,aws-transform,U,2
-2025,aws-transform ,2,1
 2025,aws-transform-for-mainframe,3,2
 2025,aws-transform-vmware,2,2
 2025,aws-transit-gateway,3,2
@@ -5516,11 +5515,11 @@ year,service,level,announcements
 2026,aws-transfer-family,3,1
 2026,aws-transfer-family,NA,3
 2026,aws-transfer-for-sftp,2,1
-2026,aws-transform ,2,7
-2026,aws-transform ,3,9
-2026,aws-transform ,4,1
-2026,aws-transform ,NA,5
-2026,aws-transform ,U,1
+2026,aws-transform,2,7
+2026,aws-transform,3,9
+2026,aws-transform,4,1
+2026,aws-transform,NA,5
+2026,aws-transform,U,1
 2026,aws-transform-vmware,2,1
 2026,aws-transform-vmware,3,4
 2026,aws-transform-vmware,NA,1

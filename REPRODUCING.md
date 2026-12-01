@@ -1,6 +1,6 @@
 # Reproduce and share the AWS explorer release
 
-Release: 27 November 2026. The archive contains data, saved review evidence, analysis code, and charts. Reproduction replays recorded judgments; it does not ask an AI model to classify the records again.
+Release: 1 December 2026. The archive contains data, saved review evidence, analysis code, and charts. Reproduction replays recorded judgments; it does not ask an AI model to classify the records again.
 
 ## Run the included data
 
@@ -25,12 +25,12 @@ Each command does one step:
 1. `historical_audit.py score` scores the frozen 2021–2024 predictions against their saved references.
 2. `early_score.py` scores the 2010–2020 labels against their audit reference, and the bridge sample against the recorded labels. It writes `audit_metrics.json`, `bridge_metrics.json`, and `scores.txt` in `product_change/early_review/`. A rebuild writes the same bytes.
 3. `build.py` replays the decisions of all three labelling passes, applies recorded corrections, updates the database, and writes the CSV and JSON exports.
-4. `public_dataset.py` writes `product_change/public/aws-announcements-2026-11-27.parquet`: every record with nine fields and no saved announcement text. It selects fields from the database and classifies nothing.
+4. `public_dataset.py` writes `product_change/public/aws-announcements-2026-12-01.parquet`. It reads the database without changing it. The public export replaces 580 reasons with `Reason withheld` under the rule in [the data guide](DATA_GUIDE.md).
 5. `charts.py` writes four SVG charts and their aggregate CSV files.
 6. `verify.py` runs the integrated check.
 7. `substantive_trends/periods.py` rewrites `periods.json` and `periods.txt` in `substantive_trends/` from the rebuilt database. These are the period tables that `PERIODS_REPORT.md` is checked against. The command fails if that report quotes a number that is not in the tables. It needs only DuckDB.
 
-The integrated check covers source matches, unchanged 2021–2026 decisions, the replay of every 2010–2020 decision, exports, aggregates, and drill-down counts. It also checks that the public dataset contains all 22,588 records, agrees with the database, and contains no announcement text. Its expected final message is:
+The integrated check covers source matches, unchanged 2021–2026 decisions, the replay of every 2010–2020 decision, exports, aggregates, and drill-down counts. It also checks all 22,588 public records against the database. Only the 580 withheld reasons may differ. Its expected final message is:
 
 ```text
 Verified source coverage, unchanged recent ratings, chart cells, service tags and all 22,588 CSV/JSON records.
@@ -67,7 +67,7 @@ The 2025–2026 fresh-sample audit uses its own frozen predictions. Its saved ha
 
 ## Check the recorded reproduction
 
-`release/reproduction.json` records a successful clean-copy rebuild of the 27 November 2026 release. It lists one SHA-256 hash for each of 16 outputs: the exports and charts, the 2021–2024 audit files, the 2010–2020 scores and the public dataset. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
+`release/reproduction.json` records a successful clean-copy rebuild of the 27 November 2026 release. It lists one SHA-256 hash for each of 16 outputs: the exports and charts, the 2021–2024 audit files, the 2010–2020 scores and the public dataset. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`. The report does not cover the 1 December changes or the new Parquet file.
 
 To compare the rebuilt files with the recorded hashes, run:
 
@@ -101,7 +101,7 @@ Share the complete archive for local exploration and reproducible analysis. Reci
 
 For a smaller analysis handoff, share the current CSV or JSON, relevant SVG charts, release notes, and audit reports together. Keep source URLs, classification reasons, and the collection cutoff with any derivative tables. This documentation does not assign a new licence to AWS source text.
 
-The included server is a local viewer. The release bundle contains the explorer page but not the scripts that publish it as the hosted explorer. The public dataset is the only file in the release bundle prepared for publication, because it omits saved announcement text. Do not publish the rest of the release bundle.
+The included server is a local viewer. The release bundle contains the explorer page but not the scripts that publish it as the hosted explorer. For data sharing, use the current public dataset. Earlier dated public files remain unchanged and do not use the new reason rule. Do not publish the rest of the release bundle.
 
 ## Report a correction
 

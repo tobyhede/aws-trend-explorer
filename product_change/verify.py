@@ -27,9 +27,8 @@ def verify_chart_labels():
 
 def verify_public_dataset(db):
     """The public dataset holds every record, the nine public fields and no saved announcement text."""
-    from public_dataset import FIELDS, PATH
+    from public_dataset import FIELDS, PATH, WITHHELD_REASON, public_rows_sql
     assert PATH.is_file(), f'Public dataset missing: run product_change/public_dataset.py ({PATH.name})'
-    assert [p.name for p in PATH.parent.glob('*.parquet')]==[PATH.name]
     file=str(PATH)
     schema={name:kind for name,kind,*_ in db.execute('describe select * from read_parquet(?)',[file]).fetchall()}
     assert list(schema)==FIELDS and len(FIELDS)==9 and 'announcement_text' not in schema
@@ -39,8 +38,14 @@ def verify_public_dataset(db):
     # A record with no service tag carries 'unknown', never an empty or missing tag.
     assert db.execute("select count(*) from read_parquet(?) where service is null or service=''",[file]).fetchone()[0]==0
     columns=','.join(FIELDS)
-    for left,right in [('announcements','read_parquet(?)'),('read_parquet(?)','announcements')]:
-        assert db.execute(f'select count(*) from (select {columns} from {left} except select {columns} from {right})',[file]).fetchone()[0]==0
+    expected = f'({public_rows_sql(db)})'
+    for left, right in [(expected, 'read_parquet(?)'), ('read_parquet(?)', expected)]:
+        mismatch = db.execute(f'SELECT count(*) FROM (SELECT {columns} FROM {left} '
+                              f'EXCEPT SELECT {columns} FROM {right})', [file]).fetchone()[0]
+        assert mismatch == 0, f'{mismatch} public records differ from the expected projection'
+    withheld = db.execute('SELECT count(*) FROM read_parquet(?) WHERE product_change_reason = ?',
+                          [file, WITHHELD_REASON]).fetchone()[0]
+    assert withheld == 580, f'Expected 580 withheld reasons in this release, got {withheld}'
     text_fields=" || ' ' || ".join(f"coalesce(p.{name},'')" for name in FIELDS if name not in ['announcement_date','title'])
     leaked=db.execute(f"""select count(*) from read_parquet(?) p join announcements a using (source_url)
         where length(a.announcement_text)>length(a.title) and contains({text_fields},a.announcement_text)""",[file]).fetchone()[0]
@@ -94,8 +99,19 @@ def verify():
             assert aggregate and all(int(r['announcements'])>0 for r in aggregate)
             if name in ['annual','monthly']:assert sum(int(r['announcements']) for r in aggregate)==22588
             else:
-                actual={(str(y),service,level):n for y,service,level,n in db.sql("select year(announcement_date),tag,product_change_level,count(*) from announcements,unnest(string_split(service,'; ')) tags(tag) where strftime(announcement_date,'%m-%d')<='10-28' group by 1,2,3").fetchall()}
-                assert {(r['year'],r['service'],r['level']):int(r['announcements']) for r in aggregate}==actual
+                actual = {(str(y), service, level): n for y, service, level, n in db.sql(f"""
+                    SELECT year(announcement_date), tag, product_change_level, count(*)
+                    FROM (SELECT announcement_date, product_change_level, unnest({serve.SERVICE_TAGS}) AS tag
+                          FROM announcements)
+                    WHERE strftime(announcement_date, '%m-%d') <= '10-28'
+                    GROUP BY 1,2,3
+                """).fetchall()}
+                # The frozen release CSV can have separate rows for whitespace aliases.
+                expected_service_counts = {}
+                for row in aggregate:
+                    key = (row['year'], row['service'].strip(), row['level'])
+                    expected_service_counts[key] = expected_service_counts.get(key, 0) + int(row['announcements'])
+                assert expected_service_counts == actual
         for name in ['matched.svg','annual.svg','annual_full.svg','monthly.svg']:
             assert '<svg' in (HERE/name).read_text()
         verify_chart_labels()

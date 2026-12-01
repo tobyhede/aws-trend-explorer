@@ -23,6 +23,10 @@ FIRST = date(2010, 1, 1)
 LAST = date(2026, 10, 28)
 FIELDS = 'announcement_date,title,service,release_type,enhancement_facets,primary_scope,scope_basis,title_stage,product_change_level,product_change_reason,product_change_basis,source_url,announcement_text'
 
+# Trim each token before matching or counting, not the whole multi-service field.
+SERVICE_TAGS = "list_distinct(list_filter(list_transform(string_split(service, ';'), tag -> trim(tag)), tag -> tag != ''))"
+
+
 def records(db, sql, args=()):
     cursor = db.execute(sql, args)
     fields = [x[0] for x in cursor.description]
@@ -30,10 +34,13 @@ def records(db, sql, args=()):
 
 def filters(q):
     where, args = ['announcement_date between ? and ?'], [FIRST,LAST]
-    for field, param, sep in [('primary_scope','scope',None),('release_type','type',None),('service','service','; '),('enhancement_facets','facet','|')]:
+    for field, param, sep in [('primary_scope','scope',None),('release_type','type',None),('enhancement_facets','facet','|')]:
         if q.get(param):
             where.append(f"list_contains(string_split({field}, '{sep}'), ?)" if sep else f'{field} = ?')
             args.append(q[param])
+    if q.get('service'):
+        where.append(f'list_contains({SERVICE_TAGS}, ?)')
+        args.append(q['service'])
     if q.get('q'):
         where.append("contains(lower(title || ' ' || announcement_text), lower(?))")
         args.append(q['q'])
@@ -54,7 +61,7 @@ def drill(q):
 
 def options(db):
     result = {}
-    for key,expr in [('scope','primary_scope'),('type','release_type'),('service',"unnest(string_split(service,'; '))"),('facet',"unnest(string_split(enhancement_facets,'|'))")]:
+    for key,expr in [('scope','primary_scope'),('type','release_type'),('service',f'unnest({SERVICE_TAGS})'),('facet',"unnest(string_split(enhancement_facets,'|'))")]:
         result[key] = [x[0] for x in db.execute(f'SELECT DISTINCT {expr} AS value FROM announcements ORDER BY value').fetchall() if x[0]]
     return result
 
@@ -77,7 +84,7 @@ def overview(db,q):
         if cur>=first+timedelta(days=90): rolling.append({'date':cur,'count':round(window/13,3)})
         cur+=timedelta(days=1)
     breakdown={}
-    for key,expr in [('type','release_type'),('facet',"unnest(string_split(enhancement_facets,'|'))"),('service',"unnest(string_split(service,'; '))")]:
+    for key,expr in [('type','release_type'),('facet',"unnest(string_split(enhancement_facets,'|'))"),('service',f'unnest({SERVICE_TAGS})')]:
         breakdown[key]=records(db,f"""WITH tags AS (SELECT year(announcement_date) AS y,{expr} AS tag FROM selected
            WHERE year(announcement_date) IN (2025,2026) AND strftime(announcement_date,'%m-%d')<='10-28')
            SELECT tag,count(*) FILTER(WHERE y=2025) AS previous,count(*) FILTER(WHERE y=2026) AS current FROM tags
@@ -93,7 +100,7 @@ def overview(db,q):
     product_monthly=records(db,"SELECT strftime(announcement_date,'%Y-%m') AS month,product_change_level AS level,count(*) AS n FROM selected WHERE product_change_level IS NOT NULL GROUP BY 1,2 ORDER BY 1,2")
     product_annual=records(db,"SELECT year(announcement_date) AS year,product_change_level AS level,count(*) AS n FROM selected WHERE product_change_level IS NOT NULL AND strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1,2 ORDER BY 1,2")
     return {'product_monthly':product_monthly,'product_annual':product_annual,'magnitude_excluded':records(db,"SELECT year(announcement_date) AS year,count(*) AS n FROM selected WHERE year(announcement_date) IN (2025,2026) AND product_change_level='NA' AND strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1"),'magnitude':magnitude,'scope_months':scope_months,'scope_delta':scope_delta,'annual':annual,'monthly':months,'rolling':rolling,'breakdown':breakdown,
-            'total':sum(days.values()),'untagged':records(db,"SELECT year(announcement_date) AS year,count(*) AS n,count(*) FILTER(WHERE service='unknown') AS missing FROM selected WHERE strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1")}
+            'total':sum(days.values()),'untagged':records(db,f"SELECT year(announcement_date) AS year,count(*) AS n,count(*) FILTER(WHERE list_contains({SERVICE_TAGS}, 'unknown')) AS missing FROM selected WHERE strftime(announcement_date,'%m-%d')<='10-28' GROUP BY 1 ORDER BY 1")}
 
 def serve(database, port):
     if not database.is_file(): raise SystemExit(f'Database missing: {database}')

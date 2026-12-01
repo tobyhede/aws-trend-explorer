@@ -6,7 +6,7 @@ This is an AI reading of periods.txt, written by a Claude Code agent from the co
 
 The tables measure a proxy for shipped product change: how AI readers levelled AWS "What's New" announcements. They do not measure organisational performance or productivity, and say nothing about cause: not COVID, not layoffs, not anything else.
 
-Median yearly volume grew in every period, though some years fell, and counts at levels 3–5 and 2–5 are higher recently than before 2020. In later periods the level 3 share is lower and the level 2 share higher, but the measured reader drift is at least as large. The level mix does not show a real change in what was shipped.
+Median yearly volume rose from one period to the next. Counts at levels 3–5 and 2–5 are higher in recent years than before 2020. The share at level 3 fell across periods, while the share at level 2 rose. The bridge shows that the choice of labelling protocol can shift those shares. The period comparison cannot separate that effect from changes in AWS releases.
 
 ## Volume
 
@@ -30,9 +30,11 @@ Pre-COVID labels come from the two-reader protocol, which the bridge tested. Pos
 
 The bridge shows that difference is large. On the same records, the level 3 share was 14.0% recorded against 20.8% under the two-reader protocol used for 2010–2020. Levels 3–5 were 15.0% against 24.2%. Moves from level 2 to 3 (35) far outnumber moves from 3 to 2 (7). Overall agreement was 80.8%.
 
-The fall in level 3 share, from 17.4% to 12.5%, is not larger than the bridge gap of 14.0% against 20.8%, and runs in the direction the drift predicts. The rise in level 2 share matches those moves, so it too may be drift. The bridge prints no separate level 5 figure, so the fall in level 5 cannot be checked against it. The U share is near zero only under the two-reader protocol, which suggests a protocol effect.
+The fall in level 3 share, from 17.4% to 12.5%, is not larger than the bridge gap of 14.0% against 20.8%, and runs in the direction the drift predicts. The rise in level 2 share runs in the same direction as the bridge comparison. Neither comparison rules out a change in AWS releases. The bridge summary does not report a separate level 5 share. The U share is near zero only under the two-reader protocol, which suggests a protocol effect.
 
-Drift also differs within the post-COVID period. Agreement was 76.5% for 2021-2024 and 85.0% for 2025-2026. At levels 3–5, recorded against two-reader labels were 14.5% vs 25.5% and 15.5% vs 23.0%. That fits the 2024 to 2025 jump being partly a change of pass. Audit agreement was 90.2% for 2010-2020, 88.5% for 2021-2024 and 83.3% for 2025-2026 (first reading against an independent reading of 120 records, a different measure from the 2025–2026 fresh-sample audit that README.txt and RELEASE_NOTES.md quote), so readers also disagree within a protocol.
+The size of the bridge gap differs between the two recorded passes. Agreement was 76.5% for 2021-2024 and 85.0% for 2025-2026. At levels 3–5, recorded against two-reader labels were 14.5% vs 25.5% and 15.5% vs 23.0%. The bridge compares each recorded pass with the two-reader protocol. Neither comparison measures the effect of switching passes from 2024 to 2025.
+
+Audit agreement was 90.2% for 2010-2020, 88.5% for 2021-2024 and 83.3% for 2025-2026 (first reading against an independent reading of 120 records, a different measure from the 2025–2026 fresh-sample audit that README.txt and RELEASE_NOTES.md quote), so readers also disagree within a protocol.
 
 ## Limits
 

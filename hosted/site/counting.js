@@ -28,7 +28,7 @@ export function prepare(rows) {
     return {
       date: isoDate(row.announcement_date),
       title,
-      services: row.service ? row.service.split('; ') : [],
+      services: row.service ? [...new Set(row.service.split(';').map(tag => tag.trim()).filter(Boolean))] : [],
       type: row.release_type,
       facets: row.enhancement_facets ? row.enhancement_facets.split('|') : [],
       level: row.product_change_level,

@@ -22,8 +22,13 @@
 <p>The 2010–2020 labels agree with an independent AI reference on 90.2% of a weighted sample. But the protocol behind them rates higher than the one behind the 2021–2026 labels. On the bridge sample, level 3 is 20.8% of the new labels and 14.0% of the recorded ones. A difference between periods smaller than that is not a finding.</p>
 
 <h2>How the labels were made</h2>
-<p>Two AI readers on <code>claude-fable-5-2</code> rated every record without seeing each other's ratings. Each of the 303 disagreements went to a third reading on the same model. The third reader saw both ratings and their reasons. Each request ran as a fresh session with no tools and no project instructions. The prompt was the rubric on the <a href="data-guide.html">data guide</a>, with one added instruction. That instruction was to rate only the change the text describes at the time of publication.</p>
-<p>Every request, reply, and model name is saved with the release. The build replays the saved labels and never calls a model.</p>
+<p>The script requested <code>claude-fable-5-2</code> for two readings of every record. Neither request included the other reader's ratings. Each of the 303 disagreements went to a third request for the same model. That request included both ratings and their reasons. The script launched a separate process for each request and passed flags to disable tools and settings.</p>
+
+<p>The saved usage reports also show Haiku input and output tokens in all 751 attempts. The reports do not establish Haiku's role or all the context each model received.</p>
+
+<p>The prompt was the rubric on the <a href="data-guide.html">data guide</a>, with one added instruction. That instruction was to rate only the change the text describes at the time of publication.</p>
+
+<p>The saved evidence includes requests, replies, and model usage. The build replays the saved labels and never calls a model.</p>
 
 <h2>Audit against a blind reference</h2>
 <p>A hidden sample of 300 records was drawn before any reading, with at least 20 from each year. The labelling readers were not told which records it held. One blind reading by a different model, <code>claude-opus-5-5</code>, gives the audit reference.</p>
@@ -71,7 +76,7 @@
 
 <h2>Maintainer's check of level 4 and level 5 records</h2>
 <p>40 records were drawn from the 459 records of 2010–2020 at level 4 or level 5: 13 at level 4 and 27 at level 5. The draw used a saved seed. The maintainer reads each record and marks whether they agree with its level.</p>
-<p>The maintainer's readings have not been recorded in this release. Until they are, no person has checked any 2010–2020 label, and level 4 and level 5 trends remain provisional.</p>
+<p>The maintainer's readings have not been recorded in this release. Trends at levels 4 and 5 remain provisional.</p>
 
 <h2>Collection coverage</h2>
 <p>The 2010–2020 records are what the AWS directory API listed on 27 November 2026. Each year was compared with an archived copy of that year's announcement index page:</p>
@@ -83,7 +88,7 @@
 </ul>
 <p>Coverage of the whole collection has not been proven exhaustive.</p>
 <footer>
-  <p>Release 27 November 2026. Collection cutoff 28 October 2026.</p>
+  <p>Release 1 December 2026. Collection cutoff 28 October 2026.</p>
   <p>The magnitude levels, reasons and bases are classifications by Toby Hede, offered under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. To reuse them, credit “Toby Hede, AWS announcement explorer” and link to this site. Announcement titles and the linked announcement pages remain the property of Amazon Web Services and are outside that licence.</p>
   <p>This site is not affiliated with, sponsored by or endorsed by Amazon Web Services. It sets no cookies and loads nothing from other sites.</p>
 </footer>

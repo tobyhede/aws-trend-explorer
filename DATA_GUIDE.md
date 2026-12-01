@@ -1,8 +1,12 @@
 # Read the AWS announcement data
 
-Release: 27 November 2026. Use `product_change/announcements.csv` or `product_change/announcements.json` for the current classification. Both exports contain 22,588 records, one for each collected announcement from 1 January 2010 to 28 October 2026.
+Release: 1 December 2026. Use `product_change/announcements.csv` or `product_change/announcements.json` for the current classification. Each export contains 22,588 collected announcements. The collection period is 1 January 2010 through 28 October 2026. The earliest saved announcement is dated 1 February 2010.
 
-The public dataset, `product_change/public/aws-announcements-2026-11-27.parquet`, contains the same records with nine of these fields: every field below except `primary_scope`, `title_stage`, and `announcement_text`.
+The public dataset, `product_change/public/aws-announcements-2026-12-01.parquet`, contains the same records with nine fields. It omits `primary_scope`, `title_stage`, and `announcement_text`. Only `product_change_reason` can differ from the database.
+
+The public export replaces 580 reasons with `Reason withheld`. It checks each group of five consecutive words against all saved announcement bodies, including records outside the export. The check ignores case and punctuation, keeps common words, and exempts a group of words if it also appears in that record's own title.
+
+A match can come from ordinary phrasing or shared terminology. Shorter or reworded excerpts can escape the check. The marker does not prove copying, and the original reasons remain in the local data and evidence. Search cannot find the withheld wording. Earlier dated downloads remain unchanged and do not use this reason rule.
 
 ## Exported fields
 

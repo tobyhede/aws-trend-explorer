@@ -1,6 +1,10 @@
 <h1>Read the public dataset</h1>
 <p>Release: {release}. The public dataset is one Parquet file, <a href="{dataset}" download>{dataset_name}</a>. It holds {records} records, one for each collected AWS announcement from {first} to {cutoff}. The hosted explorer reads this same file.</p>
-<p>The file does not contain the text of any announcement. Follow a record's <code>source_url</code> to read the announcement on the AWS website.</p>
+<p>The file has no field for announcement bodies. Follow a record's <code>source_url</code> to read the announcement on the AWS website.</p>
+
+<p>This release shows <code>Reason withheld</code> for 580 records. The export checks groups of five consecutive words against all saved announcement bodies. The check ignores case and punctuation, keeps common words, and exempts words already present together in the record's own title.</p>
+
+<p>Matches can come from ordinary phrasing or shared terminology. The check can miss shorter or reworded excerpts. The marker does not prove copying. The original reasons remain in the local data and evidence. Earlier dated downloads do not use this reason rule.</p>
 
 <h2>Fields</h2>
 <p>The file has nine fields. <code>source_url</code> identifies a record in this release.</p>
@@ -12,7 +16,9 @@
 <tr><td><code>release_type</code></td><td>Text</td><td>Release-type label retained from an earlier classification. Empty before 2021.</td></tr>
 <tr><td><code>enhancement_facets</code></td><td>Text</td><td>Enhancement labels retained from an earlier classification, separated by <code>|</code>. Empty when the announcement has none, and for every announcement before 2021.</td></tr>
 <tr><td><code>product_change_level</code></td><td>Text</td><td>Magnitude level, defined below. It is text, not a number: the values are <code>1</code> to <code>5</code>, <code>U</code> and <code>NA</code>.</td></tr>
-<tr><td><code>product_change_reason</code></td><td>Text</td><td>Our explanation of the level, written from the announcement and the recorded review.</td></tr>
+
+<tr><td><code>product_change_reason</code></td><td>Text</td><td>Our explanation of the level, or <code>Reason withheld</code>.</td></tr>
+
 <tr><td><code>product_change_basis</code></td><td>Text</td><td>Provenance: which reading or adjudication produced the level.</td></tr>
 <tr><td><code>source_url</code></td><td>Text</td><td>Address of the official AWS announcement.</td></tr>
 </table>

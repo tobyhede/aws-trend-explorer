@@ -23,7 +23,7 @@
   <a href="data-guide.html">Data guide</a>
   <a href="release-notes.html">Release notes</a>
   <label class="theme">Theme <select id="theme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-  <a id="download" href="data/aws-announcements-2026-11-27.parquet" download>Download the dataset (Parquet)</a>
+  <a id="download" href="data/aws-announcements-2026-12-01.parquet" download>Download the dataset (Parquet)</a>
 </nav>
 
 <section class="limits" aria-labelledby="limitsTitle">
@@ -50,7 +50,7 @@
   <label>Service <select id="service"></select></label>
   <label>Enhancement facet <select id="facet"></select></label>
   <button type="reset" id="clear">Reset</button>
-  <p id="searchNote" class="note">Search matches announcement titles and our classification reasons. Announcement bodies are not in the public dataset and are not searched.</p>
+  <p id="searchNote" class="note">Search matches titles and available public reasons. Search does not use original wording from withheld reasons or saved announcement bodies.</p>
 </form>
 <div id="state" class="state" aria-live="polite"></div>
 <p id="total" class="total" aria-live="polite"></p>
@@ -131,7 +131,8 @@
 </section>
 
 <footer>
-  <p>Release <span data-release>27 November 2026</span>. Collection cutoff <span data-cutoff>28 October 2026</span>.</p>
+  <p>Release <span data-release>1 December 2026</span>. Collection cutoff <span data-cutoff>28 October 2026</span>.</p>
+
   <p>The magnitude levels, reasons and bases are classifications by Toby Hede, offered under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. To reuse them, credit “Toby Hede, AWS announcement explorer” and link to this site. Announcement titles and the linked announcement pages remain the property of Amazon Web Services and are outside that licence.</p>
   <p>This site is not affiliated with, sponsored by or endorsed by Amazon Web Services. It sets no cookies and loads nothing from other sites.</p>
 </footer>

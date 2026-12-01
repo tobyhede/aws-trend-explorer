@@ -5,6 +5,7 @@ It leaves out the rest of hosted/: the publishing and checking scripts.
 """
 import zipfile
 from pathlib import Path
+from public_dataset import NAME
 HERE=Path(__file__).resolve().parent
 def package():
     root=HERE.parent
@@ -13,6 +14,8 @@ def package():
     with zipfile.ZipFile(temporary,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as archive:
         for file in sorted(root.rglob('*')):
             parts=file.relative_to(root).parts
+            if parts[:2] == ('product_change', 'public') and file.suffix == '.parquet' and file.name != NAME:
+                continue
             if file.is_file() and (parts[0]!='hosted' or parts[:2]==('hosted','site')) and not any(p.startswith('.') or p=='__pycache__' for p in parts):
                 archive.write(file,file.relative_to(root))
         for source,target in [('historical/README.md','historical-methods.md'),('subtype_validation/README.md','subtype-methods.md')]:
@@ -24,7 +27,8 @@ def package():
         names=archive.namelist()
         assert not any(n.startswith('hosted/') and not n.startswith('hosted/site/') for n in names)
         assert 'hosted/site/index.html' in names and 'hosted/site/app.js' in names
-        assert len([n for n in names if n.startswith('product_change/public/') and n.endswith('.parquet')])==1
+        assert [n for n in names if n.startswith('product_change/public/') and n.endswith('.parquet')] == [
+            f'product_change/public/{NAME}']
         print(len(archive.infolist()),'verified archive members')
     temporary.replace(destination)
 if __name__=='__main__':package()
