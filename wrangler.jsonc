@@ -1,0 +1,10 @@
+// The hosted explorer as a Cloudflare Worker with static assets and no Worker script.
+// Only hosted/site/ is uploaded; its _headers file sets the security and cache headers.
+// Leave not_found_handling unset (it defaults to "none"): a missing path, _headers itself and anything
+// outside hosted/site/ must return 404, which hosted/smoke.mjs checks.
+{
+  "$schema": "https://unpkg.com/wrangler@4.169.1/config-schema.json",
+  "name": "aws-whats-new", // must match the Worker name in the Cloudflare dashboard
+  "compatibility_date": "2026-11-30",
+  "assets": { "directory": "./hosted/site" }
+}
