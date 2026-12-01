@@ -48,7 +48,7 @@ TEMPLATE = """<!doctype html>
 <nav aria-label="Site">{nav}</nav>
 {body}
 <footer>
-  <p>Release {release}. Collection cutoff {cutoff}.</p>
+  <p>Dataset version {release}. Collection cutoff {cutoff}.</p>
   <p>The magnitude levels, reasons and bases are classifications by Toby Hede, offered under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. To reuse them, credit “Toby Hede, AWS announcement explorer” and link to this site. Announcement titles and the linked announcement pages remain the property of Amazon Web Services and are outside that licence.</p>
   <p>This site is not affiliated with, sponsored by or endorsed by Amazon Web Services. It sets no cookies and loads nothing from other sites.</p>
 </footer>
@@ -69,10 +69,12 @@ def release():
     values = {key: re.search(rf"{key}: '(\d{{4}}-\d{{2}}-\d{{2}})'", source).group(1) for key in ['date', 'first', 'cutoff']}
     name = f"aws-announcements-{values['date']}.parquet"
     with duckdb.connect() as db:
-        records = db.execute('select count(*) from read_parquet(?)', [str(SITE / 'data' / name)]).fetchone()[0]
+        records, records_2026 = db.execute(
+            "select count(*), count(*) filter (where year(announcement_date)=2026) from read_parquet(?)",
+            [str(SITE / 'data' / name)]).fetchone()
     return {'release': long_date(values['date']), 'first': long_date(values['first']), 'cutoff': long_date(values['cutoff']),
             'cutoff_day': long_date(values['cutoff']).rsplit(' ', 1)[0], 'cutoff_mmdd': values['cutoff'][5:],
-            'dataset': 'data/' + name, 'dataset_name': name, 'records': f'{records:,}'}
+            'dataset': 'data/' + name, 'dataset_name': name, 'records': f'{records:,}', 'records_2026': f'{records_2026:,}', 'added': f'{records - 22588:,}'}
 
 
 def wrap(body, name, values):

@@ -1,4 +1,4 @@
-"""Recalculate descriptive trends from reviewed row-level decisions; no relabelling."""
+"""Recalculate the archived October trend study from the frozen public dataset."""
 import calendar
 import csv
 import hashlib
@@ -11,6 +11,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+OCTOBER_DATASET = ROOT / 'hosted/site/data/aws-announcements-2026-11-27.parquet'
+OCTOBER_DATASET_SHA256 = '842443ddc31de0723c5a2edb58f3b066e4ff8c13d3a0d3a7e5525f3b814b74f7'
+# Preserve which full CSV the original study used, although the rebuild needs only public fields.
+OCTOBER_SOURCE_CSV_SHA256 = '132d315f2d2aad64a2ab54fe848c975f25f45e27e85e8c9bef3e231116a48307'
 GROUPS = {'all': {'1','2','3','4','5','NA','U'}, 'parameter': {'1'},
           'refinement': {'2'}, 'broad': {'2','3','4','5'},
           'strict': {'3','4','5'}, 'outside': {'NA'}, 'unresolved': {'U'}}
@@ -34,12 +38,18 @@ def measure(rows, start, end):
     return result
 
 def main():
-    source=ROOT/'product_change/announcements.csv'
-    rows=list(csv.DictReader(source.open(newline='')))
-    assert len(rows)==22588 and len({r['source_url'] for r in rows})==22588
-    for r in rows:
-        r['_date']=date.fromisoformat(r['announcement_date'])
-        assert r['product_change_level'] in GROUPS['all']
+    import duckdb
+
+    assert hashlib.sha256(OCTOBER_DATASET.read_bytes()).hexdigest() == OCTOBER_DATASET_SHA256, 'October dataset changed'
+    with duckdb.connect() as db:
+        records = db.execute('''
+            select announcement_date, source_url, product_change_level, service
+            from read_parquet(?) order by announcement_date, source_url
+        ''', [str(OCTOBER_DATASET)]).fetchall()
+    assert len(records) == 22_588 and len({row[1] for row in records}) == 22_588
+    rows = [{'_date': day, 'product_change_level': level, 'service': service}
+            for day, _, level, service in records]
+    assert all(row['product_change_level'] in GROUPS['all'] for row in rows)
     years=[]
     for year in range(2021,2027):
         m={'year':year,**measure(rows,date(year,1,1),date(year,10,28))}
@@ -51,11 +61,11 @@ def main():
             m[group+'_u_only_yoy_low_pct']=growth(m[group],years[-1][group]+years[-1]['unresolved']) if years else None
             m[group+'_u_only_yoy_high_pct']=growth(m[group]+m['unresolved'],years[-1][group]) if years else None
         years.append(m)
-    # Reconcile independent row aggregation to published matched aggregates.
-    published=list(csv.DictReader((ROOT/'product_change/matched.csv').open()))
+    # Reconcile with the independent period tables for the archived October window.
+    archived = {row['year']: row for row in json.loads((HERE/'periods.json').read_text())['annual']}
     for m in years:
-        for group,levels in GROUPS.items():
-            assert m[group]==sum(int(r['announcements']) for r in published if int(r['year'])==m['year'] and r['level'] in levels)
+        totals = archived[m['year']]
+        assert (m['all'], m['strict'], m['broad']) == (totals['announcements'], totals['strict'], totals['broad'])
     months=[]
     for year in range(2021,2027):
         for month in range(1,13 if year<2026 else 11):
@@ -76,7 +86,7 @@ def main():
                          'strict_2025':a['strict'],'strict_2026':b['strict'],'strict_delta':b['strict']-a['strict']})
     services.sort(key=lambda r:(-r['strict_delta'],r['service']))
     for name,data in [('annual_matched.csv',years),('monthly.csv',months),('velocity_90_days.csv',recent),('service_changes.csv',services)]:write_csv(name,data)
-    result={'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'definitions':{k:sorted(v) for k,v in GROUPS.items()},'annual':years,'velocity':recent,
+    result={'source_sha256':OCTOBER_SOURCE_CSV_SHA256,'definitions':{k:sorted(v) for k,v in GROUPS.items()},'annual':years,'velocity':recent,
             'limits':['Descriptive corpus trends, not exhaustive AWS output.','AI-reviewed labels, not human ground truth.','U-only sensitivity excludes errors among assigned labels.','Broad and strict thresholds are analysis choices, not new taxonomy labels.']}
     (HERE/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     os.environ.setdefault('MPLCONFIGDIR',tempfile.gettempdir()+'/aws-trend-matplotlib')

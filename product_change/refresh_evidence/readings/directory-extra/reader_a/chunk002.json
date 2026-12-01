@@ -1,0 +1,51 @@
+{
+ "model": "claude-fable-5-2",
+ "system_sha256": "3e9f71c216d58458e5b323ad825a89ba5e54235dc6e1bed90fcc957cfa44c06a",
+ "indices": [
+  50,
+  51,
+  52,
+  53
+ ],
+ "user": "[\n {\n  \"index\": 50,\n  \"date\": \"2026-11-21\",\n  \"url\": \"https://aws.amazon.com/about-aws/whats-new/2026/11/web-search-amazon-bedrock/\",\n  \"title\": \"Web Search on Amazon Bedrock expands language support and country-aware search\",\n  \"text\": \"Web Search on Amazon Bedrock, the tool that grounds AI agents and applications in cited, current web information, now supports five new languages, plus non-US English, on Amazon Bedrock AgentCore and Amazon Bedrock: Spanish, French, German, Italian, and Japanese. Agents serving users in these languages get results that draw on local-language sources. We are also introducing a new optional country field that biases results toward sources from a specific country - just pass an ISO 3166-1 alpha-2 country code, such as “JP” or “DE”. This is useful for agents that serve users in multiple countries, for questions whose answer depends on the user's actual or preferred location (e.g., local regulations, prices or public officials), and for surfacing regional sources. Both the expanded language support and the optional country field are available today in every Region where Web Search is offered: US East (N. Virginia), US East (Ohio), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Europe (Ireland) for Web Search on Amazon Bedrock AgentCore, and US Regions for Web Search on Amazon Bedrock. Queries are processed in the Region you call, helping organizations meet data residency requirements. Existing customers get the new language capabilities automatically, with no code changes, and pricing is the same in every language. To get started with Web Search on Amazon Bedrock, checkout the developer guide and the web search product page .\"\n },\n {\n  \"index\": 51,\n  \"date\": \"2026-11-23\",\n  \"url\": \"https://aws.amazon.com/about-aws/whats-new/2026/11/aws-codedeploy-suspend-asg-processes/\",\n  \"title\": \"AWS CodeDeploy now supports suspending Amazon EC2 Auto Scaling processes\",\n  \"text\": \"AWS CodeDeploy can now suspend Amazon EC2 Auto Scaling processes during EC2 in-place deployments to Auto Scaling groups. CodeDeploy is a fully managed service that automates application deployments to Amazon EC2 instances, on-premises servers, AWS Lambda functions, and Amazon ECS services. This launch helps prevent scaling activities from terminating or replacing instances while CodeDeploy is updating them, which can cause a deployment to fail. You can choose to suspend any combination of these processes (Terminate, AZRebalance, InstanceRefresh, and ScheduledActions) on a deployment group, or on a single deployment. CodeDeploy suspends the processes you choose before it deploys and resumes them when the deployment succeeds, fails, or is stopped, so you don't need custom scripts to suspend and resume processes during deployments. A setting on the deployment group applies to every deployment in that group, including deployments that your existing pipelines start. You can configure this feature by using the CodeDeploy console, AWS Command Line Interface (AWS CLI), or AWS SDKs. This feature is available in all AWS Regions , including the AWS GovCloud (US) Regions and the China Regions. To learn more, see Suspending Amazon EC2 Auto Scaling processes during deployments in the AWS CodeDeploy User Guide , or visit the AWS CodeDeploy product page .\"\n },\n {\n  \"index\": 52,\n  \"date\": \"2026-11-23\",\n  \"url\": \"https://aws.amazon.com/about-aws/whats-new/2026/11/device-farm-device-connect/\",\n  \"title\": \"AWS Device Farm launches Device Connect for local access to remote Android devices\",\n  \"text\": \"AWS Device Farm , a service for testing mobile and web apps, now offers Device Connect. With Device Connect, you and AI agents can use remote Android devices from your local machine in an IDE, terminal, or development environment of your choice, as if it were plugged into your laptop. You can attach a debugger, profile performance, preview builds, run ADB (Android Debug Bridge) commands, and interact manually with the devices. You also get live video along with device and test logs. Tools and test frameworks that work with ADB locally now run on a real device that Device Farm manages for you. Previously, you used Device Farm devices manually in a web browser or for automated tests through APIs. You couldn't reach them from your local tools, such as Android Studio or a terminal. Device Connect closes that gap by connecting your local machine to a device hosted in AWS. Your existing ADB-based workflows run unchanged. To get started, install the Device Connect client from GitHub, create a remote access session on Device Farm, and attach to the session's device with the 'devicefarm-connect' command. Device Connect supports Android OS versions nine and later. The client runs on macOS, Linux, and Windows with no additional cost. Device usage is billed at standard Device Farm rates. Device Connect is available in the US West (Oregon) AWS Region. To learn more, see the AWS Device Farm Developer Guide .\"\n },\n {\n  \"index\": 53,\n  \"date\": \"2026-11-30\",\n  \"url\": \"https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes\",\n  \"title\": \"Amazon EBS announces Adaptive Volumes that charge for the storage you use, not the volume size you provision\",\n  \"text\": \"Amazon EBS announces Adaptive Volumes, the only cloud block storage that charges for the data stored on each volume, not the size you provision. Now you can size an Adaptive Volume for future growth without paying for unused storage and spend less time resizing volumes and moving data to lower-cost storage. When you migrate from on-premises you can keep your existing volume sizes without paying for unused storage. Adaptive Volumes are available for both the General Purpose and Provisioned IOPS volume types. EBS General Purpose Adaptive (gp3a) volumes are suited for large, long-running workloads such as single-instance databases, and reduce storage costs by up to 50% compared with gp3 for volumes over 250 GB. EBS Provisioned IOPS Adaptive (io2a) volumes are built for I/O-intensive, mission-critical applications, and reduce costs by up to 25% compared with io2. Both deliver the same performance and durability as gp3 and io2. Adaptive Volumes separate storage from performance, so you pay only for the data you store and the performance your application needs. You provision and pay for performance independently, and unlike gp3, gp3a does not include baseline IOPS and throughput. Storage is priced at the same per-GB rates as gp3 and io2, and a storage price up to 28% lower applies automatically once the data stored on a volume grows past 500 GB. Adaptive Volumes have TRIM enabled by default, so your storage costs go down when your application deletes data. You can track used storage with the VolumeConsumedBytes Amazon CloudWatch metric. When choosing the right volumes for your workloads, use the following guidance. For Provisioned IOPS workloads, use io2a in place of io2, because io2a delivers the same durability and performance while lowering your storage costs. For general purpose workloads with a volume that has more than 250 GB of unused space, use gp3a to lower your costs. For volumes smaller than 250 GB, such as boot volumes, you should use gp3. AWS Compute Optimizer analyzes your workloads and identifies the ones that will cost less on gp3a. You can use Elastic Volumes to change existing gp3 volumes to gp3a and io2 volumes to io2a without downtime. EBS Adaptive Volumes is available in the majority of AWS regions. For the full list of supported regions, visit the AWS Capabilities tool in Builder Center or see the user guide . To learn more, read the EBS Adaptive Volumes product page , documentation , and the Amazon EBS pricing page .\"\n }\n]",
+ "attempts": [
+  {
+   "model": "claude-fable-5-2",
+   "stop_reason": "success",
+   "request_id": "a2c82ed6-06ce-459d-95f0-de98e8b9d4c5",
+   "usage": {
+    "claude-fable-5-2": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3322,
+     "cache_read_input_tokens": 1265,
+     "output_tokens": 651
+    }
+   },
+   "retry_note": null,
+   "reply": "{\"ratings\": [{\"index\": 50, \"level\": \"2\", \"reason\": \"Adds more supported languages plus a new optional request field for steering results by country, extending the existing search tool.\", \"confidence\": \"high\"}, {\"index\": 51, \"level\": \"2\", \"reason\": \"Adds a configurable option to existing in-place deployments that pauses chosen scaling processes for the duration of the deployment.\", \"confidence\": \"high\"}, {\"index\": 52, \"level\": \"3\", \"reason\": \"Introduces a distinct new access path that lets local tools and ADB workflows reach hosted Android devices, where previously only browser or API use was possible.\", \"confidence\": \"high\"}, {\"index\": 53, \"level\": \"3\", \"reason\": \"Introduces two new volume types billed on consumed rather than provisioned storage, with performance bought separately; a distinct new capability inside EBS rather than a routine catalogue addition.\", \"confidence\": \"medium\"}]}",
+   "rejected": null
+  }
+ ],
+ "ratings": {
+  "50": {
+   "level": "2",
+   "reason": "Adds more supported languages plus a new optional request field for steering results by country, extending the existing search tool.",
+   "confidence": "high"
+  },
+  "51": {
+   "level": "2",
+   "reason": "Adds a configurable option to existing in-place deployments that pauses chosen scaling processes for the duration of the deployment.",
+   "confidence": "high"
+  },
+  "52": {
+   "level": "3",
+   "reason": "Introduces a distinct new access path that lets local tools and ADB workflows reach hosted Android devices, where previously only browser or API use was possible.",
+   "confidence": "high"
+  },
+  "53": {
+   "level": "3",
+   "reason": "Introduces two new volume types billed on consumed rather than provisioned storage, with performance bought separately; a distinct new capability inside EBS rather than a routine catalogue addition.",
+   "confidence": "medium"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "model": "claude-fable-5-2",
+ "system_sha256": "3e9f71c216d58458e5b323ad825a89ba5e54235dc6e1bed90fcc957cfa44c06a",
+ "indices": [
+  0
+ ],
+ "user": "[\n {\n  \"index\": 0,\n  \"date\": \"2026-11-30\",\n  \"url\": \"https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/\",\n  \"title\": \"Amazon EBS adds TRIM support for all volume types to reduce snapshot storage costs\",\n  \"text\": \"Amazon EBS adds TRIM support for all volume types, so deleted data on your volume is no longer included in your new snapshots, which lowers your snapshot storage costs. Applications that regularly write and delete data, such as databases that compact pages or drop temporary tables, benefit the most. TRIM is an industry-standard way for operating systems to tell storage which blocks no longer hold data. After you turn on TRIM for a volume and your operating system sends TRIM requests, Amazon EBS leaves those blocks out of the snapshots you take from then on. Existing snapshots do not change, and your savings depend on how often you delete data and take snapshots. For the new Amazon EBS Adaptive Volumes (gp3a and io2a), TRIM also lowers your volume costs, because Adaptive Volumes charge for the storage your data uses. For all other EBS volumes, TRIM lowers your snapshot costs, and your volume bill continues to be based on provisioned size. TRIM is enabled by default for Adaptive Volumes and disabled by default on all other volume types. You can turn TRIM on or off when you create or modify a volume with the Amazon EBS APIs. On an existing volume, the change takes effect after you detach and reattach the volume. Support for TRIM configuration in Amazon EC2 APIs for launching instances and creating images will be available soon. TRIM is supported for all EBS volume types attached to instances built on the AWS Nitro System and is availabily in the majority of AWS regions. For the full list of supported regions, visit the AWS Capabilities tool in Builder Center or see the user guide . To learn more, read the Amazon EBS documentation .\"\n }\n]",
+ "attempts": [
+  {
+   "model": "claude-fable-5-2",
+   "stop_reason": "success",
+   "request_id": "ac475b21-83ac-4c04-a763-47539093f4ca",
+   "usage": {
+    "claude-fable-5-2": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 1287,
+     "cache_read_input_tokens": 1265,
+     "output_tokens": 323
+    }
+   },
+   "retry_note": null,
+   "reply": "{\"ratings\": [{\"index\": 0, \"level\": \"2\", \"reason\": \"Adds an on/off TRIM setting to existing volume create and modify calls, so discarded blocks are left out of later snapshots; this extends existing volume and snapshot operations rather than adding a distinct new one.\", \"confidence\": \"medium\"}]}",
+   "rejected": null
+  }
+ ],
+ "ratings": {
+  "0": {
+   "level": "2",
+   "reason": "Adds an on/off TRIM setting to existing volume create and modify calls, so discarded blocks are left out of later snapshots; this extends existing volume and snapshot operations rather than adding a distinct new one.",
+   "confidence": "medium"
+  }
+ }
+}

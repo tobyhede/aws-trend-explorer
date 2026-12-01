@@ -1,12 +1,21 @@
-# AWS announcement explorer: 27 November 2026
+# AWS announcement explorer: 1 December 2026
 
-This release extends the corpus back to 2010 and gives every 2010–2020 announcement a product-change magnitude decision. The release contains 22,588 announcements from 1 January 2010 through 28 October 2026.
+The dataset contains 23,155 AWS announcements from 1 January 2010 through 30 November 2026. The dataset version identifies the file. The collection cutoff is the last publication date included.
 
 Classification describes the size of the announced product change itself. The categories do not measure customer consequences, engineering effort, or business value. AI readers produced the classifications and the audit references.
 
 The 2010–2020 labels come from a different review protocol from the 2021–2026 labels, and that protocol rates higher. Read any comparison across 2020 against the bridge sample results below.
 
-## Changes in this release
+## November refresh
+
+- Added 567 announcements dated 29 October to 30 November 2026. The collection check used the AWS directory and the official announcement feed. It kept one record for each confirmed pair of alternate addresses.
+- Saved the source records and ratings in `product_change/refresh_evidence/`. Two AI readers rated each record. A third reading settled disagreements. The three earlier audits did not test the new records.
+- Rebuilt the charts and the public dataset, `product_change/public/aws-announcements-2026-12-01.parquet`. The annual charts now count 1 January through 30 November in every year. The archived October studies did not change.
+- Kept all 22,588 earlier public records unchanged. The new records have magnitude ratings, but no release-type, enhancement-facet, scope, or title-stage labels.
+
+The November refresh uses the same two-reader method as the 2010–2020 pass. The bridge sample below shows that this method assigned level 3 more often than the earlier method. Do not use a change across those methods as evidence that AWS output changed.
+
+## Previous release on 27 November 2026
 
 - Added 8,421 announcements from 2010–2020, collected from the AWS directory API on 27 November 2026.
 - Labelled every 2010–2020 announcement with two independent AI readers, and a third reading for each of the 303 disagreements.
@@ -14,11 +23,11 @@ The 2010–2020 labels come from a different review protocol from the 2021–202
 - Added a bridge sample: 400 records from 2021–2026 read again under the 2010–2020 protocol, to measure how differently the two protocols rate.
 - Drew 40 records at levels 4 and 5 for a check by the maintainer.
 - Kept all 9,247 ratings for 2021–2024 and all 4,920 ratings for 2025–2026 as recorded.
-- Rebuilt the CSV, JSON, DuckDB and chart exports and the public dataset, `product_change/public/aws-announcements-2026-11-27.parquet`, to cover 2010–2026.
+- Rebuilt the CSV, JSON, DuckDB and chart exports and the public dataset, now preserved at `hosted/site/data/aws-announcements-2026-11-27.parquet`, to cover 2010–2026.
 - Added a comparison of three periods: pre-COVID (2010–2019), COVID (2020–2021) and post-COVID (2022–2026).
 - Extended the explorer page to 2010, with the periods marked and a caveat for records without a service tag.
 
-The annual comparison uses 1 January–28 October in every year. The monthly chart includes full earlier years and ends on 28 October 2026.
+That release used 1 January through 28 October in every year. Its dated public dataset remains available in `hosted/site/data/`.
 
 ## Collected records by year
 
@@ -43,7 +52,8 @@ Every collected record has a magnitude decision, including explicit needs-review
 | 2024 | 2,345 | 2021–2024 |
 | 2025 | 2,663 | 2025–2026 |
 | 2026, through 28 October | 2,257 | 2025–2026 |
-| Total | 22,588 | |
+| 2026, from 29 October to 30 November | 567 | November refresh |
+| Total | 23,155 | |
 
 ## How the 2010–2020 records were collected
 
@@ -85,7 +95,7 @@ So the 2010–2020 labels probably rate higher than the 2021–2026 labels would
 
 ## Period comparison
 
-`substantive_trends/periods.py` computes the level shares for each period, and `substantive_trends/PERIODS_REPORT.md` is an AI reading of those tables. The maintainer has not endorsed it.
+`substantive_trends/periods.py` computes level shares for each period using the archived October cutoff, and `substantive_trends/PERIODS_REPORT.md` is an AI reading of those tables. The maintainer has not endorsed it.
 
 Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID announcements. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. The report therefore does not treat it as a real change. Announcement volume and the counts at levels 2–5 and 3–5 are higher in 2025 and 2026 than in any year before 2020. They did not rise every year: levels 3–5 counted 181 in 2022 and 163 in 2024, below the 215 of 2019.
 
@@ -114,13 +124,13 @@ A separate fresh sample of 200 records from 2025–2026 was scored against a bli
 ## Checks completed
 
 - `verify.py` confirms unique source URLs and a magnitude decision for every record.
-- It confirms that every 2010–2020 decision replays from its saved readings, and that the 2021–2026 decisions are unchanged.
+- `verify.py` checks that 2010–2020 decisions and the November refresh replay from saved evidence. It also checks that all previous public records are unchanged.
 - It checks the exports, chart totals, service counts, and chart drill-down results.
-- It confirms that the public dataset holds all 22,588 records, agrees with the database, and contains no announcement text.
+- `verify.py` checks that the public dataset contains all 23,155 records, matches the database, and omits announcement text.
 - `early_checks.py` runs 26 offline checks of collection, labelling, scoring, sampling and the period tables, with canned replies.
 - `hosted/check.mjs` confirms that the explorer page's counts equal the verified annual, monthly, and per-service counts.
 
-The [reproduction evidence](release/reproduction.json) records the hashes of 16 outputs rebuilt from a clean copy of this release bundle, including the public dataset. The [verification report](product_change/verification_report.txt) records the integrated check result. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
+The [reproduction evidence](release/reproduction.json) records hashes for 16 outputs from the 27 November release, not the current dataset. The [earlier verification report](product_change/verification_report.txt) also covers the 27 November release. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
 
 ## Limits that remain
 
@@ -130,9 +140,9 @@ The [reproduction evidence](release/reproduction.json) records the hashes of 16 
 - Level 4 and level 5 trends are provisional. Agreement at level 4 is weak in every audit. The maintainer's check is not yet recorded.
 - The early years are small: 66 announcements in 2010 and 82 in 2011. Shares from such small counts change widely from year to year.
 - 232 records are marked needs review: 6 from 2010–2020, 204 from 2021–2024 and 22 from 2025–2026.
-- Service tags are unknown on 2,106 records. Between 77% and 98% of each year's records from 2010–2014 have no tag. Service tags can overlap, so service totals must not be added together.
-- The `primary_scope` and `title_stage` fields are unassessed before 2025. The release-type and enhancement labels are empty before 2021.
+- The October corpus had 2,106 records without service tags. Between 77% and 98% of each year's records from 2010–2014 have no tag. Service tags can overlap, so service totals must not be added together.
+- Scope and title-stage labels are unassessed before 2025 and after 28 October 2026. Local scope summaries omit records without a scope label. Release-type and enhancement-facet labels are empty before 2021 and after 28 October 2026.
 - Announcement counts are not counts of unique features or products. Preview, general availability, and regional rollout can produce separate announcements.
-- The release contains no publications after 28 October 2026. The release date is not the collection cutoff.
+- The dataset contains no publications after 30 November 2026.
 
 Prioritise broader independent review of rare categories and of collection coverage before making strong claims about category trends. Review this documentation whenever the corpus, rubric, or audit reference changes.

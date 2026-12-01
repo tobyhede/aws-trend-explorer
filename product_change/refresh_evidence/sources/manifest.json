@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "file": "initial/year-tagged/raw/2026_p0000.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0000.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=0",
+      "sha256": "2716fdd4e4cc852754ca571ffac164f395736f97fc54abf10b085f3f17f3e6cd"
+    },
+    {
+      "file": "initial/year-tagged/raw/2026_p0001.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0001.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=1",
+      "sha256": "8665411db462b0d909f3663012e7cb612957f3d089e52a0ab2abe3ad0b5da64d"
+    },
+    {
+      "file": "initial/directory-recent.json.gz",
+      "format": "directory",
+      "snapshot": "directory-recent.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=desc&size=2000&item.locale=en_US&page=0",
+      "sha256": "41d0c08b3548e3f1fc1eb0f486421279965fb269ec053466afe08054604b41cf"
+    },
+    {
+      "file": "initial/rss.xml.gz",
+      "format": "rss",
+      "snapshot": "rss.xml",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "sha256": "4d364f855e8ab5022d127a9058c2ab55e66019ea4290e1bf8ed2d9c19f9543fd"
+    },
+    {
+      "file": "initial-recheck/rss-observed.xml.gz",
+      "format": "rss",
+      "snapshot": "rss-observed.xml",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "sha256": "4d364f855e8ab5022d127a9058c2ab55e66019ea4290e1bf8ed2d9c19f9543fd"
+    },
+    {
+      "file": "observed-20261201T031748Z/year-tagged/raw/2026_p0000.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0000.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=0",
+      "sha256": "c050ca286063c7994dfc4cee8fd8348d2fd450418e4241a7727007ed772154a5"
+    },
+    {
+      "file": "observed-20261201T031748Z/year-tagged/raw/2026_p0001.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0001.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=1",
+      "sha256": "c3e64a273a15bbf042a910bbf91309c1b69d8619b7a5bc68c9b9fecd3fef931a"
+    },
+    {
+      "file": "observed-20261201T031748Z/recent-p0000.json.gz",
+      "format": "directory",
+      "snapshot": "recent-p0000.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=desc&size=2000&item.locale=en_US&page=0",
+      "sha256": "41d0c08b3548e3f1fc1eb0f486421279965fb269ec053466afe08054604b41cf"
+    },
+    {
+      "file": "observed-20261201T031748Z/rss.xml.gz",
+      "format": "rss",
+      "snapshot": "rss.xml",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "sha256": "4d364f855e8ab5022d127a9058c2ab55e66019ea4290e1bf8ed2d9c19f9543fd"
+    },
+    {
+      "file": "observed-20261201T041424Z/year-tagged/raw/2026_p0000.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0000.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=0",
+      "sha256": "a7ace0f1e3df4c106d24f2a2080fe64e39ff54ab24822394043a15e9f5328345"
+    },
+    {
+      "file": "observed-20261201T041424Z/year-tagged/raw/2026_p0001.json.gz",
+      "format": "directory",
+      "snapshot": "raw/2026_p0001.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=asc&size=2000&item.locale=en_US&tags.id=whats-new-v2%23year%232026&page=1",
+      "sha256": "3bef602e1e98d8d505c843159980eb20401b7ea2e1df68adf9bebd7c3b323c58"
+    },
+    {
+      "file": "observed-20261201T041424Z/recent-p0000.json.gz",
+      "format": "directory",
+      "snapshot": "recent-p0000.json",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=desc&size=2000&item.locale=en_US&page=0",
+      "sha256": "ea754f67b432cc9653379494c615a8f5a14a9e52e85be750b51f4e25545bc2db"
+    },
+    {
+      "file": "observed-20261201T041424Z/rss.xml.gz",
+      "format": "rss",
+      "snapshot": "rss.xml",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "sha256": "aefeb4bc96e44472f072fffde53f180ea16132e2508320d328b2f6efacbba7c0"
+    }
+  ]
+}

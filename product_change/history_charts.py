@@ -1,8 +1,11 @@
 """Deterministic SVG charts from exported, source-reviewed DuckDB counts."""
+import calendar
 import csv
 import html
 from datetime import date
 from pathlib import Path
+
+from refresh import release
 
 HERE = Path(__file__).resolve().parent
 LEVELS = ['1', '2', '3', '4', '5', 'U', 'NA']
@@ -51,7 +54,7 @@ def chart(source, destination, key, title, subtitle):
             parts.append(f'<text x="{left+index*step+step/2:.3f}" y="{bottom-8:.3f}" font-size="14" text-anchor="middle">{total:,}</text>')
     parts.extend(['<text x="35" y="565" font-size="15">Source: collected official AWS What’s New announcements. AI source judgments; see historical_review/report.html.</text>',
                   '<text x="35" y="592" font-size="15">Outside scale includes regional rollout, pricing-only, compliance and non-product announcements.</text>',
-                  '<text x="35" y="619" font-size="15">Magnitude describes the change itself. Historical source coverage is spot-checked, not proven exhaustive.</text></g></svg>'])
+                  '<text x="35" y="619" font-size="15">Magnitude describes the change itself. Late 2026 used a different rating method.</text></g></svg>'])
     (HERE / destination).write_text(''.join(parts))
 
 
@@ -62,12 +65,15 @@ def span(source, key):
 
 
 def charts():
+    cutoff = date.fromisoformat(release()['cutoff'])
+    end = f'{cutoff:%B} {cutoff.day}'
+    partial = ' · last month is partial' if cutoff.day < calendar.monthrange(cutoff.year, cutoff.month)[1] else ''
     first, last = span('matched.csv', 'year')
-    chart('matched.csv', 'annual.svg', 'year', 'AWS product-change magnitude · matched annual periods', f'January 1–October 28 each year · {first}–{last} · announcement counts')
-    chart('annual.csv', 'annual_full.svg', 'year', 'AWS product-change magnitude · calendar-year totals', f'{first}–{int(last) - 1} complete calendar periods; {last} ends October 28 and is not directly comparable')
+    chart('matched.csv', 'annual.svg', 'year', 'AWS product-change magnitude · matched annual periods', f'January 1–{end} each year · {first}–{last} · announcement counts')
+    chart('annual.csv', 'annual_full.svg', 'year', 'AWS product-change magnitude · calendar-year totals', f'{first}–{int(last) - 1} complete calendar periods; {last} ends {end} and is not directly comparable')
     first_month, _ = span('monthly.csv', 'month')
     opening = date.fromisoformat(first_month + '-01').strftime('%B %Y')
-    chart('monthly.csv', 'monthly.svg', 'month', 'AWS product-change magnitude · monthly publication volume', f'{opening}–October 28, {last} · last month is partial · announcement counts')
+    chart('monthly.csv', 'monthly.svg', 'month', 'AWS product-change magnitude · monthly publication volume', f'{opening}–{end}, {last}{partial} · announcement counts')
 
 
 if __name__ == '__main__':

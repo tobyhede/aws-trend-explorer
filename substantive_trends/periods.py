@@ -157,7 +157,7 @@ def check_report(report, tables_text):
 def main():
     import duckdb
     with duckdb.connect(str(ROOT / 'announcements.duckdb'), read_only=True) as db:
-        rows = db.sql("select cast(announcement_date as varchar), product_change_level from announcements where product_change_level is not null").fetchall()
+        rows = db.sql("select cast(announcement_date as varchar), product_change_level from announcements where product_change_level is not null and announcement_date <= '2026-10-28'").fetchall()
     assert len(rows) == 22588, len(rows)
     result = tables(rows)
     context = reader_context()

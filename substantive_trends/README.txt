@@ -10,10 +10,11 @@ From the extracted explorer folder, install the chart dependency and run:
 .venv/bin/python -m pip install -r substantive_trends/requirements.txt
 .venv/bin/python substantive_trends/recalculate.py
 
-The script reads product_change/announcements.csv and checks its annual
-aggregations against product_change/matched.csv. The script writes CSV,
-JSON, PNG, and SVG files in this folder. REPORT.md is the written interpretation
-of the released results; update it if the input data changes.
+The script reads the archived public dataset at
+hosted/site/data/aws-announcements-2026-11-27.parquet. It checks annual
+totals against periods.json for the original 28 October window. The script
+writes CSV, JSON, PNG, and SVG files in this folder. REPORT.md describes
+that October study, not later explorer updates.
 
 Broad means levels 2–5. Strict means levels 3–5. Neither includes unresolved
 records, parameter changes, or outside-scale announcements. The thresholds

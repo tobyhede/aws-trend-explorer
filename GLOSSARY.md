@@ -17,7 +17,9 @@ _Avoid_: Export, public export, download file
 ### Analysis
 
 **Substantive output**:
-The number of announcements at levels 3–5 (strict) or 2–5 (broad), U and NA excluded, each year counted over the matched period, 1 January – 28 October, read together with the share of all announcements at each level. It is a proxy for shipped product change, not a measure of how well the organisation performed.
+The number of announcements at levels 3–5 (strict) or 2–5 (broad). The count excludes needs-review and outside-scale records. The archived period report counts 1 January to 28 October in each year.
+
+Read the counts with the shares at each level. This measures reported product change, not organisational performance.
 _Avoid_: Org performance, productivity, velocity
 
 **Pre-COVID period**:
@@ -53,8 +55,11 @@ The labelling of the 9,247 records from 2021–2024: one AI reader per record, w
 _Avoid_: Historical pass, earlier pass
 
 **2025–2026 pass**:
-The labelling of the 4,920 records from 2025–2026: one AI reader per record. Its evidence is in `product_change/source_review/`.
+The labelling of the 4,920 records from 2025 through 28 October 2026. One AI reader rated each record. Its evidence is in `product_change/source_review/`.
 _Avoid_: Recent pass, recent ratings, earlier pass
+
+**November refresh**:
+The 567 additional announcements dated 29 October to 30 November 2026. Two AI readers rated each record. A third reading settled disagreements. The saved evidence is in `product_change/refresh_evidence/`.
 
 **2010–2020 audit**:
 The 2010–2020 pass's labels scored against one blind reading of the hidden sample by a different model. Its evidence is in `product_change/early_review/`, beside the bridge sample and the maintainer's check.

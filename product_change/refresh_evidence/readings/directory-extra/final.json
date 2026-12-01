@@ -1,0 +1,986 @@
+{
+ "https://aws.amazon.com/about-aws/whats-new/2026/10/step-functions-workflows-ai-agent-tools/": {
+  "index": 0,
+  "level": "2",
+  "reason": "Adds Step Functions workflows as another target type that agents can call through the existing gateway.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds Step Functions workflows as another target type that agents can call through the existing gateway.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds Step Functions workflows as another connector target type for the existing agent gateway tool mechanism.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-connect-email-draft-save/": {
+  "index": 1,
+  "level": "2",
+  "reason": "Email authoring gains automatic draft persistence and restore, refining an existing channel.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Email authoring gains automatic draft persistence and restore, refining an existing channel.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Autosave and restore of drafts refines the existing email handling experience, with draft data exposed in storage.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/10/connect-wait-block-cases-tool-events/": {
+  "index": 2,
+  "level": "2",
+  "reason": "An existing flow block gains two more event types it can wait on.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "An existing flow block gains two more event types it can wait on.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "An existing flow block gains two more event types it can wait on.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-queue-kafka-esm/": {
+  "index": 3,
+  "level": "3",
+  "reason": "Introduces a distinct queue-style consumption mode for Kafka event sources that decouples concurrency from partitions.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Introduces a distinct queue-style consumption mode for Kafka event sources that decouples concurrency from partitions.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Introduces a share-group based queue consumption mode that changes how Kafka event sources are polled and parallelised.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/textract-tokyo-zurich/": {
+  "index": 4,
+  "level": "NA",
+  "reason": "Purely a regional expansion of an existing service.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "NA",
+   "reason": "Purely a regional expansion of an existing service.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "NA",
+   "reason": "Purely a regional rollout of an existing service with a subset of operations.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-ssm-parameter-store-allows-organization-validation-with-new-data-types/": {
+  "index": 5,
+  "level": "2",
+  "reason": "Extends the existing parameter data-type option with more validated types and type filtering.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Extends the existing parameter data-type option with more validated types and type filtering.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "More typed-validation options and type filtering extend existing parameter creation and listing.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-functions-default-quotas/": {
+  "index": 6,
+  "level": "1",
+  "reason": "Raises default quotas for executions and API request rates.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Raises default quotas for executions and API request rates.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Default quotas for executions and API request rates are raised.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/web-answer-amazon-bedrock/": {
+  "index": 7,
+  "level": "3",
+  "reason": "A new managed tool that returns synthesised cited answers is added to the existing agent platform.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "A new managed tool that returns synthesised cited answers is added to the existing agent platform.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "A new managed answer-synthesis tool with its own per-call pricing is added inside the existing agent platform.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-redshift-expands-super-to-16-million-bytes/": {
+  "index": 8,
+  "level": "1",
+  "reason": "Raises the maximum string size inside an existing data type.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Raises the maximum string size inside an existing data type.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Maximum string size inside a semi-structured data type is raised.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-dms-schema-conversion-expands-offline-source-conversion-to-oracle/": {
+  "index": 9,
+  "level": "2",
+  "reason": "An existing offline conversion feature is extended to one more source engine.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "An existing offline conversion feature is extended to one more source engine.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "An existing offline conversion mode is extended to one more source database engine.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-log-retention/": {
+  "index": 10,
+  "level": "3",
+  "reason": "New account-scoped policy construct for retention, with its own management operations.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "New account-scoped policy construct for retention, with its own management operations.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "A new account-scoped policy construct for retention, with prefix targeting, is added alongside per-log-group settings.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-elasticache-serverless-search-aggregations/": {
+  "index": 11,
+  "level": "3",
+  "reason": "Serverless caches gain a distinct search and aggregation query interface.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Serverless caches gain a distinct search and aggregation query interface.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Serverless caches gain a search and aggregation query capability spanning vector, text and hybrid modes.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-aurora-rds-postgresql-mysql-mariadb-r9g-instances/": {
+  "index": 12,
+  "level": "1",
+  "reason": "Adds a new hardware generation to the list of database instance classes.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Adds a new hardware generation to the list of database instance classes.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Routine addition of a new instance family to the database instance catalogue.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-batch-eks-security-context/": {
+  "index": 13,
+  "level": "2",
+  "reason": "Job definitions gain more security-context fields at container and pod level.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Job definitions gain more security-context fields at container and pod level.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Extra security context fields become configurable in existing job definitions.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/Connect-Custom-agent-interactive-responses": {
+  "index": 14,
+  "level": "2",
+  "reason": "The existing assist experience gains richer interactive UI response elements.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "The existing assist experience gains richer interactive UI response elements.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "The existing assistant's responses gain richer interactive UI elements for reviewing and confirming actions.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/kms-key-sharing-resource-access-manager/": {
+  "index": 15,
+  "level": "3",
+  "reason": "First integration enabling a new key-sharing mechanism, alongside expanded managed-permission features in the sharing service.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "First integration enabling a new key-sharing mechanism, alongside expanded managed-permission features in the sharing service.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "First integration letting keys be shared through the resource-sharing service, plus new reusable permission features there.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/secrets-manager-managed-external-secrets-auth0-okta-palo-alto/": {
+  "index": 16,
+  "level": "2",
+  "reason": "Three more third-party providers are added to an existing managed rotation feature.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Three more third-party providers are added to an existing managed rotation feature.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Three more third-party providers are added to an existing managed rotation feature.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/security-hub-detects-vulnerable-software/": {
+  "index": 17,
+  "level": "2",
+  "reason": "Exposure findings gain a new runtime-based trait that adjusts severity.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Exposure findings gain a new runtime-based trait that adjusts severity.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Existing exposure findings gain a new runtime-based trait that adjusts severity.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/security-hub-network-scanning-rds/": {
+  "index": 18,
+  "level": "2",
+  "reason": "An existing scanning feature is extended to cover another resource type.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "An existing scanning feature is extended to cover another resource type.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "An existing reachability scanning feature is extended to cover another resource type.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-c8gn/": {
+  "index": 19,
+  "level": "NA",
+  "reason": "Regional availability of an existing instance family only.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "NA",
+   "reason": "Regional availability of an existing instance family only.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "NA",
+   "reason": "Regional availability expansion only for an existing instance family.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-c8ine": {
+  "index": 20,
+  "level": "NA",
+  "reason": "Regional availability of an existing instance family only.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "NA",
+   "reason": "Regional availability of an existing instance family only.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "NA",
+   "reason": "Regional availability expansion only for an existing instance family.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-managed-instances-scale-to-zero/": {
+  "index": 21,
+  "level": "2",
+  "reason": "The existing scaling control now allows a zero minimum, with automatic resume on demand.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "The existing scaling control now allows a zero minimum, with automatic resume on demand.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "The minimum environment setting can now be zero, giving idle scale-down and on-demand scale-up behaviour.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/dynamodb-caching-elasticache/": {
+  "index": 22,
+  "level": "3",
+  "reason": "New managed write-through caching capability for DynamoDB tables delivered through the serverless cache.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "New managed write-through caching capability for DynamoDB tables delivered through the serverless cache.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "A new managed write-through caching capability for database tables is added to the serverless cache service at no separate charge.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/announcing-distributed-kv-caching-for-self-hosted-llms-with-amazon-elasticache/": {
+  "index": 23,
+  "level": "3",
+  "reason": "Adds a distinct shared KV-state caching capability for GPU inference fleets within the existing cache service.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Adds a distinct shared KV-state caching capability for GPU inference fleets within the existing cache service.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "A new shared inference-state caching capability for GPU fleets is added to the cache service on specific node types.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-extenddb-1-0/": {
+  "index": 24,
+  "level": "5",
+  "reason": "A standalone open-source DynamoDB-compatible adapter is positioned as its own adoptable offering at first production release.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "5",
+   "reason": "A standalone open-source DynamoDB-compatible adapter is positioned as its own adoptable offering at first production release.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "5",
+   "reason": "First production release of a separately named open source database-API-compatible adapter customers can adopt on their own backends.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/iam-account-access-manager-easier/": {
+  "index": 25,
+  "level": "2",
+  "reason": "Adds managed policies, IaC support and partner integrations around an existing access feature.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds managed policies, IaC support and partner integrations around an existing access feature.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds managed policies, IaC support and more partner integrations around an existing access feature.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-hyperpod-higher-pod-density/": {
+  "index": 26,
+  "level": "1",
+  "reason": "Raises the per-node pod capacity ceiling on existing clusters.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Raises the per-node pod capacity ceiling on existing clusters.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Raises the per-node pod capacity ceiling on existing clusters.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ivs-real-time-streaming-linux-broadcast-sdk": {
+  "index": 27,
+  "level": "2",
+  "reason": "Extends the existing broadcast SDK family to a further platform, audio only.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Extends the existing broadcast SDK family to a further platform, audio only.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Extends the existing broadcast SDK family to a further platform, audio only.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-polly-now-supports-voice-cloning/": {
+  "index": 28,
+  "level": "3",
+  "reason": "Introduces custom voice creation from speaker recordings, a distinct new operation within the speech service.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Introduces custom voice creation from speaker recordings, a distinct new operation within the speech service.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Introduces custom voice creation from speaker recordings as a distinct new function in the TTS service.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/": {
+  "index": 29,
+  "level": "1",
+  "reason": "Doubles the maximum function timeout, a limit change.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Doubles the maximum function timeout, a limit change.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Maximum function duration limit is doubled.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-outposts-thf-european-sovereign/": {
+  "index": 30,
+  "level": "NA",
+  "reason": "Purely a regional availability expansion for existing hardware.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "NA",
+   "reason": "Purely a regional availability expansion for existing hardware.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "NA",
+   "reason": "Purely a regional availability extension for existing hardware.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-rtb-fabric-modules-marketplace/": {
+  "index": 31,
+  "level": "3",
+  "reason": "Lets customers find and attach inline partner modules to bidding traffic via the marketplace, a distinct new capability.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Lets customers find and attach inline partner modules to bidding traffic via the marketplace, a distinct new capability.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Lets users find and attach inline third-party processing modules to bidding traffic via the marketplace, a distinct new function.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-application-centric-migration": {
+  "index": 32,
+  "level": "3",
+  "reason": "Adds application grouping across all migration stages plus owner surveys and a new tracking dashboard.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Adds application grouping across all migration stages plus owner surveys and a new tracking dashboard.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Adds a migration dashboard, owner surveys and application grouping across stages of the existing migration tool.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-assessment-and-planning": {
+  "index": 33,
+  "level": "2",
+  "reason": "Merges two previously separate job types into one workflow sharing a single inventory.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Merges two previously separate job types into one workflow sharing a single inventory.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Merges two previously separate job types into one workflow sharing a single inventory.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-execution-sdk-rust/": {
+  "index": 34,
+  "level": "2",
+  "reason": "Adds another language SDK for an existing durable workflow feature.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds another language SDK for an existing durable workflow feature.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Brings an existing durable workflow model to an additional programming language through a new SDK.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/license-manager-hybrid-ad-support/": {
+  "index": 35,
+  "level": "2",
+  "reason": "Adds another supported directory type for existing user-based subscription licensing.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds another supported directory type for existing user-based subscription licensing.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds another directory type as a supported target for user-based licence subscriptions.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/parameter-store-raises-api-throughput-limits/": {
+  "index": 36,
+  "level": "1",
+  "reason": "Raises default request-rate quotas on five API operations.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Raises default request-rate quotas on five API operations.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Default API rate quotas are raised for five operations.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/partner-central-ai-listing/": {
+  "index": 37,
+  "level": "3",
+  "reason": "New AI drafting workflow for listings, plus solution pages, leads-only listings and metering tests.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "New AI drafting workflow for listings, plus solution pages, leads-only listings and metering tests.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "New AI drafting workflow for listings plus solution pages, leads-only listings and metering tests.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-adds-new-capabilities/": {
+  "index": 38,
+  "level": "2",
+  "reason": "Bundle of incremental improvements to blueprints, catalog administration, profiling and a notebook engine version.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Bundle of incremental improvements to blueprints, catalog administration, profiling and a notebook engine version.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Bundle of incremental improvements to blueprints, catalogue admin, profiling scope and a notebook engine version.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-billing-cost-management-apis-payment-status/": {
+  "index": 39,
+  "level": "3",
+  "reason": "New programmatic API set exposing balances, invoices and payment methods that were previously console-only.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "New programmatic API set exposing balances, invoices and payment methods that were previously console-only.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "New programmatic API set exposing balances, invoices and payment methods previously only in the console.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-10K-batch-size-SQSFIFO/": {
+  "index": 40,
+  "level": "1",
+  "reason": "Raises the maximum batch size limit for an existing event source configuration.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Raises the maximum batch size limit for an existing event source configuration.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Maximum batch size limit is raised for one queue type in an existing polling mode.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-cost-optimization-recommendations/": {
+  "index": 41,
+  "level": "2",
+  "reason": "One more check added to an existing advisory service's cost checks, pointing at an already available compute option; no new interface.",
+  "confidence": "medium",
+  "basis": "early_review: readers disagreed; adjudicated by claude-fable-5-2",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds a new recommendation check to an existing advisory tool, pointing at an existing compute option.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "New automated analysis that produces savings estimates and sizing guidance for moving functions to another compute mode.",
+   "confidence": "medium"
+  },
+  "adjudication": {
+   "level": "2",
+   "reason": "One more check added to an existing advisory service's cost checks, pointing at an already available compute option; no new interface.",
+   "confidence": "medium"
+  }
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-addon-custom-telemetry/": {
+  "index": 42,
+  "level": "3",
+  "reason": "The agent gains an application telemetry ingestion endpoint and monitor-based metric scraping, a new collection interface.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "The agent gains an application telemetry ingestion endpoint and monitor-based metric scraping, a new collection interface.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Agent gains an application telemetry ingestion endpoint and monitor-based scraping, a new collection path.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-kubernetes-tools/": {
+  "index": 43,
+  "level": "2",
+  "reason": "Extends existing container monitoring with prebuilt dashboards for more open source tools.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Extends existing container monitoring with prebuilt dashboards for more open source tools.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds prebuilt dashboards and metrics for more third-party tools within existing container monitoring.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-otel-addon-filtering/": {
+  "index": 44,
+  "level": "2",
+  "reason": "Adds include and exclude filter controls to an existing collection add-on.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds include and exclude filter controls to an existing collection add-on.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds include and exclude controls over what the existing add-on collects.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-promql-query-30days/": {
+  "index": 45,
+  "level": "1",
+  "reason": "Lengthens the maximum query time range from a week to a month.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "1",
+   "reason": "Lengthens the maximum query time range from a week to a month.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "1",
+   "reason": "Query time-range limit is lengthened from a week to a month.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/device-farm-test-insights/": {
+  "index": 46,
+  "level": "2",
+  "reason": "Existing run-result APIs return richer per-test and per-device data; despite the feature name, no new operation or interface is introduced.",
+  "confidence": "medium",
+  "basis": "early_review: readers disagreed; adjudicated by claude-fable-5-2",
+  "reader_a": {
+   "level": "2",
+   "reason": "Existing APIs return richer per-test and per-device result data; no new interface is described.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Named new per-test and per-device analysis feature with root causes, videos and timing statistics, though delivered via existing APIs.",
+   "confidence": "low"
+  },
+  "adjudication": {
+   "level": "2",
+   "reason": "Existing run-result APIs return richer per-test and per-device data; despite the feature name, no new operation or interface is introduced.",
+   "confidence": "medium"
+  }
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/dynamodb-vector-filters/": {
+  "index": 47,
+  "level": "2",
+  "reason": "Adds more operators to the existing filter expression of the vector search call.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds more operators to the existing filter expression of the vector search call.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Widens the set of operators accepted in an existing search filter expression.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/network-firewall-automated-internet/": {
+  "index": 48,
+  "level": "4",
+  "reason": "Preview of a new centrally managed operating mode that enforces policy at gateways organisation-wide with built-in address translation.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "4",
+   "reason": "Preview of a new centrally managed operating mode that enforces policy at gateways organisation-wide with built-in address translation.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "4",
+   "reason": "New centrally managed operating mode that enforces inspection and NAT at gateways organisation-wide without routing changes.",
+   "confidence": "medium"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure": {
+  "index": 49,
+  "level": "2",
+  "reason": "Adds another cloud provider as a telemetry source; the text does not establish it as the first such connector.",
+  "confidence": "medium",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds another cloud provider as a telemetry source; the text does not establish it as the first such connector.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds another cloud provider as a telemetry source; the text does not show it is the first external source.",
+   "confidence": "low"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/web-search-amazon-bedrock/": {
+  "index": 50,
+  "level": "2",
+  "reason": "Adds more supported languages plus a new optional request field for steering results by country, extending the existing search tool.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds more supported languages plus a new optional request field for steering results by country, extending the existing search tool.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds more supported languages (a catalogue change) plus a new optional request field for country biasing, which extends the existing search operation.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-codedeploy-suspend-asg-processes/": {
+  "index": 51,
+  "level": "2",
+  "reason": "Adds a configurable option to existing in-place deployments that pauses chosen scaling processes for the duration of the deployment.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds a configurable option to existing in-place deployments that pauses chosen scaling processes for the duration of the deployment.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "2",
+   "reason": "Adds a configurable option to existing in-place deployments that pauses selected scaling processes for the duration of the deployment.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/device-farm-device-connect/": {
+  "index": 52,
+  "level": "3",
+  "reason": "Introduces a distinct new access path that lets local tools and ADB workflows reach hosted Android devices, where previously only browser or API use was possible.",
+  "confidence": "high",
+  "basis": "early_review: two claude-fable-5-2 readers agreed",
+  "reader_a": {
+   "level": "3",
+   "reason": "Introduces a distinct new access path that lets local tools and ADB workflows reach hosted Android devices, where previously only browser or API use was possible.",
+   "confidence": "high"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "Introduces a distinct new access path, with a local client and ADB tunnelling to hosted devices, inside the existing device testing service.",
+   "confidence": "high"
+  },
+  "adjudication": null
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes": {
+  "index": 53,
+  "level": "3",
+  "reason": "Two new volume types billed on consumed data with performance bought separately; distinct and non-routine, but attached and managed through the existing block storage model.",
+  "confidence": "medium",
+  "basis": "early_review: readers disagreed; adjudicated by claude-fable-5-2",
+  "reader_a": {
+   "level": "3",
+   "reason": "Introduces two new volume types billed on consumed rather than provisioned storage, with performance bought separately; a distinct new capability inside EBS rather than a routine catalogue addition.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "4",
+   "reason": "New family of volume types that bills on consumed data and decouples performance from capacity, a new operating model for block storage rather than a routine catalogue addition.",
+   "confidence": "medium"
+  },
+  "adjudication": {
+   "level": "3",
+   "reason": "Two new volume types billed on consumed data with performance bought separately; distinct and non-routine, but attached and managed through the existing block storage model.",
+   "confidence": "medium"
+  }
+ }
+}

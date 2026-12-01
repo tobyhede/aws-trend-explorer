@@ -9,7 +9,7 @@ This directory is not part of the release bundle. Only `site/` is ever uploaded.
 | Path | Purpose |
 | --- | --- |
 | `site/` | Exactly the files that are published. |
-| `site/release.js` | The one place for the release date, first date and collection cutoff. |
+| `site/release.js` | Dataset version, date bounds, and rating coverage for the hosted page. |
 | `site/counting.js` | All filtering and counting. Touches no page elements. |
 | `site/app.js`, `site/index.html`, `site/site.css` | The page. |
 | `site/data/` | One dated public dataset per release. Earlier files stay here so their addresses keep working. |
@@ -42,7 +42,7 @@ node hosted/check.mjs                       # JavaScript counts equal matched.cs
 Chart rendering, keyboard operation and the deployed site are not automated. Before each publication, check by hand in a browser:
 
 - the annual table and monthly chart draw, and the share view sums to 100%;
-- each filter and the search recalculate everything, and Clear filters restores 22,588;
+- each filter and the search recalculate everything, and Clear filters restores 23,155;
 - selecting a table count or a chart segment lists exactly that many records, by mouse and by keyboard (Tab into the chart, arrow keys, Enter);
 - record titles open the AWS announcement; paging and CSV export work;
 - the Parquet download and every supporting page open;
@@ -50,7 +50,7 @@ Chart rendering, keyboard operation and the deployed site are not automated. Bef
 
 ## Publish
 
-Publishing is manual. Nothing deploys automatically, and no analytics are enabled.
+Publishing is manual. Nothing deploys automatically. The publish script refuses a preview.
 
 ```sh
 PAGES_PROJECT=aws-whats-new hosted/publish.sh
@@ -73,7 +73,7 @@ A direct upload replaces the whole site, so a dated dataset stays at its address
 ## Make a new release
 
 1. Finish and verify the release in `product_change/` first.
-2. Set the new release date and cutoff in `product_change/public_dataset.py` and in `site/release.js`, and the download link in `site/index.html`.
+2. Set the dataset version and cutoff in `product_change/refresh_evidence/release.json` and in `site/release.js`. Update the download link in `site/index.html`.
 3. Run `product_change/public_dataset.py`. It writes the new dated file and copies it into `site/data/` beside the earlier ones.
 4. Update `pages/release-notes.html` and, if fields or rules changed, `pages/data-guide.html`. Run `hosted/pages.py`.
 5. Run the three checks, check by hand, then publish.
