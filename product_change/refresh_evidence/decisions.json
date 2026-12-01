@@ -1065,24 +1065,6 @@
     },
     "adjudication": null
   },
-  "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-rest-authorizers-jwt/": {
-    "index": 178,
-    "level": "3",
-    "reason": "A new built-in authorizer type for REST APIs validates tokens in the gateway, replacing custom Lambda code.",
-    "confidence": "medium",
-    "basis": "early_review: two claude-fable-5-2 readers agreed",
-    "reader_a": {
-      "level": "3",
-      "reason": "A new built-in authorizer type for REST APIs validates tokens in the gateway, replacing custom Lambda code.",
-      "confidence": "medium"
-    },
-    "reader_b": {
-      "level": "3",
-      "reason": "REST APIs gain a distinct built-in authorizer type for token validation that previously needed custom Lambda code.",
-      "confidence": "medium"
-    },
-    "adjudication": null
-  },
   "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-rest-jwt-authorizers/": {
     "index": 179,
     "level": "3",
@@ -9290,28 +9272,6 @@
       "confidence": "medium"
     },
     "adjudication": null
-  },
-  "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-split-cost-allocation/": {
-    "index": 221,
-    "level": "2",
-    "reason": "An existing cost-splitting feature is extended to one more service, apportioning shared bucket charges by prefix.",
-    "confidence": "medium",
-    "basis": "early_review: readers disagreed; adjudicated by claude-fable-5-2",
-    "reader_a": {
-      "level": "2",
-      "reason": "Existing split cost allocation feature extends to another service, allocating bucket costs by prefix.",
-      "confidence": "medium"
-    },
-    "reader_b": {
-      "level": "3",
-      "reason": "Introduces prefix-level cost apportionment for shared buckets in billing reports, a new allocation capability fed by storage metrics.",
-      "confidence": "medium"
-    },
-    "adjudication": {
-      "level": "2",
-      "reason": "An existing cost-splitting feature is extended to one more service, apportioning shared bucket charges by prefix.",
-      "confidence": "medium"
-    }
   },
   "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/": {
     "index": 172,

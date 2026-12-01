@@ -127,7 +127,7 @@ const expectedPeriods = PERIODS.map(p => {
   return { period: p.name, n, missing: gaps, share: 100 * gaps / n };
 });
 assert.deepEqual(untaggedByPeriod(records, RELEASE).map(p => ({ ...p, period: p.period.name })), expectedPeriods, 'untagged share per period');
-assert.ok(expectedPeriods[0].share > expectedPeriods.at(-1).share);
+assert.deepEqual(expectedPeriods.map(p => Math.round(p.share)), [22, 7, 4]);
 // Release types and enhancement facets exist only from 2021, so the page warns when filtering by them.
 assert.deepEqual(labelledFrom(records), { type: 2021, facet: 2021 }, 'first year with release types and facets');
 assert.deepEqual(options.facet, local[0].options.facet);

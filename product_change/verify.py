@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 import duckdb
 from build import REVIEWED, BASE
-from refresh import BASELINE_COUNT, BASELINE_CUTOFF, inputs, load
+from refresh import BASELINE_COUNT, BASELINE_CUTOFF, check_readings, inputs, load, release
+from refresh_collect import check_sources
 
 REFRESH_COUNT = len(inputs())
 EXPECTED_COUNT = BASELINE_COUNT + REFRESH_COUNT
@@ -49,7 +50,8 @@ def verify_public_dataset(db):
     leaked=db.execute(f"""select count(*) from read_parquet(?) p join announcements a using (source_url)
         where length(a.announcement_text)>length(a.title) and contains({text_fields},a.announcement_text)""",[file]).fetchone()[0]
     assert leaked==0, f'{leaked} public records contain saved announcement text'
-    baseline = HERE.parent / 'hosted/site/data/aws-announcements-2026-11-27.parquet'
+    baseline_version = release()['baseline_version']
+    baseline = HERE.parent / 'hosted/site/data' / f'aws-announcements-{baseline_version}.parquet'
     assert baseline.is_file(), 'the previous public release is needed to check that its records are unchanged'
     old_query = f'select {columns} from read_parquet(?)'
     new_query = f"select {columns} from read_parquet(?) where announcement_date <= date '{BASELINE_CUTOFF}'"
@@ -58,20 +60,22 @@ def verify_public_dataset(db):
 
 def verify():
     from historical import load_initial, verify_recent_baseline
+    check_sources()
+    check_readings()
     with duckdb.connect(str(HERE.parent/'announcements.duckdb'),read_only=True) as db:
         data=serve.overview(db,{})
         for row in data['magnitude']:
-            q={'scope':row['scope'],'magnitude':row['rating'],'magnitude_matched':'1','from':f"{row['year']}-01-01",'to':f"{row['year']}-11-30"}
+            q={'scope':row['scope'],'magnitude':row['rating'],'magnitude_matched':'1','from':f"{row['year']}-01-01",'to':f"{row['year']}-{serve.LAST:%m-%d}"}
             where,args=serve.filters(q);drill,extra=serve.drill(q)
             if row['scope'] is None:
                 where += ' AND primary_scope IS NULL'
             actual=db.execute('select count(*) from announcements where '+where+drill,args+extra).fetchone()[0]
             assert actual==row['n']
         for y in [2025, 2026]:
-            total = db.execute("select count(*) from announcements where year(announcement_date)=? and strftime(announcement_date,'%m-%d') <= '11-30'", [y]).fetchone()[0]
+            total = db.execute(f"select count(*) from announcements where year(announcement_date)=? and {serve.MATCHED_PERIOD}", [y]).fetchone()[0]
             assert sum(r['n'] for r in data['magnitude']+data['magnitude_excluded'] if r['year']==y)==total
         for row in data['product_annual']:
-            q={'magnitude':row['level'],'from':f"{row['year']}-01-01",'to':f"{row['year']}-11-30"}
+            q={'magnitude':row['level'],'from':f"{row['year']}-01-01",'to':f"{row['year']}-{serve.LAST:%m-%d}"}
             where,args=serve.filters(q);drill,extra=serve.drill(q)
             assert db.execute('select count(*) from announcements where '+where+drill,args+extra).fetchone()[0]==row['n']
         for row in data['product_monthly']:
@@ -110,7 +114,7 @@ def verify():
             assert aggregate and all(int(r['announcements'])>0 for r in aggregate)
             if name in ['annual','monthly']:assert sum(int(r['announcements']) for r in aggregate)==EXPECTED_COUNT
             else:
-                actual={(str(y),service,level):n for y,service,level,n in db.sql("select year(announcement_date),tag,product_change_level,count(*) from announcements,unnest(string_split(service,'; ')) tags(tag) where strftime(announcement_date,'%m-%d')<='11-30' group by 1,2,3").fetchall()}
+                actual={(str(y),service,level):n for y,service,level,n in db.sql(f"select year(announcement_date),tag,product_change_level,count(*) from announcements,unnest(string_split(service,'; ')) tags(tag) where {serve.MATCHED_PERIOD} group by 1,2,3").fetchall()}
                 assert {(r['year'],r['service'],r['level']):int(r['announcements']) for r in aggregate}==actual
         for name in ['matched.svg','annual.svg','annual_full.svg','monthly.svg']:
             assert '<svg' in (HERE/name).read_text()

@@ -5692,7 +5692,7 @@ year,service,level,announcements
 2026,aiml,5,1
 2026,aiml,NA,13
 2026,amazon-api-gateway,2,3
-2026,amazon-api-gateway,3,3
+2026,amazon-api-gateway,3,2
 2026,amazon-api-gateway,4,2
 2026,amazon-appstream,1,1
 2026,amazon-appstream-2-0,1,1
@@ -5922,7 +5922,7 @@ year,service,level,announcements
 2026,amazon-route-53,4,1
 2026,amazon-route-53,NA,1
 2026,amazon-s3,1,6
-2026,amazon-s3,2,27
+2026,amazon-s3,2,26
 2026,amazon-s3,3,11
 2026,amazon-s3,4,2
 2026,amazon-s3,NA,16
@@ -6253,7 +6253,7 @@ year,service,level,announcements
 2026,cloud-financial-management,2,8
 2026,cloud-financial-management,3,5
 2026,cloud-financial-management,4,1
-2026,cost-usage-reports,2,3
+2026,cost-usage-reports,2,2
 2026,elastic-fabric-adapter,1,1
 2026,new-service,5,2
 2026,nice-dcv,2,1

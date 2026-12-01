@@ -1,6 +1,6 @@
 # Reproduce and share the AWS explorer release
 
-Release: 27 November 2026. The archive contains data, saved review evidence, analysis code, and charts. Reproduction replays recorded judgments; it does not ask an AI model to classify the records again.
+Dataset version: 1 December 2026. The release bundle includes records through 30 November 2026, saved review evidence, analysis code, and charts. A rebuild replays saved ratings without calling a model.
 
 ## Run the included data
 
@@ -24,16 +24,16 @@ Each command does one step:
 
 1. `historical_audit.py score` scores the frozen 2021–2024 predictions against their saved references.
 2. `early_score.py` scores the 2010–2020 labels against their audit reference, and the bridge sample against the recorded labels. It writes `audit_metrics.json`, `bridge_metrics.json`, and `scores.txt` in `product_change/early_review/`. A rebuild writes the same bytes.
-3. `build.py` replays the decisions of all three labelling passes, applies recorded corrections, updates the database, and writes the CSV and JSON exports.
-4. `public_dataset.py` writes `product_change/public/aws-announcements-2026-11-27.parquet`: every record with nine fields and no saved announcement text. It selects fields from the database and classifies nothing.
+3. `build.py` replays the decisions of all four labelling passes, applies recorded corrections, updates the database, and writes the CSV and JSON exports.
+4. `public_dataset.py` writes `product_change/public/aws-announcements-2026-12-01.parquet`: every record with nine fields and no saved announcement text. It selects fields from the database and classifies nothing.
 5. `charts.py` writes four SVG charts and their aggregate CSV files.
 6. `verify.py` runs the integrated check.
-7. `substantive_trends/periods.py` rewrites `periods.json` and `periods.txt` in `substantive_trends/` from the rebuilt database. These are the period tables that `PERIODS_REPORT.md` is checked against. The command fails if that report quotes a number that is not in the tables. It needs only DuckDB.
+7. `substantive_trends/periods.py` rebuilds `periods.json` and `periods.txt` in `substantive_trends/` using the archived 28 October cutoff. These are the period tables that `PERIODS_REPORT.md` is checked against. The command fails if that report quotes a number that is not in the tables. It needs only DuckDB.
 
-The integrated check covers source matches, unchanged 2021–2026 decisions, the replay of every 2010–2020 decision, exports, aggregates, and drill-down counts. It also checks that the public dataset contains all 22,588 records, agrees with the database, and contains no announcement text. Its expected final message is:
+The integrated check covers source matches, unchanged earlier decisions, the replay of the saved ratings, and the chart counts. The check also confirms that all 23,155 public records match the database and omit announcement text. Expect this final message:
 
 ```text
-Verified source coverage, unchanged recent ratings, chart cells, service tags and all 22,588 CSV/JSON records.
+Verified source coverage, unchanged baseline ratings, refresh ratings, chart counts, and all 23,155 CSV/JSON records.
 ```
 
 In this message, source coverage means coverage of the saved corpus. The check does not prove that the corpus contains every AWS publication. A separate check against archived yearly index pages found 79 announcements the collection lacks, 58 of them from 2012. It could not check 2017 (see RELEASE_NOTES.md).
@@ -52,6 +52,17 @@ These commands read the saved evidence and change no file. None of them needs ne
 
 `early_label.py check` takes a year from 2010 to 2020, `bridge`, or `reference`.
 
+## Check the November refresh evidence
+
+Run these commands without network or model access:
+
+```sh
+.venv/bin/python product_change/refresh_collect.py check
+.venv/bin/python product_change/early_label.py check refresh
+```
+
+The first checks source coverage against the saved responses. The second replays the reader requests and replies. Use the archived 27 November Parquet file to rebuild the older October trend study with `substantive_trends/recalculate.py`.
+
 ## Steps that ran once
 
 Some commands created the evidence. Running them again would replace saved inputs, draw new samples, or ask a model again, and that would destroy the independence of the audits. Do not run these commands for reproduction:
@@ -60,16 +71,17 @@ Some commands created the evidence. Running them again would replace saved input
 - `early_collect.py collect` and `early_coverage.py fetch`
 - `early_samples.py draw` and `early_human.py draw`
 - `early_label.py label` on a target that is already labelled
+- `refresh_collect.py` collection mode for a snapshot already saved
 
 Do not run superseded scripts under `magnitude/` to rebuild the current measure.
 
 The 2025–2026 fresh-sample audit uses its own frozen predictions. Its saved hashes refer to that earlier snapshot, not the combined export.
 
-## Check the recorded reproduction
+## Check the 27 November reproduction
 
 `release/reproduction.json` records a successful clean-copy rebuild of the 27 November 2026 release. It lists one SHA-256 hash for each of 16 outputs: the exports and charts, the 2021–2024 audit files, the 2010–2020 scores and the public dataset. A hash is a fingerprint of one file's bytes. Paths in that report are relative to `product_change/`.
 
-To compare the rebuilt files with the recorded hashes, run:
+Run this check only in a copy of the 27 November bundle. The archived hashes do not apply to the 1 December dataset.
 
 ```sh
 .venv/bin/python - <<'PY'

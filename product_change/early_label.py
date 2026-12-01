@@ -198,17 +198,62 @@ def two_readers(inputs, root, client, workers=1, write=True):
     disputed = [dict(row, reader_a=a[row['index']], reader_b=b[row['index']]) for row in inputs if a[row['index']]['level'] != b[row['index']]['level']]
     jobs = [(ADJUDICATOR_MODEL, system['adjudicator'], chunk, root / 'adjudication' / f'chunk{n:03d}.json') for n, chunk in enumerate(chunks(disputed))]
     adjudicated = {i: r for part in ask_all(client, jobs, workers) for i, r in part.items()}
+    final = merge_readings(inputs, a, b, adjudicated, READER_MODEL, ADJUDICATOR_MODEL)
+    if write:
+        (root / 'final.json').write_text(json.dumps(final, indent=1, ensure_ascii=False) + '\n')
+    return final
+
+
+def merge_readings(inputs, a, b, adjudicated, reader_model, adjudicator_model):
     final = {}
     for row in inputs:
         i = row['index']
         if i in adjudicated:
-            decision, basis = adjudicated[i], f'early_review: readers disagreed; adjudicated by {ADJUDICATOR_MODEL}'
+            decision, basis = adjudicated[i], f'early_review: readers disagreed; adjudicated by {adjudicator_model}'
         else:
-            decision, basis = a[i], f'early_review: two {READER_MODEL} readers agreed'
+            decision, basis = a[i], f'early_review: two {reader_model} readers agreed'
         final[row['url']] = {'index': i, **decision, 'basis': basis, 'reader_a': a[i], 'reader_b': b[i], 'adjudication': adjudicated.get(i)}
-    if write:
-        (root / 'final.json').write_text(json.dumps(final, indent=1, ensure_ascii=False) + '\n')
     return final
+
+
+def replay_saved_batch(root):
+    """Verify a frozen two-reader batch from original requests and replies, without a model."""
+    inputs = json.loads((root / 'inputs.json').read_text())
+    prompt = json.loads((root / 'prompts.json').read_text())
+    for role in ('reader', 'adjudicator'):
+        assert digest(prompt[role]) == prompt[role + '_sha256'], f'{root}: {role} prompt hash changed'
+
+    def replay(role, rows):
+        purpose = 'adjudicator' if role == 'adjudication' else 'reader'
+        model = prompt[purpose + '_model']
+        groups = chunks(rows)
+        expected_files = {f'chunk{n:03d}.json' for n in range(len(groups))}
+        paths = {path.name: path for path in (root / role).glob('chunk[0-9][0-9][0-9].json')}
+        assert paths.keys() == expected_files, f'{root}/{role}: incorrect chunk coverage'
+        result = {}
+        for n, group in enumerate(groups):
+            path = paths[f'chunk{n:03d}.json']
+            saved = json.loads(path.read_text())
+            assert saved['system_sha256'] == prompt[purpose + '_sha256'], str(path)
+            assert saved['model'] == model and saved['indices'] == [row['index'] for row in group], str(path)
+            assert json.loads(saved['user']) == group, f'{path}: request changed'
+            attempts = saved['attempts']
+            assert attempts and all(attempt['rejected'] is not None for attempt in attempts[:-1]), str(path)
+            accepted = attempts[-1]
+            assert accepted['rejected'] is None and accepted['model'] == model, str(path)
+            ratings = validate(accepted['reply'], group)
+            assert {str(index): rating for index, rating in ratings.items()} == saved['ratings'], f'{path}: ratings do not match reply'
+            result.update(ratings)
+        return result
+
+    a = replay('reader_a', inputs)
+    b = replay('reader_b', inputs)
+    disputed = [dict(row, reader_a=a[row['index']], reader_b=b[row['index']]) for row in inputs
+                if a[row['index']]['level'] != b[row['index']]['level']]
+    adjudicated = replay('adjudication', disputed)
+    result = merge_readings(inputs, a, b, adjudicated, prompt['reader_model'], prompt['adjudicator_model'])
+    assert result == json.loads((root / 'final.json').read_text()), f'{root}: final decisions do not match saved replies'
+    return inputs, result
 
 
 def label(records, root, client, write=True, workers=1):
@@ -290,6 +335,10 @@ def apply_corrections(early, corrections):
 
 
 def check(target):
+    if target == 'refresh':
+        from refresh import check_readings
+        check_readings()
+        return
     root, run = targets()[target]
     name = 'reference.json' if target == 'reference' else 'final.json'
     saved = json.loads((root / name).read_text())
@@ -357,12 +406,14 @@ class AnthropicClient:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('action', choices=['label', 'check'])
-    parser.add_argument('target', choices=[str(y) for y in YEARS] + ['bridge', 'reference'],
-                        help='a year of 2010–2020 records, the bridge sample, or the hidden sample\'s reference reading')
+    parser.add_argument('target', choices=[str(y) for y in YEARS] + ['bridge', 'reference', 'refresh'],
+                        help='a year of 2010–2020 records, the bridge sample, the hidden sample\'s reference reading, or the saved refresh readings (check only)')
     parser.add_argument('--client', choices=['claude-code', 'api'], default='claude-code',
                         help='claude-code (default) uses the Claude subscription through headless Claude Code; api needs an API key')
     parser.add_argument('--workers', type=int, default=1, help='requests in flight at once')
     args = parser.parse_args()
     if args.action == 'label':
+        if args.target == 'refresh':
+            parser.error('refresh only supports check; its readings are frozen')
         targets()[args.target][1](ClaudeCodeClient() if args.client == 'claude-code' else AnthropicClient(), workers=args.workers)
     check(args.target)

@@ -68,12 +68,28 @@ const missingText = () => {
 };
 const NOT_COMPARABLE = "One service's counts are therefore not comparable across periods";
 const LABEL_NAMES = { type: 'Release types', facet: 'Enhancement facets' };
+const labelFilters = ['type', 'facet'];
+const matchedThrough = year => `${year}-${RELEASE.cutoff.slice(5)}`;
+const hasIncompleteLabels = year => matchedThrough(year) > RELEASE.labelThrough;
+const filtersNeedLabels = () => labelFilters.some(key => active[key]);
+
+// A matched window can contain the old ratings, the refresh ratings, or both.
+function usesDifferentRatings(before, after) {
+  const transition = RELEASE.ratingProtocolFrom;
+  return matchedThrough(after) >= transition && `${before}-01-01` < transition;
+}
+
+const ratingNote = () => `Announcements from ${longDate(RELEASE.ratingProtocolFrom)} use a different rating method. In the bridge sample, 20.8% reached level 3 with the two-reader method compared with 14.0% under the earlier ratings.`;
+const labelNote = () => `Release types and enhancement facets were recorded through ${longDate(RELEASE.labelThrough)}. Later announcements are not counted by these labels.`;
+
 // Why the current filters make counts incomparable across years, or '' when they do not.
 function caveat() {
   const notes = [];
   if (active.service) notes.push(`${missingText()}. ${NOT_COMPARABLE}.`);
-  for (const key of ['type', 'facet']) {
-    if (active[key] && labelStart[key] > +RELEASE.first.slice(0, 4)) notes.push(`${LABEL_NAMES[key]} were recorded from ${labelStart[key]} through 28 October 2026. This filter skips announcements outside that window.`);
+  for (const key of labelFilters) {
+    if (active[key] && (labelStart[key] > +RELEASE.first.slice(0, 4) || RELEASE.labelThrough < RELEASE.cutoff)) {
+      notes.push(`${LABEL_NAMES[key]} were recorded from ${labelStart[key]} through ${longDate(RELEASE.labelThrough)}. This filter skips announcements outside that window.`);
+    }
   }
   return notes.join(' ');
 }
@@ -123,6 +139,9 @@ function drawAnnualTrend() {
 function drawCompare() {
   const [before, after] = summary.years.slice(-2);
   const share = el('compareUnit').value === 'share';
+  const incomplete = filtersNeedLabels() && hasIncompleteLabels(after.year);
+  const mixed = usesDifferentRatings(before.year, after.year);
+  const changeNote = incomplete || mixed ? ' Change is not shown.' : '';
   const levels = LEVELS.filter(level => level !== 'NA');
   const count = (y, level) => summary.annual[y.year][level] || 0;
   const value = (y, level) => share ? sharePercent(count(y, level), y.inScale) ?? 0 : count(y, level);
@@ -138,7 +157,7 @@ function drawCompare() {
       return `<button type="button" data-year="${y.year}" data-level="${level}" aria-pressed="${pressed}" aria-label="${y.year}, ${esc(LEVEL_NAMES[level])}: ${fmt(n)} announcements. List them."${n ? '' : ' disabled'}><span class="yr">${y.year}</span><span class="track"><i class="bar ${i ? 'curr' : 'prev'}" data-width="${(82 * value(y, level) / max).toFixed(2)}"></i><b>${label}</b></span></button>`;
     }).join('');
     const a = count(before, level), b = count(after, level);
-    const change = share
+    const change = mixed || incomplete ? '—' : share
       ? (before.inScale && after.inScale ? signed(value(after, level) - value(before, level), 1) + ' pts' : '—')
       : signed(b - a) + (a ? `<small>${signed(100 * (b / a - 1), 1)}%</small>` : '');
     return `<tr><th scope="row">${esc(levelLabel(level))}</th><td class="pair">${bars}</td><td class="chg">${change}</td></tr>`;
@@ -146,13 +165,14 @@ function drawCompare() {
   el('compare').innerHTML = `<div class="legend"><span><i class="swatch prev"></i>${before.year}</span><span><i class="swatch curr"></i>${after.year}</span></div>
     <table class="compare"><thead><tr><th scope="col">Level</th><th scope="col" class="left">${share ? 'Share of in-scale announcements' : 'Announcements'}, 1 January to ${dayMonth(RELEASE.cutoff)}</th><th scope="col">Change</th></tr></thead><tbody>${rows}</tbody></table>`;
   el('compare').querySelectorAll('i[data-width]').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
-  el('compareNote').textContent = `On the scale: ${fmt(before.inScale)} announcements in ${before.year} and ${fmt(after.inScale)} in ${after.year}. Outside the scale: ${fmt(count(before, 'NA'))} and ${fmt(count(after, 'NA'))}. Shares include needs review. All figures follow the filters.`;
+  el('compareNote').textContent = `On the scale: ${fmt(before.inScale)} announcements in ${before.year} and ${fmt(after.inScale)} in ${after.year}. Outside the scale: ${fmt(count(before, 'NA'))} and ${fmt(count(after, 'NA'))}. Shares include needs review. All figures follow the filters.${incomplete ? ' ' + labelNote() : ''}${mixed && !incomplete ? ' ' + ratingNote() : ''}${changeNote}`;
 }
 
 // The two most recent years by release type, facet or service. Selecting a group filters the whole page by it.
 function drawBreakdown() {
   const key = el('split').value, [before, after] = summary.years.slice(-2);
   const totals = tagTotals(summary.breakdown[key]);
+  const incomplete = (labelFilters.includes(key) || filtersNeedLabels()) && hasIncompleteLabels(after.year);
   let rows = Object.keys(totals).map(tag => ({ tag, a: totals[tag][before.year] || 0, b: totals[tag][after.year] || 0 }))
     .sort((x, y) => (y.a + y.b) - (x.a + x.b) || (x.tag > y.tag) - (x.tag < y.tag));
   if (key === 'service') rows = rows.filter(row => row.tag !== 'unknown').slice(0, 10);
@@ -160,14 +180,14 @@ function drawBreakdown() {
   const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
   el('breakYears').textContent = `${before.year} against ${after.year}`;
   el('breakNote').textContent = {
-    type: 'Each announcement has one release type. Select a group to filter the whole page by it.',
+    type: 'Select a release type to filter the whole page.',
     facet: 'An enhancement can carry several facets, so these counts overlap and must not be added up. Select a facet to filter the whole page by it.',
     service: 'The ten most frequent named services across both years. An announcement counts once per service, so these counts overlap and must not be added up. Select a service to filter the whole page by it.',
-  }[key] + ` Both years cover 1 January to ${dayMonth(RELEASE.cutoff)}.`;
+  }[key] + (incomplete ? ` ${labelNote()} Change is not shown.` : ` Both years cover 1 January to ${dayMonth(RELEASE.cutoff)}.`);
   const line = (year, n, kind) => `<span class="line"><span class="yr">${year}</span><span class="track"><i class="bar ${kind}" data-width="${(82 * n / max).toFixed(2)}"></i><b>${fmt(n)}</b></span></span>`;
   el('breakdown').innerHTML = rows.length ? `<div class="legend"><span><i class="swatch prev"></i>${before.year}</span><span><i class="swatch curr"></i>${after.year}</span></div>
     <table class="compare"><thead><tr><th scope="col">Group</th><th scope="col" class="left">Announcements</th><th scope="col">Change</th></tr></thead><tbody>`
-    + rows.map(row => `<tr><th scope="row"><button type="button" class="linklike" data-tag="${esc(row.tag)}">${esc(pretty(row.tag))}</button></th><td class="pair">${line(before.year, row.a, 'prev')}${line(after.year, row.b, 'curr')}</td><td class="chg">${signed(row.b - row.a)}</td></tr>`).join('')
+    + rows.map(row => `<tr><th scope="row"><button type="button" class="linklike" data-tag="${esc(row.tag)}">${esc(pretty(row.tag))}</button></th><td class="pair">${line(before.year, row.a, 'prev')}${line(after.year, row.b, 'curr')}</td><td class="chg">${incomplete ? '—' : signed(row.b - row.a)}</td></tr>`).join('')
     + '</tbody></table>' : 'No announcements match the filters in these two periods.';
   el('breakdown').querySelectorAll('i[data-width]').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
 }
@@ -185,8 +205,10 @@ function drawAnnual() {
     const pressed = drill.year === y.year && drill.level === level;
     return `<td><button type="button" data-year="${y.year}" data-level="${level}" aria-pressed="${pressed}" aria-label="${y.year}, ${esc(LEVEL_NAMES[level])}: ${fmt(n)} announcements. List them.">${fmt(n)}</button></td>`;
   }).join('') + '</tr>').join('');
-  const change = y => y.change == null ? '—' : (y.change >= 0 ? '+' : '−') + Math.abs(y.change * 100).toFixed(1) + '%';
-  el('annual').innerHTML = `<table><caption class="note">1 January to ${dayMonth(RELEASE.cutoff)} in each year.${caveat() ? ' ' + esc(caveat()) : ''}</caption>
+  const change = y => y.change == null || usesDifferentRatings(y.year - 1, y.year) || (filtersNeedLabels() && hasIncompleteLabels(y.year))
+    ? '—' : (y.change >= 0 ? '+' : '−') + Math.abs(y.change * 100).toFixed(1) + '%';
+  const notes = [caveat(), usesDifferentRatings(years.at(-2).year, years.at(-1).year) ? ratingNote() : ''].filter(Boolean);
+  el('annual').innerHTML = `<table><caption class="note">1 January to ${dayMonth(RELEASE.cutoff)} in each year.${notes.length ? ' ' + esc(notes.join(' ')) : ''}</caption>
     <thead><tr><td></td>${periodHead}</tr><tr><th scope="col">Magnitude level</th>${head}</tr></thead><tbody>${rows}
     <tr class="sum"><th scope="row">In-scale total (levels 1–5 and needs review)</th>${years.map(y => `<td>${fmt(y.inScale)}</td>`).join('')}</tr>
     ${active.service ? '' : `<tr class="change"><th scope="row">In-scale change on the previous year</th>${years.map(y => `<td>${change(y)}</td>`).join('')}</tr>`}
@@ -371,6 +393,8 @@ function wire() {
   ).join('');
   el('annualLegend').onchange = drawAnnualTrend;
   el('periodKey').textContent = `Shaded: the ${PERIODS[1].label} period, ${PERIODS[1].first}–${PERIODS[1].last}. Before it, the ${PERIODS[0].label} period (${PERIODS[0].first}–${PERIODS[0].last}); after it, the ${PERIODS[2].label} period (${PERIODS[2].first}–${PERIODS[2].last}).`;
+  const lastYear = +RELEASE.cutoff.slice(0, 4);
+  if (usesDifferentRatings(lastYear - 1, lastYear)) el('periodKey').textContent += ' ' + ratingNote();
   // The site stores nothing in the browser, so a theme choice lasts until the page is reloaded.
   el('theme').onchange = () => { document.documentElement.dataset.theme = el('theme').value; };
   el('split').onchange = drawBreakdown;

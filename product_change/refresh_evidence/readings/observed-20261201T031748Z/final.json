@@ -1,0 +1,24 @@
+{
+ "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/": {
+  "index": 0,
+  "level": "2",
+  "reason": "Block-discard handling arrives as an opt-in toggle on the existing volume create and modify calls, altering what later snapshots capture; it is an option on existing operations, not a separate new operation or interface.",
+  "confidence": "medium",
+  "basis": "early_review: readers disagreed; adjudicated by claude-fable-5-2",
+  "reader_a": {
+   "level": "2",
+   "reason": "Adds an on/off TRIM setting to existing volume create and modify calls, so discarded blocks are left out of later snapshots; this extends existing volume and snapshot operations rather than adding a distinct new one.",
+   "confidence": "medium"
+  },
+  "reader_b": {
+   "level": "3",
+   "reason": "EBS volumes gain block-discard handling as a new per-volume setting that changes what later snapshots contain, which is a distinct new function inside an existing service.",
+   "confidence": "medium"
+  },
+  "adjudication": {
+   "level": "2",
+   "reason": "Block-discard handling arrives as an opt-in toggle on the existing volume create and modify calls, altering what later snapshots capture; it is an option on existing operations, not a separate new operation or interface.",
+   "confidence": "medium"
+  }
+ }
+}

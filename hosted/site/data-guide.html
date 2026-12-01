@@ -12,7 +12,7 @@
 <main class="doc">
 <nav aria-label="Site"><a href="index.html">Hosted explorer</a><a href="method.html">Method</a><a href="early-audit.html">2010–2020 audit</a><a href="historical-audit.html">2021–2024 audit</a><a href="fresh-audit.html">2025–2026 audit</a><a href="data-guide.html" aria-current="page">Data guide</a><a href="release-notes.html">Release notes</a></nav>
 <h1>Read the public dataset</h1>
-<p>Release: 1 December 2026. The public dataset is one Parquet file, <a href="data/aws-announcements-2026-12-01.parquet" download>aws-announcements-2026-12-01.parquet</a>. It holds 23,157 records, one for each collected AWS announcement from 1 January 2010 to 30 November 2026. The hosted explorer reads this same file.</p>
+<p>Release: 1 December 2026. The public dataset is one Parquet file, <a href="data/aws-announcements-2026-12-01.parquet" download>aws-announcements-2026-12-01.parquet</a>. It holds 23,155 records, one for each collected AWS announcement from 1 January 2010 to 30 November 2026. The hosted explorer reads this same file.</p>
 <p>The file does not contain the text of any announcement. Follow a record's <code>source_url</code> to read the announcement on the AWS website.</p>
 
 <h2>Fields</h2>
@@ -67,7 +67,7 @@
 <tr><td>2010–2020</td><td>8,421</td><td>Two AI readers on every record; a third reading settles each disagreement.</td></tr>
 <tr><td>2021–2024</td><td>9,247</td><td>One AI reader per record, with targeted review.</td></tr>
 <tr><td>2025–2026</td><td>4,920</td><td>One AI reader per record.</td></tr>
-<tr><td>December refresh</td><td>569</td><td>Two AI readers per new record. A third reading settled disagreements.</td></tr>
+<tr><td>December refresh</td><td>567</td><td>Two AI readers per new record. A third reading settled disagreements.</td></tr>
 </table>
 <p>The 2010–2020 pass rates higher. On a bridge sample of 400 records from 2021–2026, level 3 was 14.0% of the recorded labels and 20.8% under the 2010–2020 protocol. A difference between periods smaller than that is not a finding. The <a href="early-audit.html">2010–2020 audit page</a> gives the details.</p>
 
@@ -86,7 +86,11 @@ group by all order by all;</code></pre>
 <p>The file name carries the release date. Each release keeps its own file at its own address, so a citation of <code>aws-announcements-2026-12-01.parquet</code> keeps pointing at the same data after later releases.</p>
 
 <h2>Interpret trends with the audits</h2>
+
+<p>The November refresh used the two-reader method. The earlier audits do not cover its new records. On the bridge sample, two-reader ratings put 20.8% at level 3 compared with 14.0% of the recorded ratings. Do not treat differences across the change in method as changes in AWS output.</p>
+
 <p>Announcement volume measures publication activity. Preview, general availability and regional rollout can each produce a separate announcement of the same feature. Seasonal publication patterns and partial periods also affect apparent velocity. Unknown service tags and differences in collection coverage can affect service comparisons.</p>
+
 <p>All levels are AI judgments. The <a href="early-audit.html">2010–2020 audit</a>, the <a href="historical-audit.html">2021–2024 audit</a>, and the <a href="fresh-audit.html">2025–2026 fresh-sample audit</a> report how often the levels agree with independent AI references, and the <a href="release-notes.html">release notes</a> list the limits that remain. Trends in levels 4 and 5 are provisional.</p>
 <footer>
   <p>Dataset version 1 December 2026. Collection cutoff 30 November 2026.</p>
