@@ -71,6 +71,8 @@ Hosted explorer, development only (needs Node 22 or later; no package install):
 node hosted/check.mjs                            # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
 .venv/bin/python hosted/check_site.py            # upload set: no announcement text, no third-party requests, pages current
 python3 -m http.server -d hosted/site 8766       # view it; any static server works
+npx --yes wrangler@4.169.1 dev --port 8787         # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
+node hosted/smoke.mjs http://127.0.0.1:8787      # served site: release, every dated Parquet file, _headers headers, 404 outside hosted/site/
 PAGES_PROJECT=<name> hosted/publish.sh           # manual publish to Cloudflare Pages; run only when the maintainer asks
 ```
 
