@@ -19,6 +19,8 @@ This directory is not part of the release bundle. Only `site/` is ever uploaded.
 | `pages.py` | Writes the five supporting pages into `site/`. |
 | `check.mjs`, `local_summaries.py` | Check the counting module against the released aggregates and the local explorer. |
 | `check_site.py` | Checks the upload set before publishing. |
+| `gate.sh` | The deploy gate: refuses a preview release in production mode, then runs the three checks below. |
+| `check_gate.sh` | Checks the deploy gate's behaviour. |
 | `publish.sh` | The one manual publish command. |
 
 ## View it
@@ -38,6 +40,8 @@ Run from the repository root. Node 22 or later is needed for development only; n
 node hosted/check.mjs                       # JavaScript counts equal matched.csv, monthly.csv, service_matched.csv and serve.py summaries
 .venv/bin/python hosted/check_site.py       # the upload set: no announcement text, no third-party requests, pages current, links resolve
 ```
+
+`sh hosted/gate.sh production` runs all three, and first refuses a release marked as a preview; `sh hosted/gate.sh preview` allows one. It uses `$PYTHON` if set, else `.venv/bin/python`, and creates `.venv` from `requirements.txt` when neither exists. `sh hosted/check_gate.sh` checks the gate itself on a temporary copy of the tree, in about a minute.
 
 Check a served copy of the site, deployed or local, with `node hosted/smoke.mjs <base-url>`. It checks that the page and `release.js` report the current release date and cutoff, that every dated Parquet file in `site/data/` downloads in full, that the page and `/data/*` carry the headers `_headers` declares, and that `_headers` and repository files return 404. To run it locally, serve the site as the static-assets Worker that `wrangler.jsonc` at the repository root describes:
 
