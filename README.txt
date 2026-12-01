@@ -1,7 +1,9 @@
 AWS announcement explorer
-Release: 27 November 2026
+Release: 1 December 2026
 
-Explore 22,588 collected AWS announcements from 1 January 2010 through 28 October 2026. Every record has a product-change magnitude decision. The classifications and the audit references are AI judgments. Collection coverage has not been proven exhaustive. Archived yearly index pages link 79 announcements that the collection lacks, 58 of them from 2012, and 2017 coverage is unchecked.
+Explore 22,588 collected AWS announcements. The collection period is 1 January 2010 through 28 October 2026. The earliest saved announcement is dated 1 February 2010. Every record has a product-change magnitude decision.
+
+The classifications and the audit references are AI judgments. Collection coverage has not been proven exhaustive. Archived yearly index pages link 79 announcements that the collection lacks, 58 of them from 2012, and 2017 coverage is unchecked.
 
 Start the explorer
 
@@ -27,7 +29,9 @@ announcements.duckdb contains the announcements table.
 
 product_change/announcements.csv and announcements.json contain all records, including source URLs, saved announcement text, magnitude, reason, and basis.
 
-product_change/public/aws-announcements-2026-11-27.parquet is the public dataset: every record with nine fields and no saved announcement text. It is the only data file in this bundle prepared for publication. The other published part is the explorer page in hosted/site/. The maintainer publishes it only through hosted/publish.sh.
+product_change/public/aws-announcements-2026-12-01.parquet is the current public dataset. It contains nine fields per record and does not include a field for saved announcement bodies. The public file shows “Reason withheld” for 580 records as a precaution. The original reasons remain in the local data and evidence. Earlier dated downloads are unchanged.
+
+The explorer page in hosted/site/ uses the public file. The maintainer publishes the site only through hosted/publish.sh. Do not publish the local data or evidence. See DATA_GUIDE.md for the limits of the reason check.
 
 product_change/method.html explains the rubric and gives reviewed examples.
 
@@ -87,7 +91,7 @@ Each pass has an audit that compares its labels with an independent AI reference
 
 - 2010–2020: 90.2% agreement, weighted to each year's records (95% interval 86.1–94.3%).
 - 2021–2024: 88.5% agreement (Wilson 95% interval 83.3–92.2%).
-- 2025–2026: 86.5% agreement on a separate fresh sample of 200 records (Wilson 95% interval 81.1–90.6%). The 83.3% in substantive_trends/PERIODS_REPORT.md is a different measure. It compares first readings with independent readings on the 120-record review sample.
+- 2025–2026: 86.5% agreement in a separate sample of 200 records. The Wilson 95% interval was 81.1%–90.6%. The estimate applies to the 4,578 eligible records. The audit excluded 342 records from the prior audit sample or with prior recorded overrides. The 83.3% in substantive_trends/PERIODS_REPORT.md is a different measure. It compares first readings with independent readings on the 120-record review sample.
 
 RELEASE_NOTES.md gives the details and the limits of each audit.
 

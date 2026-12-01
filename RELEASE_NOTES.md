@@ -1,12 +1,18 @@
-# AWS announcement explorer: 27 November 2026
+# AWS announcement explorer: 1 December 2026
 
-This release extends the corpus back to 2010 and gives every 2010–2020 announcement a product-change magnitude decision. The release contains 22,588 announcements from 1 January 2010 through 28 October 2026.
+This release prepares a new public dataset from the same collected announcements and recorded ratings. The release contains 22,588 collected announcements. The collection period is 1 January 2010 through 28 October 2026. The earliest saved announcement is dated 1 February 2010.
 
 Classification describes the size of the announced product change itself. The categories do not measure customer consequences, engineering effort, or business value. AI readers produced the classifications and the audit references.
 
 The 2010–2020 labels come from a different review protocol from the 2021–2026 labels, and that protocol rates higher. Read any comparison across 2020 against the bridge sample results below.
 
-## Changes in this release
+## Changes on 1 December 2026
+
+- The [current public dataset](product_change/public/aws-announcements-2026-12-01.parquet) retains the same rows, labels, and provenance. It shows `Reason withheld` for 580 records. The original reasons remain in the local data and evidence.
+- The public search no longer matches wording from withheld reasons. The [data guide](DATA_GUIDE.md) explains the five-word check and its limits. A match does not establish that the reason copied an excerpt.
+- The earlier dated downloads remain available and unchanged. They do not use this reason rule.
+
+## Changes on 27 November 2026
 
 - Added 8,421 announcements from 2010–2020, collected from the AWS directory API on 27 November 2026.
 - Labelled every 2010–2020 announcement with two independent AI readers, and a third reading for each of the 303 disagreements.
@@ -61,7 +67,9 @@ The [coverage summary](product_change/early_snapshot/coverage.txt) gives the cou
 
 ## 2010–2020 labelling and audit results
 
-Labelling ran as headless Claude Code sessions, each one fresh, with no tools and no project instructions. Two readers on `claude-fable-5-2` rated every record without seeing each other's ratings. A third reading on the same model settled each disagreement. Every request, reply, and model name is saved in `product_change/early_review/`.
+The labelling script launched a separate headless Claude Code process for each request. Each process started in an empty working directory with flags to disable tools and settings. The script requested `claude-fable-5-2` for both readers and for the third reading that settled each disagreement. The script did not include either reader's ratings in the other reader's request.
+
+The saved usage reports also show Haiku input and output tokens in all 751 attempts. The reports do not establish Haiku's role or all the context each model received. The saved requests, replies, and usage reports are in `product_change/early_review/`.
 
 A hidden sample of 300 records was drawn before any reading. One blind reading by a different model, `claude-opus-5-5`, gives the audit reference. The final labels agree with that reference on 272 of the 300 records. Weighted to each year's share of the records, agreement is 90.2%, with a 95% interval of 86.1–94.3%.
 
@@ -87,7 +95,7 @@ So the 2010–2020 labels probably rate higher than the 2021–2026 labels would
 
 `substantive_trends/periods.py` computes the level shares for each period, and `substantive_trends/PERIODS_REPORT.md` is an AI reading of those tables. The maintainer has not endorsed it.
 
-Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID announcements. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. The report therefore does not treat it as a real change. Announcement volume and the counts at levels 2–5 and 3–5 are higher in 2025 and 2026 than in any year before 2020. They did not rise every year: levels 3–5 counted 181 in 2022 and 163 in 2024, below the 215 of 2019.
+Counting 1 January to 28 October in each year, level 3 is 17.4% of pre-COVID announcements and 12.5% of post-COVID announcements. That fall is no larger than the bridge drift, and it runs in the direction the drift predicts. The report cannot separate changes in AWS releases from changes in how the protocols rated announcements. Announcement volume and the counts at levels 2–5 and 3–5 are higher in 2025 and 2026 than in any year before 2020. They did not rise every year: levels 3–5 counted 181 in 2022 and 163 in 2024, below the 215 of 2019.
 
 ## Maintainer's check of level 4 and level 5 records
 
@@ -109,18 +117,20 @@ The [2021–2024 audit report](product_change/historical_review/report.html) giv
 
 ## 2025–2026 fresh-sample audit results
 
-A separate fresh sample of 200 records from 2025–2026 was scored against a blind, adjudicated AI reference. 173 classifications matched, or 86.5%, with a Wilson 95% interval of 81.1%–90.6%. Its findings were not applied as corrections. The 83.3% for 2025–2026 in `substantive_trends/PERIODS_REPORT.md` is a different measure. It compares first readings with independent readings on the 120-record review sample.
+The audit sampled 200 of 4,578 eligible records from 2025–2026. The audit excluded 342 records from the prior audit sample or with prior recorded overrides. The estimate applies only to the eligible records. A blind, adjudicated AI reference agreed with 173 classifications, or 86.5%. The Wilson 95% interval was 81.1%–90.6%.
+
+The audit did not change production labels. The 83.3% for 2025–2026 in `substantive_trends/PERIODS_REPORT.md` is a different measure. It compares first readings with independent readings on the 120-record review sample.
 
 ## Checks completed
 
 - `verify.py` confirms unique source URLs and a magnitude decision for every record.
 - It confirms that every 2010–2020 decision replays from its saved readings, and that the 2021–2026 decisions are unchanged.
 - It checks the exports, chart totals, service counts, and chart drill-down results.
-- It confirms that the public dataset holds all 22,588 records, agrees with the database, and contains no announcement text.
+- It checks all 22,588 public records against the database. Only the 580 withheld reasons differ.
 - `early_checks.py` runs 26 offline checks of collection, labelling, scoring, sampling and the period tables, with canned replies.
 - `hosted/check.mjs` confirms that the explorer page's counts equal the verified annual, monthly, and per-service counts.
 
-The [reproduction evidence](release/reproduction.json) records the hashes of 16 outputs rebuilt from a clean copy of this release bundle, including the public dataset. The [verification report](product_change/verification_report.txt) records the integrated check result. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
+The [reproduction evidence](release/reproduction.json) records 16 output hashes for the 27 November release. It does not cover the 1 December public dataset. The [verification report](product_change/verification_report.txt) records the integrated check result. The release was tested with Python 3.13.7 and DuckDB 1.5.6 on macOS. Other operating systems have not been tested.
 
 ## Limits that remain
 

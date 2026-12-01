@@ -303,10 +303,12 @@ def check(target):
 class ClaudeCodeClient:
     """The default client: a headless Claude Code session on the maintainer's Claude subscription.
 
-    Each request is a fresh session with the reader's system prompt in place of Claude Code's own, no tools, no MCP
-    servers, no settings, CLAUDE.md files or memory, run from an empty folder. API key variables are removed, so the
-    session uses the subscription login rather than API billing. Claude Code attaches a short account note to the
-    context; nothing else reaches the model.
+    Each request starts a separate process in an empty directory and passes the reader's system prompt.
+    The command passes flags to disable tools, restrict Model Context Protocol configuration, and skip settings.
+    The client removes ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN to use the subscription login.
+
+    The saved audit reports show Haiku input and output tokens in all 751 attempts.
+    The reports do not establish Haiku's role or all the context each model received.
     """
 
     def __init__(self, run=None, timeout=900):

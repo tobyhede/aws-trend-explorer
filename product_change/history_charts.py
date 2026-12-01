@@ -11,10 +11,11 @@ NAMES = {'1': 'Parameter change', '2': 'Capability refinement', '3': 'New capabi
 COLORS = {'1': '#b6cfcd', '2': '#619d98', '3': '#116d68', '4': '#d99136', '5': '#963e28', 'U': '#9b81a6', 'NA': '#d9dddf'}
 
 
-def chart(source, destination, key, title, subtitle):
+def chart(source, destination, key, title, subtitle, *, periods=None):
     with (HERE / source).open() as stream:
         rows = list(csv.DictReader(stream))
-    periods = sorted({r[key] for r in rows})
+    if periods is None:
+        periods = sorted({r[key] for r in rows})
     counts = {(r[key], r['level']): int(r['announcements']) for r in rows}
     maximum = max(sum(counts.get((p, k), 0) for k in LEVELS) for p in periods)
     width, height, left, top, plot_height = 1200, 650, 65, 140, 360
@@ -65,9 +66,20 @@ def charts():
     first, last = span('matched.csv', 'year')
     chart('matched.csv', 'annual.svg', 'year', 'AWS product-change magnitude · matched annual periods', f'January 1–October 28 each year · {first}–{last} · announcement counts')
     chart('annual.csv', 'annual_full.svg', 'year', 'AWS product-change magnitude · calendar-year totals', f'{first}–{int(last) - 1} complete calendar periods; {last} ends October 28 and is not directly comparable')
-    first_month, _ = span('monthly.csv', 'month')
-    opening = date.fromisoformat(first_month + '-01').strftime('%B %Y')
-    chart('monthly.csv', 'monthly.svg', 'month', 'AWS product-change magnitude · monthly publication volume', f'{opening}–October 28, {last} · last month is partial · announcement counts')
+    start = date(int(first), 1, 1)
+    cutoff = date(int(last), 10, 28)
+    # The CSV has rows only for months with announcements.
+    months = [
+        f'{year:04d}-{month:02d}'
+        for year in range(start.year, cutoff.year + 1)
+        for month in range(1, (cutoff.month if year == cutoff.year else 12) + 1)
+    ]
+    chart(
+        'monthly.csv', 'monthly.svg', 'month',
+        'AWS product-change magnitude · monthly publication volume',
+        f'{start:%B %Y}–{cutoff:%B} {cutoff.day}, {cutoff.year} · last month is partial · announcement counts',
+        periods=months,
+    )
 
 
 if __name__ == '__main__':

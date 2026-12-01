@@ -14,7 +14,17 @@ def charts():
         queries = {
             'annual': "select year(announcement_date) AS year, product_change_level AS level, count(*) AS announcements from announcements where product_change_level is not null group by 1,2 order by 1,2",
             'monthly': "select strftime(announcement_date,'%Y-%m') AS month, product_change_level AS level, count(*) AS announcements from announcements where product_change_level is not null group by 1,2 order by 1,2",
-            'service_matched': "select year(a.announcement_date) AS year, tag AS service, a.product_change_level AS level, count(*) AS announcements from announcements a, unnest(string_split(a.service,'; ')) as tags(tag) where a.product_change_level is not null and strftime(a.announcement_date,'%m-%d')<='10-28' group by 1,2,3 order by 1,2,3",
+            'service_matched': """
+                SELECT year(a.announcement_date) AS year, tag AS service,
+                       a.product_change_level AS level, count(*) AS announcements
+                FROM announcements a,
+                     unnest(list_distinct(list_filter(
+                         list_transform(string_split(a.service, ';'), tag -> trim(tag)),
+                         tag -> tag != ''
+                     ))) AS tags(tag)
+                WHERE a.product_change_level IS NOT NULL AND strftime(a.announcement_date, '%m-%d') <= '10-28'
+                GROUP BY 1,2,3 ORDER BY 1,2,3
+            """,
         }
         for name, sql in queries.items():
             cur = db.execute(sql)

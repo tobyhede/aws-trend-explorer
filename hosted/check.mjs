@@ -63,10 +63,17 @@ for (const month of allMonths) {
 assert.equal(sharePercent(38, all.monthlyTotals['2021-01']), 100 * 38 / 116);
 assert.equal(sharePercent(0, 0), null);
 
-// Ticket 04: the per-service matched comparison equals service_matched.csv, both as a breakdown and through the service filter.
-const serviceRows = csv('service_matched.csv');
+// Merge whitespace aliases from the frozen release CSV before comparing with the explorer.
+const serviceCounts = new Map();
+for (const row of csv('service_matched.csv')) {
+  const service = row.service.trim();
+  const key = [row.year, service, row.level].join(',');
+  const previous = serviceCounts.get(key)?.announcements ?? 0;
+  serviceCounts.set(key, { ...row, service, announcements: previous + Number(row.announcements) });
+}
+const serviceRows = [...serviceCounts.values()];
 assert.deepEqual(flat(all.breakdown.service).map(line => { const [tag, year, level, n] = line.split(','); return [year, tag, level, n].join(','); }).sort(),
-  released('service_matched.csv', ['year', 'service', 'level', 'announcements']));
+  serviceRows.map(r => [r.year, r.service, r.level, r.announcements].join(',')).sort());
 const options = choices(records);
 // Services announced only after 28 October of a year are choices too, with empty matched-period counts.
 assert.ok(serviceRows.every(r => options.service.includes(r.service)));
@@ -76,12 +83,12 @@ for (const service of options.service) {
 }
 
 // Ticket 04: a fixed set of filters gives the same summary as the local explorer (serve.overview).
-const queries = [{}, { type: 'enhancement' }, { type: 'new_product' }, { service: 'amazon-ec2' }, { service: 'unknown' },
+const queries = [{}, { type: 'enhancement' }, { type: 'new_product' }, { service: 'amazon-ec2' }, { service: 'unknown' }, { service: 'aws-transform' },
   { facet: 'integration_compatibility' }, { facet: 'service_limit' },
   { type: 'enhancement', service: 'amazon-bedrock', facet: 'performance' }, { type: 'availability_expansion', service: 'aws-govcloud-us' }];
 const python = process.env.PYTHON || join(root, '.venv', 'bin', 'python');
 assert.ok(existsSync(python), `Python with duckdb not found at ${python}; set PYTHON`);
-const local = JSON.parse(execFileSync(python, [join(here, 'local_summaries.py'), JSON.stringify(queries)], { maxBuffer: 1 << 28 }));
+const local = JSON.parse(execFileSync(python, ['-B', join(here, 'local_summaries.py'), JSON.stringify(queries)], { maxBuffer: 1 << 28 }));
 queries.forEach((query, i) => {
   const ours = summarize(records, query, RELEASE), theirs = local[i], label = JSON.stringify(query);
   assert.equal(ours.total, theirs.total, label);
@@ -151,4 +158,4 @@ assert.equal(toCsv([{ ...ordered[0], title: 'a "b", c\nd' }]).split('\r\n').slic
 assert.equal(exported.trimEnd().split('\r\n').length, ordered.length + 1);
 assert.ok(ordered.some(r => r.services.length > 1) && exported.includes('; '));
 
-console.log(`Hosted explorer counts match matched.csv, monthly.csv, service_matched.csv and ${queries.length} local explorer summaries for all 22,588 records.`);
+console.log(`Hosted explorer counts match matched.csv, monthly.csv, normalized service_matched.csv and ${queries.length} local explorer summaries for all 22,588 records.`);
