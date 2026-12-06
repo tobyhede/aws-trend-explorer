@@ -48,6 +48,8 @@ node hosted/smoke.mjs http://127.0.0.1:8787
 
 A plain static server such as `python3 -m http.server` fails the smoke check, because it ignores `_headers`.
 
+`node hosted/check_smoke.mjs` tests the smoke check itself without network or Wrangler: it serves `site/` from a small in-process host and confirms the smoke check passes a correct host and fails, naming the fault, when a header is missing, an earlier dated Parquet file is absent, the release cutoff is stale or `_headers` is served. The host writes the `_headers` values out as literals, so change them there when `_headers` changes.
+
 Chart rendering, keyboard operation and the deployed site are not automated. Before each publication, check by hand in a browser:
 
 - the annual table and monthly chart draw, and the share view sums to 100%;

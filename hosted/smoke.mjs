@@ -76,11 +76,11 @@ if (page) {
     for (const text of shown) if (text !== longDate(local[key])) fail(`/: ${attribute} says "${text}", expected "${longDate(local[key])}"`);
   }
 }
-const module = await get('/release.js');
-if (module) {
-  if (module.status !== 200) fail(`/release.js: status ${module.status}, expected 200`);
+const releaseModule = await get('/release.js');
+if (releaseModule) {
+  if (releaseModule.status !== 200) fail(`/release.js: status ${releaseModule.status}, expected 200`);
   else {
-    const served = releaseOf(await module.text());
+    const served = releaseOf(await releaseModule.text());
     for (const key of ['date', 'cutoff']) {
       if (served[key] !== local[key]) fail(`/release.js: ${key} is ${served[key] ?? 'missing'}, expected ${local[key]}`);
     }
