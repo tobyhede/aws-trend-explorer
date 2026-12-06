@@ -3,8 +3,9 @@
 #
 #   sh hosted/check_gate.sh
 #
-# Copies of the tracked tree stand in for a preview release and a failing check,
-# so no evidence file in this checkout is changed.
+# Copies of the tracked tree stand in for a fresh clone, a preview release and a failing check,
+# so no evidence file in this checkout is changed. The clean-tree cases run in this checkout and,
+# with no PYTHON and no .venv, let the gate create .venv here (it is ignored by git).
 set -u
 cd "$(dirname "$0")/.."
 root=$(pwd)
@@ -31,11 +32,12 @@ else
   fail 'publish.sh runs the gate instead of its own checks'
 fi
 
-# Every wrangler command names an exact version.
-if grep -n 'wrangler@' hosted/publish.sh | grep -qv 'wrangler@4\.169\.1 '; then
-  fail 'publish.sh pins wrangler@4.169.1'
-else
+# Every wrangler command names an exact version, and the upload uses wrangler.
+if grep -q 'wrangler' hosted/publish.sh \
+  && ! grep 'wrangler' hosted/publish.sh | grep -v '^#' | grep -qv 'wrangler@4\.169\.1 '; then
   pass 'publish.sh pins wrangler@4.169.1'
+else
+  fail 'publish.sh pins wrangler@4.169.1'
 fi
 
 expect 0 'clean tree, production' "$root" production
@@ -44,11 +46,19 @@ expect nonzero 'no mode is refused' "$root"
 expect nonzero 'an unknown mode is refused' "$root" staging
 
 # A copy of the tracked and new files, without .venv, stands in for a fresh clone.
+# Cleanup runs on exit; Ctrl-C or TERM stops the script instead of running the remaining cases.
 copy=$(mktemp -d "${TMPDIR:-/tmp}/gate-check.XXXXXX")
-trap 'rm -rf "$copy"' EXIT INT TERM
-copy_tree() { # copy_tree <dir>: the tracked and new files of this checkout
+shims=$(mktemp -d "${TMPDIR:-/tmp}/gate-shims.XXXXXX")
+trap 'rm -rf "$copy" "$shims"' EXIT
+trap 'exit 130' INT TERM
+copy_tree() { # copy_tree <dir>: the tracked and new files of this checkout, less deletions and any .venv
   set -o pipefail 2>/dev/null || true
-  git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -xf - -C "$1"
+  deleted=$(git ls-files --deleted)
+  git ls-files -z --cached --others --exclude-standard \
+    | tr '\0' '\n' \
+    | grep -v '^\.venv/' \
+    | { if [ -n "$deleted" ]; then grep -vxF "$deleted"; else cat; fi; } \
+    | tar -T - -cf - | tar -xf - -C "$1"
 }
 if ! copy_tree "$copy" || [ ! -f "$copy/hosted/gate.sh" ]; then
   echo "check_gate: could not copy the tracked tree to $copy" >&2
@@ -56,8 +66,6 @@ if ! copy_tree "$copy" || [ ! -f "$copy/hosted/gate.sh" ]; then
 fi
 
 # venv creation fails (no ensurepip): the gate falls back to uv, or names the fix.
-shims=$(mktemp -d "${TMPDIR:-/tmp}/gate-shims.XXXXXX")
-trap 'rm -rf "$copy" "$shims"' EXIT INT TERM
 mkdir "$shims/nouv" "$shims/withuv"
 for d in nouv withuv; do
   for tool in dirname rm; do ln -s "$(command -v "$tool")" "$shims/$d/$tool"; done
@@ -85,8 +93,24 @@ rm -rf "$copy/.venv"
 
 # Fresh clone: no .venv and no PYTHON, so the gate installs requirements.txt itself.
 unset PYTHON
+# The install fails (no package index): the gate fails and leaves no half-made .venv behind.
+export PIP_NO_INDEX=1
+expect nonzero 'a failed install is refused' "$copy" production
+unset PIP_NO_INDEX
+[ -e "$copy/.venv" ] && fail 'a failed install leaves no .venv' || pass 'a failed install leaves no .venv'
 expect 0 'fresh copy with no .venv, production' "$copy" production
 [ -x "$copy/.venv/bin/python" ] && pass 'the gate created .venv' || fail 'the gate created .venv'
+# A .venv without duckdb (an install that never ran) is not trusted: if repairing it fails,
+# the gate says how to fix it; once the index is reachable, the gate repairs it.
+"$copy/.venv/bin/python" -m pip uninstall --quiet --yes duckdb >/dev/null 2>&1
+export PIP_NO_INDEX=1
+expect nonzero '.venv without duckdb and a failed install is refused' "$copy" production
+unset PIP_NO_INDEX
+case "$last_output" in
+  *'.venv'*PYTHON*|*PYTHON*'.venv'*) pass 'the failed repair names .venv and PYTHON' ;;
+  *) fail 'the failed repair names .venv and PYTHON'; echo "$last_output" | tail -5 | sed 's/^/     /' ;;
+esac
+expect 0 '.venv without duckdb is repaired, production' "$copy" production
 export PYTHON="$copy/.venv/bin/python"
 
 release=product_change/refresh_evidence/release.json
@@ -100,14 +124,16 @@ case "$last_output" in
 esac
 expect 0 'preview release, preview passes' "$copy" preview
 
-# A release.json without a preview key fails with a clear message, not a traceback.
+# A release.json without a preview key: production fails closed with a clear message, not a
+# traceback; preview mode treats it as a preview, so a branch preview still builds.
 grep -v '"preview"' "$copy/$release.orig" > "$copy/$release"
-expect nonzero 'release.json without preview is refused' "$copy" preview
+expect nonzero 'release.json without preview, production is refused' "$copy" production
 case "$last_output" in
   *Traceback*|*KeyError*) fail 'the missing preview key is reported clearly'; echo "$last_output" | sed 's/^/     /' ;;
-  *'preview'*) pass 'the missing preview key is reported clearly' ;;
+  *'"preview"'*) pass 'the missing preview key is reported clearly' ;;
   *) fail 'the missing preview key is reported clearly'; echo "$last_output" | sed 's/^/     /' ;;
 esac
+expect 0 'release.json without preview, preview passes' "$copy" preview
 mv "$copy/$release.orig" "$copy/$release"
 
 # Each check, made to fail on its own, fails the gate in both modes.

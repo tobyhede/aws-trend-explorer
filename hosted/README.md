@@ -34,7 +34,7 @@ Open http://127.0.0.1:8766. Any static file server works. Opening `index.html` a
 
 ## Check it
 
-Run from the repository root. Node 22 or later is needed for development only; nothing is installed.
+Run from the repository root. Node 22 or later is needed for these checks and for every deploy, which runs them through the gate.
 
 ```sh
 .venv/bin/python product_change/verify.py   # the public dataset: nine fields, every record, no announcement text
@@ -42,7 +42,7 @@ node hosted/check.mjs                       # JavaScript counts equal matched.cs
 .venv/bin/python hosted/check_site.py       # the upload set: no announcement text, no third-party requests, pages current, links resolve
 ```
 
-`sh hosted/gate.sh production` runs all three, and first refuses a release marked as a preview; `sh hosted/gate.sh preview` allows one. It uses `$PYTHON` if set, else `.venv/bin/python`, and creates `.venv` from `requirements.txt` when neither exists. `sh hosted/check_gate.sh` checks the gate itself on a temporary copy of the tree, in about a minute.
+`sh hosted/gate.sh production` runs all three, and first refuses a release marked as a preview; `sh hosted/gate.sh preview` allows one. A `release.json` with no `preview` key is refused in production mode and treated as a preview in preview mode. The gate uses `$PYTHON` if set, else `.venv/bin/python`. It creates `.venv` from `requirements.txt` when neither exists, and installs `requirements.txt` into a `.venv` that has no duckdb. If a new `.venv` cannot be installed, the gate removes it and fails. `sh hosted/check_gate.sh` checks the gate itself on a temporary copy of the tree, in about a minute.
 
 Check a served copy of the site, deployed or local, with `node hosted/smoke.mjs <base-url>`. It checks that the page and `release.js` report the current release date and cutoff, that every dated Parquet file in `site/data/` downloads in full, that the page and `/data/*` carry the headers `_headers` declares, and that `_headers` and repository files return 404. To run it locally, serve the site as the static-assets Worker that `wrangler.jsonc` at the repository root describes:
 

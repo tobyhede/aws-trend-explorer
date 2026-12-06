@@ -8,7 +8,7 @@ A data bundle and viewer for AWS "What's New" announcements with AI-assigned pro
 
 There is one explorer page, `hosted/site/`. Published, it is the hosted explorer: a public static site that presents the release from the public dataset, which is the records without saved announcement text. Run through `serve.py`, the same page is the local explorer, and it also shows each record's saved announcement text (ADR 0003). `GLOSSARY.md` fixes the terms release bundle, public dataset, substantive output, the pre-COVID, COVID and post-COVID periods, bridge sample, hidden sample, the labelling passes and audits named by their years, local explorer and hosted explorer; `docs/adr/` records why the public dataset omits text, why the explorer counts in JavaScript, why there is one page, why the repository is public, and why the 2010–2020 labels are measured against the 2021–2026 labels with a bridge sample instead of relabelling everything.
 
-There is no test suite, linter, or build system. `product_change/verify.py` is the correctness check for the release, and `hosted/check.mjs` is the check for the hosted explorer's counting.
+There is no test suite, linter, or build system. `product_change/verify.py` is the correctness check for the release, and `hosted/check.mjs` is the check for the hosted explorer's counting. `hosted/gate.sh` runs both, with `hosted/check_site.py`, before every publish; `hosted/check_gate.sh` checks the gate itself and `hosted/smoke.mjs` checks a served site.
 
 ## Commands
 
@@ -64,13 +64,13 @@ Rebuild the archived October trend study with Matplotlib:
 .venv/bin/python substantive_trends/recalculate.py
 ```
 
-Hosted explorer, development only (needs Node 22 or later; no package install):
+Hosted explorer (needs Node 22 or later). The gate installs `requirements.txt` into `.venv` when `PYTHON` is unset and `.venv` is missing or has no duckdb; the `npx` lines download the pinned wrangler:
 
 ```sh
 .venv/bin/python hosted/pages.py                          # regenerate the supporting pages in hosted/site/
 node hosted/check.mjs                                     # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
 .venv/bin/python hosted/check_site.py                     # upload set: no announcement text, no third-party requests, pages current
-sh hosted/gate.sh production                              # deploy gate: refuses a preview release, then verify.py, check.mjs, check_site.py; `preview` allows one
+sh hosted/gate.sh production                              # deploy gate: refuses a preview release (or one with no `preview` key), then verify.py, check.mjs, check_site.py; `preview` allows one
 sh hosted/check_gate.sh                                   # checks the gate itself on a temporary copy of the tree
 python3 -m http.server -d hosted/site 8766                # view it; any static server works
 npx --yes wrangler@4.169.1 dev --ip 127.0.0.1 --port 8787 # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
