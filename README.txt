@@ -27,7 +27,7 @@ announcements.duckdb contains the announcements table.
 
 product_change/announcements.csv and announcements.json contain all records, including source URLs, saved announcement text, magnitude, reason, and basis.
 
-product_change/public/aws-announcements-2026-12-01.parquet is the public dataset: every record with nine fields and no saved announcement text. It is the only data file in this bundle prepared for publication. The other published part is the explorer page in hosted/site/. The maintainer publishes it only through hosted/publish.sh.
+product_change/public/aws-announcements-2026-12-01.parquet is the public dataset: every record with nine fields and no saved announcement text. It is the only data file in this bundle prepared for publication. The other published part is the explorer page in hosted/site/. It is published only after the deploy gate in hosted/gate.sh passes: automatically when a change is merged to main, once the maintainer has set that up, or by hand through hosted/publish.sh. hosted/README.md in the repository, which is not part of this bundle, describes both.
 
 product_change/method.html explains the rubric and gives reviewed examples.
 

@@ -8,7 +8,7 @@ A data bundle and viewer for AWS "What's New" announcements with AI-assigned pro
 
 There is one explorer page, `hosted/site/`. Published, it is the hosted explorer: a public static site that presents the release from the public dataset, which is the records without saved announcement text. Run through `serve.py`, the same page is the local explorer, and it also shows each record's saved announcement text (ADR 0003). `GLOSSARY.md` fixes the terms release bundle, public dataset, substantive output, the pre-COVID, COVID and post-COVID periods, bridge sample, hidden sample, the labelling passes and audits named by their years, local explorer and hosted explorer; `docs/adr/` records why the public dataset omits text, why the explorer counts in JavaScript, why there is one page, why the repository is public, and why the 2010–2020 labels are measured against the 2021–2026 labels with a bridge sample instead of relabelling everything.
 
-There is no test suite, linter, or build system. `product_change/verify.py` is the correctness check for the release, and `hosted/check.mjs` is the check for the hosted explorer's counting.
+There is no test suite, linter, or build system. `product_change/verify.py` is the correctness check for the release, and `hosted/check.mjs` is the check for the hosted explorer's counting. `hosted/gate.sh` runs both, with `hosted/check_site.py`, before every publish; `hosted/check_gate.sh` checks the gate itself and `hosted/smoke.mjs` checks a served site.
 
 ## Commands
 
@@ -64,15 +64,21 @@ Rebuild the archived October trend study with Matplotlib:
 .venv/bin/python substantive_trends/recalculate.py
 ```
 
-Hosted explorer, development only (needs Node 22 or later; no package install):
+Hosted explorer (needs Node 22 or later). The gate installs `requirements.txt` into `.venv` when `PYTHON` is unset and `.venv` is missing or has no duckdb; the `npx` lines download the pinned wrangler:
 
 ```sh
-.venv/bin/python hosted/pages.py                 # regenerate the supporting pages in hosted/site/
-node hosted/check.mjs                            # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
-.venv/bin/python hosted/check_site.py            # upload set: no announcement text, no third-party requests, pages current
-python3 -m http.server -d hosted/site 8766       # view it; any static server works
-PAGES_PROJECT=<name> hosted/publish.sh           # manual publish to Cloudflare Pages; run only when the maintainer asks
+.venv/bin/python hosted/pages.py                          # regenerate the supporting pages in hosted/site/
+node hosted/check.mjs                                     # counting module against matched.csv, monthly.csv, service_matched.csv and serve.py summaries
+.venv/bin/python hosted/check_site.py                     # upload set: no announcement text, no third-party requests, pages current
+sh hosted/gate.sh production                              # deploy gate: refuses a preview release (or one with no `preview` key), then verify.py, check.mjs, check_site.py; `preview` allows one
+sh hosted/check_gate.sh                                   # checks the gate itself on a temporary copy of the tree
+python3 -m http.server -d hosted/site 8766                # view it; any static server works
+npx --yes wrangler@4.169.1 dev --ip 127.0.0.1 --port 8787 # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
+node hosted/smoke.mjs http://127.0.0.1:8787               # served site: release, every dated Parquet file, _headers headers, 404 outside hosted/site/
+PAGES_PROJECT=<name> hosted/publish.sh                    # fallback: direct upload to the Cloudflare Pages project; run only when the maintainer asks
 ```
+
+Publishing is automatic once the maintainer has set up Cloudflare Workers Builds (`hosted/README.md`, Publish): a merge to `main` runs `sh hosted/gate.sh production && npx --yes wrangler@4.169.1 deploy`, and other branches run the gate in preview mode and upload a Worker version without deploying it. A failed gate deploys nothing. After a production deploy, run `node hosted/smoke.mjs https://aws-whats-new.tobyhede.com`. Rollback is an earlier Worker version and, during the move from Pages, the Pages project `aws-whats-new`. Agents never deploy, roll back, run `publish.sh`, or change Cloudflare settings unless the maintainer asks; merging to `main` publishes, so merge only when the maintainer asks.
 
 `REPRODUCING.md` explains which release bundle matches `release/reproduction.json`. The current record covers 27 November, not the December dataset.
 
@@ -90,7 +96,7 @@ PAGES_PROJECT=<name> hosted/publish.sh           # manual publish to Cloudflare 
 - Do not run anything under `magnitude/` to produce current results. That measure (customer consequences, architecture change) is retired; see `magnitude/SUPERSEDED.txt`. `scope/` is likewise earlier-stage evidence.
 - The 4,920 ratings, reasons, and provenance of the 2025–2026 pass must stay unchanged. `historical.py:verify_recent_baseline` and `verify.py` enforce this. The 9,247 2021–2024 decisions also stay as recorded: the bridge sample re-reads some of them but never changes a recorded label.
 - Corrections go into the recorded evidence (`product_change/audit_corrections.json` as `path: [level, reason]`, or the `REVIEWED` map in `build.py`), keeping the original prediction and audit reference. For a 2010–2020 record the build names the original level in the basis. Then rerun build, public dataset, charts, and verify, then `hosted/pages.py` and the hosted checks. A new release also needs the release date, audit evidence, and `release/reproduction.json` hashes updated.
-- This repository is public on GitHub (`tobyhede/aws-trend-explorer`). It contains saved announcement text; the maintainer's judgment is that keeping that public material here as review evidence is fair use (ADR 0004). The public dataset and the hosted explorer still omit the text (ADR 0001): only `hosted/site/` is published as the site, and only through `hosted/publish.sh`. Never add `announcement_text`, an excerpt of it, or an index built from it to `hosted/site/` or to the public dataset. The checks are a backstop, not a licence: `verify.py` fails on a text field or a whole saved text in any public field, and `hosted/check_site.py` fails on a run of eight copied words in a page or script, but neither detects a short excerpt written into a reason.
+- This repository is public on GitHub (`tobyhede/aws-trend-explorer`). It contains saved announcement text; the maintainer's judgment is that keeping that public material here as review evidence is fair use (ADR 0004). The public dataset and the hosted explorer still omit the text (ADR 0001): only `hosted/site/` is published as the site, and only after the deploy gate (`hosted/gate.sh`) passes, whether through Workers Builds or `hosted/publish.sh`. Never add `announcement_text`, an excerpt of it, or an index built from it to `hosted/site/` or to the public dataset. The checks are a backstop, not a licence: `verify.py` fails on a text field or a whole saved text in any public field, and `hosted/check_site.py` fails on a run of eight copied words in a page or script, but neither detects a short excerpt written into a reason.
 - There is one explorer page. Change `hosted/site/` and both the published site and the local explorer change; never build a second page. Anything that needs saved announcement text must be read from `serve.py` at run time and shown only when the page carries `data-local`, which `serve.py` adds and the published files never have. The root `index.html`, `scope.js`, `magnitude.js` and `product_trends.js` are the earlier local page: `serve.py` no longer serves `index.html`, and they are kept only until the maintainer confirms their removal.
 - Do not edit `release/reproduction.json` or `release/documentation_checks.json` between releases. Their `date` field names the release they record. Refresh them only as the release step, after the documentation is final, from a clean-copy rebuild of the release bundle, and only when the maintainer confirms it is a release.
 - Before updating the corpus, read `REPRODUCING.md` and the release steps in `hosted/README.md`. Use `product_change/refresh_evidence/release.json` for the Python build date and cutoff, and mirror the values in `hosted/site/release.js`. The hosted checks compare the two builds and the public dataset metadata. Update the current download link and the recipient docs. Keep earlier dated downloads and evidence unchanged.
