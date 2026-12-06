@@ -39,6 +39,17 @@ node hosted/check.mjs                       # JavaScript counts equal matched.cs
 .venv/bin/python hosted/check_site.py       # the upload set: no announcement text, no third-party requests, pages current, links resolve
 ```
 
+Check a served copy of the site, deployed or local, with `node hosted/smoke.mjs <base-url>`. It checks that the page and `release.js` report the current release date and cutoff, that every dated Parquet file in `site/data/` downloads in full, that the page and `/data/*` carry the headers `_headers` declares, and that `_headers` and repository files return 404. To run it locally, serve the site as the static-assets Worker that `wrangler.jsonc` at the repository root describes:
+
+```sh
+npx --yes wrangler@4.169.1 dev --ip 127.0.0.1 --port 8787   # needs network on first run; does not deploy
+node hosted/smoke.mjs http://127.0.0.1:8787
+```
+
+A plain static server such as `python3 -m http.server` fails the smoke check, because it ignores `_headers`.
+
+`node hosted/check_smoke.mjs` tests the smoke check itself without network or Wrangler: it serves `site/` from a small in-process host and confirms the smoke check passes a correct host and fails, naming the fault, when a header is missing, an earlier dated Parquet file is absent, the release cutoff is stale or `_headers` is served. The host writes the `_headers` values out as literals, so change them there when `_headers` changes.
+
 Chart rendering, keyboard operation and the deployed site are not automated. Before each publication, check by hand in a browser:
 
 - the annual table and monthly chart draw, and the share view sums to 100%;
