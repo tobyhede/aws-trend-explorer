@@ -22,6 +22,7 @@ This directory is not part of the release bundle. Only `site/` is ever uploaded.
 | `gate.sh` | The deploy gate: refuses a preview release in production mode, then runs the three checks below. |
 | `check_gate.sh` | Checks the deploy gate's behaviour. |
 | `smoke.mjs` | Checks a served copy of the site, deployed or local. |
+| `check_smoke.mjs` | Checks the smoke check's behaviour against an in-process host with injected faults. |
 | `publish.sh` | The manual fallback: direct upload to the Cloudflare Pages project. |
 
 ## View it
@@ -52,6 +53,8 @@ node hosted/smoke.mjs http://127.0.0.1:8787
 ```
 
 A plain static server such as `python3 -m http.server` fails the smoke check, because it ignores `_headers`.
+
+`node hosted/check_smoke.mjs` tests the smoke check itself without network or Wrangler: it serves `site/` from a small in-process host and confirms the smoke check passes a correct host and fails, naming the fault, when a header is missing, an earlier dated Parquet file is absent, the release cutoff is stale or `_headers` is served. The host writes the `_headers` values out as literals, so change them there when `_headers` changes.
 
 Chart rendering and keyboard operation are not automated, and the smoke check covers only part of the deployed site. Before each merge to `main`, check by hand in a browser on the branch preview, and again on the deployed site:
 

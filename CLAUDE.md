@@ -75,6 +75,7 @@ sh hosted/check_gate.sh                                   # checks the gate itse
 python3 -m http.server -d hosted/site 8766                # view it; any static server works
 npx --yes wrangler@4.169.1 dev --ip 127.0.0.1 --port 8787 # serve hosted/site/ as the static-assets Worker in wrangler.jsonc; never `wrangler deploy`
 node hosted/smoke.mjs http://127.0.0.1:8787               # served site: release, every dated Parquet file, _headers headers, 404 outside hosted/site/
+node hosted/check_smoke.mjs                               # smoke check self-test: passes a correct host, names each injected fault
 PAGES_PROJECT=<name> hosted/publish.sh                    # fallback: direct upload to the Cloudflare Pages project; run only when the maintainer asks
 ```
 
